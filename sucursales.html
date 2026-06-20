@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<script src="https://cdn.jsdelivr.net/npm/apexcharts@3.49.1/dist/apexcharts.min.js"></script>
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  ::-webkit-scrollbar{width:9px;height:9px;}
+  ::-webkit-scrollbar-thumb{background:rgba(120,130,150,.4);border-radius:8px;}
+  ::-webkit-scrollbar-track{background:transparent;}
+  .bsm-backdrop{display:none;}
+  @media (max-width:1000px){ .bsm-grid{grid-template-columns:1fr !important;} }
+  @media (max-width:860px){ .bsm-backdrop.open{display:block;position:fixed;inset:0;background:rgba(8,12,24,.45);z-index:55;} .bsm-kpis{grid-template-columns:repeat(2,1fr) !important;} }
+  @media (max-width:520px){ .bsm-kpis{grid-template-columns:1fr !important;} }
+</style>
+</helmet>
+
+<div style="{{ themeStyle }}">
+<div style="height:100vh;display:flex;background:var(--bg,#F4F6FA);font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--text,#1F2937);overflow:hidden;">
+
+  <div class="bsm-backdrop {{ backdropCls }}" onClick="{{ toggleSidebar }}"></div>
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="bsm-sidebar {{ backdropCls }}" style="width:264px;flex-shrink:0;height:100vh;position:sticky;top:0;background:var(--sidebar,#16213E);display:flex;flex-direction:column;overflow:hidden;">
+    <div style="display:flex;align-items:center;gap:12px;padding:20px 20px 16px;">
+      <div style="width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#0DCAA8,#00B894);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(13,202,168,.4);"><i class="bi bi-flower1" style="color:#fff;font-size:22px;"></i></div>
+      <div style="line-height:1.1;"><div style="color:#fff;font-weight:800;font-size:16px;letter-spacing:-.3px;">Beauty &amp; Spa</div><div style="color:#0DCAA8;font-weight:700;font-size:12px;letter-spacing:1.5px;">MANAGER</div></div>
+    </div>
+    <nav style="flex:1;overflow-y:auto;padding:4px 12px 24px;">
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">PRINCIPAL</div>
+      <a href="dashboard.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-grid-1x2-fill" style="width:20px;text-align:center;font-size:16px;"></i>Dashboard</a>
+      <a href="agenda.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-calendar2-week" style="width:20px;text-align:center;font-size:16px;"></i>Agenda y Citas</a>
+      <a href="pos.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-bag-check" style="width:20px;text-align:center;font-size:16px;"></i>POS / Punto de Venta</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">INVENTARIO</div>
+      <a href="inventario.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-box-seam" style="width:20px;text-align:center;font-size:16px;"></i>Productos</a>
+      <a href="categorias.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-tags" style="width:20px;text-align:center;font-size:16px;"></i>Categorías</a>
+      <a href="consumo-interno.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-arrow-left-right" style="width:20px;text-align:center;font-size:16px;"></i>Consumo Interno</a>
+      <a href="compras.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-cart-plus" style="width:20px;text-align:center;font-size:16px;"></i>Compras</a>
+      <a href="proveedores.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-truck" style="width:20px;text-align:center;font-size:16px;"></i>Proveedores</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">VENTAS</div>
+      <a href="facturacion.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-receipt" style="width:20px;text-align:center;font-size:16px;"></i>Facturación</a>
+      <a href="facturacion-electronica.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-file-earmark-text" style="width:20px;text-align:center;font-size:16px;"></i>Facturación Electrónica</a>
+      <a href="membresias.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-card-checklist" style="width:20px;text-align:center;font-size:16px;"></i>Membresías y Paquetes</a>
+      <a href="puntos.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-star" style="width:20px;text-align:center;font-size:16px;"></i>Programa de Puntos</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">FINANZAS</div>
+      <a href="caja.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-cash-coin" style="width:20px;text-align:center;font-size:16px;"></i>Caja y Tesorería</a>
+      <a href="gastos.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-wallet2" style="width:20px;text-align:center;font-size:16px;"></i>Gastos Operativos</a>
+      <a href="cuentas-cobrar.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-arrow-down-circle" style="width:20px;text-align:center;font-size:16px;"></i>Cuentas por Cobrar</a>
+      <a href="cuentas-pagar.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-arrow-up-circle" style="width:20px;text-align:center;font-size:16px;"></i>Cuentas por Pagar</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">PERSONAL</div>
+      <a href="empleados.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-people" style="width:20px;text-align:center;font-size:16px;"></i>Empleados</a>
+      <a href="comisiones.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-percent" style="width:20px;text-align:center;font-size:16px;"></i>Comisiones</a>
+      <a href="nomina.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-cash-stack" style="width:20px;text-align:center;font-size:16px;"></i>Nómina</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">CRM Y MARKETING</div>
+      <a href="clientes.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-person-hearts" style="width:20px;text-align:center;font-size:16px;"></i>Clientes</a>
+      <a href="marketing.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-megaphone" style="width:20px;text-align:center;font-size:16px;"></i>Marketing</a>
+      <a href="galeria.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-images" style="width:20px;text-align:center;font-size:16px;"></i>Galería Antes/Después</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">REPORTES</div>
+      <a href="reportes.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-bar-chart" style="width:20px;text-align:center;font-size:16px;"></i>Reportes</a>
+      <a href="asistente-ia.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-robot" style="width:20px;text-align:center;font-size:16px;"></i>Asistente IA</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">CONFIGURACIÓN</div>
+      <a href="sucursales.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px 10px 9px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:700;color:#fff;background:rgba(13,202,168,.16);border-left:3px solid #0DCAA8;"><i class="bi bi-shop" style="width:20px;text-align:center;font-size:16px;color:#0DCAA8;"></i>Sucursales</a>
+      <a href="roles.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-shield-lock" style="width:20px;text-align:center;font-size:16px;"></i>Roles y Permisos</a>
+      <a href="configuracion.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-gear" style="width:20px;text-align:center;font-size:16px;"></i>Configuración</a>
+    </nav>
+  </aside>
+
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0;">
+    <!-- ============ NAVBAR ============ -->
+    <header style="height:66px;flex-shrink:0;position:sticky;top:0;z-index:30;background:var(--topbar,#FFFFFF);border-bottom:1px solid var(--border,#EAECEF);display:flex;align-items:center;gap:14px;padding:0 20px;">
+      <button class="bsm-burger" onClick="{{ toggleSidebar }}" style="display:none;align-items:center;justify-content:center;width:40px;height:40px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:18px;"><i class="bi bi-list"></i></button>
+      <div class="bsm-search" style="display:flex;align-items:center;gap:10px;background:var(--hover,#F4F6FA);border:1px solid var(--border,#EAECEF);border-radius:11px;padding:9px 14px;width:320px;max-width:34vw;">
+        <i class="bi bi-search" style="color:var(--text2,#6B7280);font-size:15px;"></i>
+        <input placeholder="Buscar servicios, clientes, productos…" style="border:none;background:transparent;outline:none;width:100%;font-family:inherit;font-size:13.5px;color:var(--text,#1F2937);" />
+      </div>
+      <div style="flex:1;"></div>
+      <a href="pos.html" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#0DCAA8,#00B894);color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;padding:10px 16px;border-radius:11px;box-shadow:0 8px 16px rgba(13,202,168,.32);"><i class="bi bi-bag-check-fill"></i>POS</a>
+      <button class="bsm-hide-sm" style="display:inline-flex;align-items:center;gap:7px;background:transparent;border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:13.5px;padding:9px 14px;border-radius:11px;cursor:pointer;font-family:inherit;" style-hover="border-color:#0DCAA8;color:#0DCAA8;"><i class="bi bi-plus-lg"></i>Agregar</button>
+      <select class="bsm-hide-sm" style="border:1px solid var(--border,#EAECEF);background:var(--surface,#fff);color:var(--text,#1F2937);border-radius:11px;padding:9px 12px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;"><option>Sucursal Naco</option><option>Sucursal Piantini</option><option>Sucursal Santiago</option></select>
+      <button style="position:relative;width:40px;height:40px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:17px;"><i class="bi bi-bell"></i><span style="position:absolute;top:6px;right:6px;min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:#EF4444;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;">5</span></button>
+      <button class="bsm-hide-sm" style="position:relative;width:40px;height:40px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:17px;"><i class="bi bi-chat-dots"></i><span style="position:absolute;top:6px;right:6px;min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:#3B82F6;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;">3</span></button>
+      <button onClick="{{ toggleTheme }}" style="width:40px;height:40px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:17px;"><i class="bi {{ themeIcon }}"></i></button>
+      <button class="bsm-hide-sm" onClick="{{ toggleFs }}" style="width:40px;height:40px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:16px;"><i class="bi bi-arrows-fullscreen"></i></button>
+      <div style="width:1px;height:30px;background:var(--border,#EAECEF);"></div>
+      <div style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+        <div style="width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#8B5CF6,#6366F1);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;">AD</div>
+        <div class="bsm-hide-sm" style="line-height:1.2;"><div style="font-weight:700;font-size:13.5px;color:var(--text,#1F2937);">Admin</div><div style="font-size:11.5px;color:var(--text2,#6B7280);">Gerente</div></div>
+        <i class="bi bi-chevron-down bsm-hide-sm" style="color:var(--text2,#6B7280);font-size:12px;"></i>
+      </div>
+    </header>
+
+    <main style="flex:1;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:18px;min-height:0;">
+
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:14px;">
+        <div>
+          <div style="font-size:12px;color:var(--text2,#6B7280);font-weight:600;margin-bottom:5px;"><a href="dashboard.html" style="color:var(--text2,#6B7280);text-decoration:none;">Inicio</a> <span style="opacity:.5;">/</span> <span style="opacity:.7;">Configuración</span> <span style="opacity:.5;">/</span> <span style="color:#0DCAA8;">Sucursales</span></div>
+          <h1 style="margin:0;font-size:25px;font-weight:800;letter-spacing:-.5px;color:var(--text,#1F2937);">Sucursales</h1>
+          <p style="margin:4px 0 0;font-size:14px;color:var(--text2,#6B7280);font-weight:500;">Gestión multi-sucursal y comparativa</p>
+        </div>
+        <button onClick="{{ openNew }}" style="display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#0DCAA8,#00B894);border:none;color:#fff;font-weight:700;font-size:13px;padding:10px 16px;border-radius:11px;cursor:pointer;font-family:inherit;box-shadow:0 8px 16px rgba(13,202,168,.32);"><i class="bi bi-plus-lg"></i>Nueva Sucursal</button>
+      </div>
+
+      <!-- nota -->
+      <div style="display:flex;align-items:center;gap:13px;background:linear-gradient(90deg,rgba(13,202,168,.1),rgba(13,202,168,.02));border:1px solid rgba(13,202,168,.25);border-radius:14px;padding:12px 16px;">
+        <div style="width:34px;height:34px;border-radius:10px;background:rgba(13,202,168,.16);color:#0DCAA8;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;"><i class="bi bi-diagram-3"></i></div>
+        <div style="flex:1;font-size:12.5px;color:var(--text2,#6B7280);font-weight:500;">El inventario, la caja, los empleados y los reportes pueden <strong style="color:var(--text,#1F2937);">filtrarse por sucursal o verse consolidados</strong> usando el selector de sucursal disponible en cada módulo.</div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="bsm-kpis" style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;">
+        <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;padding:18px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));"><div style="width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#3B82F6,#60A5FA);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;"><i class="bi bi-shop"></i></div><div><div style="font-size:22px;font-weight:800;color:var(--text,#1F2937);">3</div><div style="font-size:12.5px;color:var(--text2,#6B7280);font-weight:600;">Total Sucursales</div></div></div>
+        <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;padding:18px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));"><div style="width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#0DCAA8,#00B894);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;"><i class="bi bi-trophy"></i></div><div><div style="font-size:16px;font-weight:800;color:var(--text,#1F2937);">Estética Central</div><div style="font-size:12.5px;color:var(--text2,#6B7280);font-weight:600;">Sucursal Top en ventas</div></div></div>
+        <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;padding:18px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));"><div style="width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#8B5CF6,#A78BFA);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;"><i class="bi bi-people"></i></div><div><div style="font-size:22px;font-weight:800;color:var(--text,#1F2937);">14</div><div style="font-size:12.5px;color:var(--text2,#6B7280);font-weight:600;">Empleados Totales</div></div></div>
+        <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;padding:18px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));"><div style="width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#F59E0B,#FBBF24);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;"><i class="bi bi-box-seam"></i></div><div><div style="font-size:18px;font-weight:800;color:var(--text,#1F2937);">RD$1,284,500</div><div style="font-size:12.5px;color:var(--text2,#6B7280);font-weight:600;">Inventario Consolidado</div></div></div>
+      </div>
+
+      <!-- GRID DE SUCURSALES -->
+      <div class="bsm-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;">
+        <sc-for list="{{ branches }}" as="b" hint-placeholder-count="3">
+          <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));overflow:hidden;display:flex;flex-direction:column;">
+            <div style="{{ b.bannerStyle }}">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;">
+                <div style="width:48px;height:48px;border-radius:13px;background:rgba(255,255,255,.22);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;"><i class="bi bi-shop-window" style="color:#fff;font-size:23px;"></i></div>
+                <span style="{{ b.estadoStyle }}">{{ b.estado }}</span>
+              </div>
+              <div style="margin-top:14px;color:#fff;"><div style="font-size:17px;font-weight:800;letter-spacing:-.3px;">{{ b.name }}</div><div style="font-size:12px;opacity:.92;margin-top:2px;"><i class="bi bi-geo-alt"></i> {{ b.address }}</div></div>
+            </div>
+            <div style="padding:16px;display:flex;flex-direction:column;gap:11px;flex:1;">
+              <div style="display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--text2,#6B7280);"><i class="bi bi-telephone" style="width:18px;color:#0DCAA8;"></i>{{ b.phone }}</div>
+              <div style="display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--text2,#6B7280);"><i class="bi bi-person-badge" style="width:18px;color:#8B5CF6;"></i>Gerente: <strong style="color:var(--text,#1F2937);">{{ b.manager }}</strong></div>
+              <div style="display:flex;gap:10px;margin-top:3px;">
+                <div style="flex:1;background:var(--bg,#F4F6FA);border-radius:11px;padding:11px;text-align:center;"><div style="font-size:18px;font-weight:800;color:var(--text,#1F2937);">{{ b.employees }}</div><div style="font-size:11px;color:var(--text2,#6B7280);font-weight:600;">Empleados</div></div>
+                <div style="flex:1.4;background:var(--bg,#F4F6FA);border-radius:11px;padding:11px;text-align:center;"><div style="font-size:15px;font-weight:800;color:#0DCAA8;">{{ b.salesFmt }}</div><div style="font-size:11px;color:var(--text2,#6B7280);font-weight:600;">Ventas del mes</div></div>
+              </div>
+              <div style="display:flex;gap:7px;margin-top:auto;padding-top:6px;">
+                <button style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--bg,#F4F6FA);border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:12px;padding:9px;border-radius:10px;cursor:pointer;font-family:inherit;"><i class="bi bi-eye"></i> Detalle</button>
+                <button onClick="{{ openNew }}" title="Editar" style="width:36px;display:inline-flex;align-items:center;justify-content:center;background:rgba(59,130,246,.12);border:none;color:#3B82F6;padding:9px;border-radius:10px;cursor:pointer;font-size:13px;"><i class="bi bi-pencil"></i></button>
+                <a href="inventario.html" title="Inventario" style="width:36px;display:inline-flex;align-items:center;justify-content:center;background:rgba(13,202,168,.12);color:#0DCAA8;padding:9px;border-radius:10px;text-decoration:none;font-size:13px;"><i class="bi bi-box-seam"></i></a>
+                <a href="caja.html" title="Caja" style="width:36px;display:inline-flex;align-items:center;justify-content:center;background:rgba(245,158,11,.14);color:#F59E0B;padding:9px;border-radius:10px;text-decoration:none;font-size:13px;"><i class="bi bi-cash-coin"></i></a>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- COMPARATIVA -->
+      <div class="bsm-grid" style="display:grid;grid-template-columns:1.3fr 1fr;gap:18px;">
+        <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));overflow:hidden;">
+          <div style="padding:18px 20px;border-bottom:1px solid var(--border,#EAECEF);"><h3 style="margin:0;font-size:16px;font-weight:800;color:var(--text,#1F2937);">Comparativa entre Sucursales</h3><p style="margin:3px 0 0;font-size:12.5px;color:var(--text2,#6B7280);">Reporte consolidado · Junio 2026</p></div>
+          <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;min-width:560px;">
+              <thead><tr style="background:var(--bg,#F4F6FA);">
+                <th style="padding:11px 16px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Sucursal</th>
+                <th style="padding:11px 8px;text-align:right;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Ventas</th>
+                <th style="padding:11px 8px;text-align:right;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Gastos</th>
+                <th style="padding:11px 8px;text-align:right;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Utilidad</th>
+                <th style="padding:11px 8px;text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Citas</th>
+                <th style="padding:11px 16px;text-align:right;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Ticket Prom.</th>
+              </tr></thead>
+              <tbody>
+                <sc-for list="{{ compRows }}" as="r" hint-placeholder-count="3">
+                  <tr style="border-top:1px solid var(--border,#EAECEF);" style-hover="background:var(--hover,#F4F6FA);">
+                    <td style="padding:11px 16px;font-size:13px;font-weight:700;color:var(--text,#1F2937);"><span style="{{ r.dotStyle }}"></span>{{ r.name }}</td>
+                    <td style="padding:11px 8px;text-align:right;font-size:12.5px;font-weight:700;color:var(--text,#1F2937);">{{ r.ventas }}</td>
+                    <td style="padding:11px 8px;text-align:right;font-size:12.5px;color:var(--text2,#6B7280);">{{ r.gastos }}</td>
+                    <td style="padding:11px 8px;text-align:right;font-size:12.5px;font-weight:700;color:#10B981;">{{ r.utilidad }}</td>
+                    <td style="padding:11px 8px;text-align:center;font-size:12.5px;color:var(--text2,#6B7280);">{{ r.citas }}</td>
+                    <td style="padding:11px 16px;text-align:right;font-size:12.5px;color:var(--text2,#6B7280);">{{ r.ticket }}</td>
+                  </tr>
+                </sc-for>
+                <tr style="border-top:2px solid var(--border,#EAECEF);background:rgba(13,202,168,.06);">
+                  <td style="padding:11px 16px;font-size:13px;font-weight:800;color:#0DCAA8;">Consolidado</td>
+                  <td style="padding:11px 8px;text-align:right;font-size:12.5px;font-weight:800;color:var(--text,#1F2937);">RD$1,284,000</td>
+                  <td style="padding:11px 8px;text-align:right;font-size:12.5px;font-weight:700;color:var(--text2,#6B7280);">RD$631,000</td>
+                  <td style="padding:11px 8px;text-align:right;font-size:12.5px;font-weight:800;color:#10B981;">RD$653,000</td>
+                  <td style="padding:11px 8px;text-align:center;font-size:12.5px;font-weight:700;color:var(--text,#1F2937);">486</td>
+                  <td style="padding:11px 16px;text-align:right;font-size:12.5px;font-weight:700;color:var(--text,#1F2937);">RD$2,641</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));display:flex;flex-direction:column;">
+          <div style="padding:18px 20px 0;"><h3 style="margin:0;font-size:16px;font-weight:800;color:var(--text,#1F2937);">Ventas vs Utilidad</h3><p style="margin:3px 0 0;font-size:12.5px;color:var(--text2,#6B7280);">Por sucursal</p></div>
+          <div id="suc-chart" style="min-height:300px;padding:6px 8px;"></div>
+        </div>
+      </div>
+
+      <footer style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:6px 4px 4px;border-top:1px solid var(--border,#EAECEF);">
+        <div style="font-size:12.5px;color:var(--text2,#6B7280);">© 2014–2026 <strong style="color:var(--text,#1F2937);">Beauty &amp; Spa Manager</strong>. Todos los derechos reservados.</div>
+        <div style="font-size:12.5px;color:var(--text2,#6B7280);">Versión 1.0 · República Dominicana 🇩🇴</div>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<!-- ===== MODAL NUEVA/EDITAR SUCURSAL ===== -->
+<sc-if value="{{ mNew }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeModals }}" style="position:fixed;inset:0;z-index:90;background:rgba(8,12,24,.55);display:flex;align-items:center;justify-content:center;padding:20px;font-family:'Plus Jakarta Sans',sans-serif;">
+    <div onClick="{{ stop }}" style="width:600px;max-width:100%;max-height:92vh;overflow-y:auto;background:var(--surface,#fff);border-radius:18px;box-shadow:0 24px 60px rgba(8,12,24,.4);">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border,#EAECEF);position:sticky;top:0;background:var(--surface,#fff);z-index:2;"><div style="font-size:18px;font-weight:800;color:var(--text,#1F2937);">Nueva / Editar Sucursal</div><button onClick="{{ closeModals }}" style="width:32px;height:32px;border:none;border-radius:9px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:15px;"><i class="bi bi-x-lg"></i></button></div>
+      <div style="padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div style="grid-column:span 2;"><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Nombre</label><input value="Beauty Spa Naco" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;" /></div>
+        <div style="grid-column:span 2;"><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Dirección</label><input value="Av. Tiradentes #45, Naco, Santo Domingo" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;" /></div>
+        <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Teléfono</label><input value="(809) 555-1234" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;" /></div>
+        <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">RNC (si factura independiente)</label><input value="1-31-12345-6" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;" /></div>
+        <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Gerente asignado</label><select style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;cursor:pointer;"><option>Yochi Martínez</option><option>Carla Rosario</option><option>Andrea Peña</option></select></div>
+        <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Horario</label><input value="L–S · 9:00 AM – 8:00 PM" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;" /></div>
+        <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Moneda</label><select style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;cursor:pointer;"><option>RD$ (Peso Dominicano)</option><option>US$ (Dólar)</option></select></div>
+        <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Estado</label><select style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;cursor:pointer;"><option>Activa</option><option>Inactiva</option></select></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;padding:16px 22px;border-top:1px solid var(--border,#EAECEF);"><button onClick="{{ closeModals }}" style="background:var(--bg,#F4F6FA);border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:13.5px;padding:11px 18px;border-radius:11px;cursor:pointer;font-family:inherit;">Cancelar</button><button onClick="{{ closeModals }}" style="background:linear-gradient(135deg,#0DCAA8,#00B894);border:none;color:#fff;font-weight:800;font-size:13.5px;padding:11px 20px;border-radius:11px;cursor:pointer;font-family:inherit;box-shadow:0 8px 16px rgba(13,202,168,.32);">Guardar Sucursal</button></div>
+    </div>
+  </div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { theme: 'light', sidebarOpen: false, mNew: false };
+
+  BRANCHES = [
+    { name: 'Estética Central', address: 'C/ El Conde #102, Santo Domingo', phone: '(809) 555-1234', manager: 'Yochi Martínez', employees: 6, sales: 612000, estado: 'Activa', grad: '#0DCAA8,#00B894' },
+    { name: 'Beauty Spa Naco', address: 'Av. Tiradentes #45, Naco', phone: '(809) 555-7788', manager: 'Carla Rosario', employees: 5, sales: 438000, estado: 'Activa', grad: '#8B5CF6,#6366F1' },
+    { name: 'Sucursal Santiago', address: 'C/ del Sol #88, Santiago', phone: '(809) 555-9090', manager: 'Andrea Peña', employees: 3, sales: 234000, estado: 'Activa', grad: '#3B82F6,#60A5FA' }
+  ];
+
+  COMP = [
+    { name: 'Estética Central', dot: '#0DCAA8', ventas: 612000, gastos: 286000, utilidad: 326000, citas: 224, ticket: 2732 },
+    { name: 'Beauty Spa Naco', dot: '#8B5CF6', ventas: 438000, gastos: 224000, utilidad: 214000, citas: 168, ticket: 2607 },
+    { name: 'Sucursal Santiago', dot: '#3B82F6', ventas: 234000, gastos: 121000, utilidad: 113000, citas: 94, ticket: 2489 }
+  ];
+
+  componentDidMount() { try { const t = localStorage.getItem('bsm-theme'); if (t === 'dark' || t === 'light') this.setState({ theme: t }); } catch (e) {} this._waitApex(); }
+  componentWillUnmount() { if (this._t) clearTimeout(this._t); this._destroy(); }
+  componentDidUpdate(_, prev) { if (prev && prev.theme !== this.state.theme) { try { localStorage.setItem('bsm-theme', this.state.theme); } catch (e) {} this._schedule(); } }
+  _waitApex() { if (window.ApexCharts) { this._schedule(); return; } this._t = setTimeout(() => this._waitApex(), 120); }
+  _schedule() { clearTimeout(this._ct); this._ct = setTimeout(() => this._render(), 60); }
+  _destroy() { (this._charts || []).forEach(c => { try { c.destroy(); } catch (e) {} }); this._charts = []; }
+
+  _render() {
+    if (!window.ApexCharts) return; this._destroy();
+    const dark = this.state.theme === 'dark';
+    const txt = dark ? '#94A3B8' : '#6B7280'; const grid = dark ? '#243049' : '#EEF1F5'; const tip = dark ? 'dark' : 'light'; const font = "'Plus Jakarta Sans', sans-serif";
+    const el = document.getElementById('suc-chart'); if (!el) return;
+    const c = new ApexCharts(el, {
+      chart: { height: 300, type: 'bar', fontFamily: font, foreColor: txt, toolbar: { show: false } },
+      series: [{ name: 'Ventas', data: [612000, 438000, 234000] }, { name: 'Utilidad', data: [326000, 214000, 113000] }],
+      colors: ['#0DCAA8', '#10B981'],
+      plotOptions: { bar: { columnWidth: '55%', borderRadius: 6 } },
+      dataLabels: { enabled: false },
+      xaxis: { categories: ['Central', 'Naco', 'Santiago'], axisBorder: { show: false }, axisTicks: { show: false } },
+      yaxis: { labels: { formatter: v => 'RD$' + (v / 1000).toFixed(0) + 'k' } },
+      grid: { borderColor: grid, strokeDashArray: 4 }, legend: { position: 'top', horizontalAlign: 'right' }, tooltip: { theme: tip }
+    });
+    c.render(); this._charts = [c];
+  }
+
+  _stop(e) { if (e && e.stopPropagation) e.stopPropagation(); }
+  _fmt(n) { return 'RD$' + Number(n).toLocaleString('en-US'); }
+
+  renderVals() {
+    const dark = this.state.theme === 'dark';
+    const light = "--bg:#F4F6FA;--surface:#FFFFFF;--text:#1F2937;--text2:#6B7280;--border:#EAECEF;--hover:#F4F6FA;--sidebar:#16213E;--sb-text:#AEB8CC;--sb-hover:#22315A;--topbar:#FFFFFF;--shadow:0 1px 3px rgba(16,24,40,.07),0 1px 2px rgba(16,24,40,.04);";
+    const dk = "--bg:#0B1220;--surface:#16213E;--text:#F1F5F9;--text2:#94A3B8;--border:#243049;--hover:#1E2A45;--sidebar:#0E1830;--sb-text:#AEB8CC;--sb-hover:#1E2A45;--topbar:#16213E;--shadow:0 1px 3px rgba(0,0,0,.35);";
+
+    const branches = this.BRANCHES.map(b => ({
+      name: b.name, address: b.address, phone: b.phone, manager: b.manager, employees: b.employees, salesFmt: this._fmt(b.sales), estado: b.estado,
+      bannerStyle: { padding: '18px', background: 'linear-gradient(135deg,' + b.grad + ')' },
+      estadoStyle: { fontSize: '11px', fontWeight: 800, padding: '4px 11px', borderRadius: '8px', color: '#fff', background: 'rgba(255,255,255,.25)', backdropFilter: 'blur(4px)' }
+    }));
+
+    const compRows = this.COMP.map(r => ({
+      name: r.name, ventas: this._fmt(r.ventas), gastos: this._fmt(r.gastos), utilidad: this._fmt(r.utilidad), citas: r.citas, ticket: this._fmt(r.ticket),
+      dotStyle: { display: 'inline-block', width: '9px', height: '9px', borderRadius: '50%', background: r.dot, marginRight: '8px' }
+    }));
+
+    return {
+      themeStyle: dark ? dk : light,
+      themeIcon: dark ? 'bi-sun-fill' : 'bi-moon-stars',
+      toggleTheme: () => this.setState(s => ({ theme: s.theme === 'dark' ? 'light' : 'dark' })),
+      toggleFs: () => { try { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); } catch (e) {} },
+      sidebarOpen: this.state.sidebarOpen, backdropCls: this.state.sidebarOpen ? 'open' : '',
+      toggleSidebar: () => this.setState(s => ({ sidebarOpen: !s.sidebarOpen })),
+      branches, compRows,
+      mNew: this.state.mNew, openNew: () => this.setState({ mNew: true }), closeModals: () => this.setState({ mNew: false }), stop: (e) => this._stop(e)
+    };
+  }
+}
+</script>
+</body>
+</html>

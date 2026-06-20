@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  ::-webkit-scrollbar{width:9px;height:9px;}
+  ::-webkit-scrollbar-thumb{background:rgba(120,130,150,.4);border-radius:8px;}
+  ::-webkit-scrollbar-track{background:transparent;}
+  .pc-nav-desktop{display:flex;}
+  .pc-burger{display:none;}
+  .pc-grid-4{grid-template-columns:repeat(4,1fr);}
+  .pc-grid-3{grid-template-columns:repeat(3,1fr);}
+  .pc-grid-2{grid-template-columns:repeat(2,1fr);}
+  .pc-hero{grid-template-columns:1.3fr 1fr;}
+  @media (max-width:900px){
+    .pc-nav-desktop{display:none !important;}
+    .pc-burger{display:inline-flex !important;}
+    .pc-grid-4{grid-template-columns:repeat(2,1fr) !important;}
+    .pc-grid-3{grid-template-columns:repeat(2,1fr) !important;}
+    .pc-hero{grid-template-columns:1fr !important;}
+  }
+  @media (max-width:560px){
+    .pc-grid-4,.pc-grid-3,.pc-grid-2{grid-template-columns:1fr !important;}
+  }
+</style>
+</helmet>
+
+<div style="{{ themeStyle }}">
+<div style="min-height:100vh;background:var(--bg,#F4F6FA);font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--text,#1F2937);">
+
+  <!-- ============ HEADER PÚBLICO ============ -->
+  <header style="position:sticky;top:0;z-index:40;background:var(--surface,#fff);border-bottom:1px solid var(--border,#EAECEF);">
+    <div style="max-width:1140px;margin:0 auto;padding:0 18px;height:64px;display:flex;align-items:center;gap:16px;">
+      <div onClick="{{ goInicio }}" style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+        <div style="width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#0DCAA8,#00B894);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(13,202,168,.35);"><i class="bi bi-flower1" style="color:#fff;font-size:20px;"></i></div>
+        <div style="line-height:1.05;"><div style="font-weight:800;font-size:15px;letter-spacing:-.3px;color:var(--text,#1F2937);">Beauty &amp; Spa</div><div style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:#0DCAA8;">CLIENTE</div></div>
+      </div>
+
+      <nav class="pc-nav-desktop" style="flex:1;justify-content:center;gap:3px;">
+        <sc-for list="{{ nav }}" as="n" hint-placeholder-count="7"><button onClick="{{ n.go }}" style="{{ n.style }}">{{ n.label }}</button></sc-for>
+      </nav>
+      <div class="pc-nav-desktop" style="flex:1;"></div>
+
+      <button onClick="{{ toggleTheme }}" style="width:38px;height:38px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:16px;"><i class="bi {{ themeIcon }}"></i></button>
+      <button style="position:relative;width:38px;height:38px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:16px;"><i class="bi bi-bell"></i><span style="position:absolute;top:6px;right:7px;width:8px;height:8px;border-radius:50%;background:#EF4444;border:2px solid var(--surface,#fff);"></span></button>
+      <div style="display:flex;align-items:center;gap:9px;cursor:pointer;" onClick="{{ goPerfil }}">
+        <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#0DCAA8,#00B894);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;">MP</div>
+        <span class="pc-nav-desktop" style="font-size:13px;font-weight:700;color:var(--text,#1F2937);align-items:center;">María</span>
+      </div>
+      <button class="pc-burger" onClick="{{ toggleMenu }}" style="width:38px;height:38px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:18px;align-items:center;justify-content:center;"><i class="bi bi-list"></i></button>
+    </div>
+    <!-- mobile nav -->
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="border-top:1px solid var(--border,#EAECEF);padding:8px 18px 14px;display:flex;flex-direction:column;gap:4px;">
+        <sc-for list="{{ nav }}" as="n" hint-placeholder-count="7"><button onClick="{{ n.goClose }}" style="{{ n.mStyle }}">{{ n.label }}</button></sc-for>
+      </div>
+    </sc-if>
+  </header>
+
+  <main style="max-width:1140px;margin:0 auto;padding:22px 18px 40px;">
+
+    <!-- ============ INICIO ============ -->
+    <sc-if value="{{ vInicio }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <!-- hero -->
+        <div class="pc-hero" style="display:grid;gap:18px;">
+          <div style="background:linear-gradient(135deg,#0DCAA8,#00B894);border-radius:20px;padding:28px;color:#fff;position:relative;overflow:hidden;box-shadow:0 14px 34px rgba(13,202,168,.32);">
+            <div style="position:absolute;right:-30px;top:-30px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.12);"></div>
+            <div style="position:absolute;right:40px;bottom:-50px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.1);"></div>
+            <div style="position:relative;">
+              <div style="font-size:26px;font-weight:800;letter-spacing:-.5px;">Hola, María 👋</div>
+              <p style="margin:6px 0 20px;font-size:14px;opacity:.94;font-weight:500;">Nos alegra verte de nuevo. ¿Lista para consentirte?</p>
+              <button onClick="{{ goReservar }}" style="display:inline-flex;align-items:center;gap:9px;background:#fff;color:#00B894;border:none;font-weight:800;font-size:14.5px;padding:13px 22px;border-radius:13px;cursor:pointer;font-family:inherit;box-shadow:0 8px 18px rgba(0,0,0,.14);"><i class="bi bi-calendar-plus"></i>Reservar Cita</button>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;padding:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));display:flex;align-items:center;gap:13px;">
+              <div style="width:46px;height:46px;border-radius:12px;background:rgba(13,202,168,.13);color:#0DCAA8;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0;"><i class="bi bi-calendar-check"></i></div>
+              <div style="flex:1;"><div style="font-size:11.5px;color:var(--text2,#6B7280);font-weight:600;">Próxima cita</div><div style="font-size:14px;font-weight:800;color:var(--text,#1F2937);">Keratina · 24 Jun, 10:00 AM</div><div style="font-size:11.5px;color:var(--text2,#6B7280);">con Carla R.</div></div>
+            </div>
+            <div style="display:flex;gap:14px;">
+              <div style="flex:1;background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;padding:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));"><div style="font-size:11.5px;color:var(--text2,#6B7280);font-weight:600;">Puntos</div><div style="font-size:22px;font-weight:800;color:#F59E0B;">148</div></div>
+              <div style="flex:1;background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;padding:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));"><div style="font-size:11.5px;color:var(--text2,#6B7280);font-weight:600;">Membresía</div><div style="font-size:15px;font-weight:800;color:#8B5CF6;margin-top:3px;">Premium ✦</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- banner promo -->
+        <div style="display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,rgba(245,158,11,.16),rgba(245,158,11,.04));border:1px solid rgba(245,158,11,.3);border-radius:16px;padding:15px 20px;flex-wrap:wrap;">
+          <div style="width:42px;height:42px;border-radius:12px;background:rgba(245,158,11,.2);color:#F59E0B;display:flex;align-items:center;justify-content:center;font-size:20px;">🎂</div>
+          <div style="flex:1;min-width:200px;"><div style="font-size:14px;font-weight:800;color:var(--text,#1F2937);">¡Descuento de cumpleaños disponible!</div><div style="font-size:12.5px;color:var(--text2,#6B7280);">Tienes un 25% de descuento en cualquier servicio durante tu mes de cumpleaños.</div></div>
+          <button onClick="{{ goReservar }}" style="background:#F59E0B;color:#fff;border:none;font-weight:700;font-size:13px;padding:10px 16px;border-radius:11px;cursor:pointer;font-family:inherit;white-space:nowrap;">Usar ahora</button>
+        </div>
+
+        <!-- accesos rápidos -->
+        <div class="pc-grid-4" style="display:grid;gap:14px;">
+          <sc-for list="{{ quick }}" as="q" hint-placeholder-count="4">
+            <button onClick="{{ q.go }}" style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;padding:20px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:flex-start;gap:12px;" style-hover="border-color:#0DCAA8;"><div style="{{ q.iconStyle }}"><i class="bi {{ q.icon }}"></i></div><div style="text-align:left;"><div style="font-size:14px;font-weight:800;color:var(--text,#1F2937);">{{ q.label }}</div><div style="font-size:12px;color:var(--text2,#6B7280);">{{ q.sub }}</div></div></button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ RESERVAR (WIZARD) ============ -->
+    <sc-if value="{{ vReservar }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <div style="margin-bottom:18px;"><h1 style="margin:0;font-size:23px;font-weight:800;letter-spacing:-.4px;color:var(--text,#1F2937);">Reservar Cita</h1><p style="margin:4px 0 0;font-size:13.5px;color:var(--text2,#6B7280);">Reserva en línea en 4 simples pasos</p></div>
+
+        <sc-if value="{{ notConfirmed }}" hint-placeholder-val="{{ true }}">
+          <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:18px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));overflow:hidden;">
+            <!-- stepper -->
+            <div style="display:flex;border-bottom:1px solid var(--border,#EAECEF);">
+              <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+                <div style="flex:1;display:flex;align-items:center;justify-content:center;gap:9px;padding:15px 8px;border-bottom:3px solid {{ s.barColor }};"><span style="{{ s.numStyle }}">{{ s.num }}</span><span style="font-size:12.5px;font-weight:700;color:{{ s.labelColor }};">{{ s.label }}</span></div>
+              </sc-for>
+            </div>
+
+            <div style="padding:22px;">
+              <!-- paso 1 servicios -->
+              <sc-if value="{{ step1 }}" hint-placeholder-val="{{ true }}">
+                <div>
+                  <div style="font-size:15px;font-weight:800;color:var(--text,#1F2937);margin-bottom:14px;">Selecciona uno o más servicios</div>
+                  <div class="pc-grid-3" style="display:grid;gap:14px;">
+                    <sc-for list="{{ services }}" as="sv" hint-placeholder-count="6">
+                      <button onClick="{{ sv.toggle }}" style="{{ sv.cardStyle }}">
+                        <div style="height:96px;border-radius:11px;background-image:url({{ sv.img }});background-size:cover;background-position:center;position:relative;"><span style="{{ sv.checkStyle }}"><i class="bi bi-check-lg"></i></span></div>
+                        <div style="text-align:left;margin-top:11px;"><div style="font-size:13.5px;font-weight:800;color:var(--text,#1F2937);">{{ sv.name }}</div><div style="font-size:11.5px;color:var(--text2,#6B7280);margin:2px 0 8px;">{{ sv.duration }} · {{ sv.category }}</div><div style="font-size:15px;font-weight:800;color:#0DCAA8;">{{ sv.priceFmt }}</div></div>
+                      </button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+
+              <!-- paso 2 estilista -->
+              <sc-if value="{{ step2 }}" hint-placeholder-val="{{ false }}">
+                <div>
+                  <div style="font-size:15px;font-weight:800;color:var(--text,#1F2937);margin-bottom:14px;">Elige a tu profesional</div>
+                  <div class="pc-grid-4" style="display:grid;gap:14px;">
+                    <sc-for list="{{ stylists }}" as="st" hint-placeholder-count="4">
+                      <button onClick="{{ st.select }}" style="{{ st.cardStyle }}">
+                        <div style="width:64px;height:64px;border-radius:50%;background-image:url({{ st.img }});background-size:cover;background-position:center;background-color:#0DCAA8;"></div>
+                        <div style="font-size:13.5px;font-weight:800;color:var(--text,#1F2937);margin-top:10px;">{{ st.name }}</div>
+                        <div style="font-size:11.5px;color:var(--text2,#6B7280);">{{ st.role }}</div>
+                        <div style="font-size:11.5px;font-weight:700;color:#F59E0B;margin-top:4px;"><i class="bi bi-star-fill"></i> {{ st.rating }}</div>
+                      </button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+
+              <!-- paso 3 fecha y hora -->
+              <sc-if value="{{ step3 }}" hint-placeholder-val="{{ false }}">
+                <div>
+                  <div style="font-size:15px;font-weight:800;color:var(--text,#1F2937);margin-bottom:14px;">Selecciona fecha y hora</div>
+                  <div style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);margin-bottom:9px;">Días disponibles</div>
+                  <div style="display:flex;gap:9px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;">
+                    <sc-for list="{{ days }}" as="d" hint-placeholder-count="7"><button onClick="{{ d.select }}" style="{{ d.style }}"><div style="font-size:11px;font-weight:700;opacity:.8;">{{ d.dow }}</div><div style="font-size:18px;font-weight:800;">{{ d.day }}</div><div style="font-size:10.5px;opacity:.8;">{{ d.mon }}</div></button></sc-for>
+                  </div>
+                  <div style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);margin-bottom:9px;">Horarios libres</div>
+                  <div style="display:flex;flex-wrap:wrap;gap:9px;">
+                    <sc-for list="{{ slots }}" as="sl" hint-placeholder-count="8"><button onClick="{{ sl.select }}" disabled="{{ sl.disabled }}" style="{{ sl.style }}">{{ sl.time }}</button></sc-for>
+                  </div>
+                </div>
+              </sc-if>
+
+              <!-- paso 4 confirmacion -->
+              <sc-if value="{{ step4 }}" hint-placeholder-val="{{ false }}">
+                <div>
+                  <div style="font-size:15px;font-weight:800;color:var(--text,#1F2937);margin-bottom:14px;">Confirma tu reserva</div>
+                  <div style="background:var(--bg,#F4F6FA);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:11px;">
+                    <div style="display:flex;align-items:flex-start;gap:11px;"><i class="bi bi-scissors" style="color:#0DCAA8;font-size:16px;width:22px;"></i><div style="flex:1;"><div style="font-size:11.5px;color:var(--text2,#6B7280);font-weight:600;">Servicios</div><div style="font-size:13.5px;font-weight:700;color:var(--text,#1F2937);">{{ summaryServices }}</div></div></div>
+                    <div style="display:flex;align-items:center;gap:11px;"><i class="bi bi-person" style="color:#8B5CF6;font-size:16px;width:22px;"></i><div><div style="font-size:11.5px;color:var(--text2,#6B7280);font-weight:600;">Profesional</div><div style="font-size:13.5px;font-weight:700;color:var(--text,#1F2937);">{{ summaryStylist }}</div></div></div>
+                    <div style="display:flex;align-items:center;gap:11px;"><i class="bi bi-calendar3" style="color:#3B82F6;font-size:16px;width:22px;"></i><div><div style="font-size:11.5px;color:var(--text2,#6B7280);font-weight:600;">Fecha y hora</div><div style="font-size:13.5px;font-weight:700;color:var(--text,#1F2937);">{{ summaryDate }}</div></div></div>
+                    <div style="height:1px;background:var(--border,#EAECEF);margin:3px 0;"></div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;"><span style="font-size:14px;font-weight:800;color:var(--text,#1F2937);">Total estimado</span><span style="font-size:20px;font-weight:800;color:#0DCAA8;">{{ summaryTotal }}</span></div>
+                  </div>
+                  <div style="margin-top:14px;"><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Notas (opcional)</label><textarea placeholder="¿Alguna preferencia o alergia que debamos saber?" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:11px;padding:11px 13px;font-family:inherit;font-size:13px;outline:none;min-height:58px;resize:vertical;"></textarea></div>
+                </div>
+              </sc-if>
+            </div>
+
+            <!-- wizard footer -->
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 22px;border-top:1px solid var(--border,#EAECEF);">
+              <button onClick="{{ prevStep }}" style="{{ backBtnStyle }}"><i class="bi bi-arrow-left"></i> Atrás</button>
+              <button onClick="{{ nextStep }}" style="background:linear-gradient(135deg,#0DCAA8,#00B894);border:none;color:#fff;font-weight:800;font-size:13.5px;padding:12px 22px;border-radius:12px;cursor:pointer;font-family:inherit;box-shadow:0 8px 16px rgba(13,202,168,.32);">{{ nextLabel }}</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- confirmación exitosa -->
+        <sc-if value="{{ confirmed }}" hint-placeholder-val="{{ false }}">
+          <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:18px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));padding:40px 24px;text-align:center;">
+            <div style="width:72px;height:72px;border-radius:50%;background:rgba(16,185,129,.14);color:#10B981;display:flex;align-items:center;justify-content:center;font-size:38px;margin:0 auto 16px;"><i class="bi bi-check-lg"></i></div>
+            <div style="font-size:21px;font-weight:800;color:var(--text,#1F2937);">¡Reserva confirmada!</div>
+            <p style="margin:8px auto 4px;font-size:13.5px;color:var(--text2,#6B7280);max-width:380px;">{{ summaryServices }} con {{ summaryStylist }}<br/>{{ summaryDate }}</p>
+            <div style="display:inline-flex;align-items:center;gap:7px;background:rgba(37,211,102,.12);color:#25D366;font-weight:700;font-size:12.5px;padding:8px 14px;border-radius:10px;margin-top:10px;"><i class="bi bi-whatsapp"></i> Recibirás la confirmación por WhatsApp</div>
+            <div style="display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap;">
+              <button style="display:inline-flex;align-items:center;gap:7px;background:var(--bg,#F4F6FA);border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:13px;padding:11px 18px;border-radius:11px;cursor:pointer;font-family:inherit;"><i class="bi bi-calendar-plus"></i> Agregar a mi calendario</button>
+              <button onClick="{{ goCitas }}" style="background:linear-gradient(135deg,#0DCAA8,#00B894);border:none;color:#fff;font-weight:800;font-size:13px;padding:11px 20px;border-radius:11px;cursor:pointer;font-family:inherit;">Ver mis citas</button>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <!-- ============ MIS CITAS ============ -->
+    <sc-if value="{{ vCitas }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <div style="margin-bottom:16px;"><h1 style="margin:0;font-size:23px;font-weight:800;letter-spacing:-.4px;color:var(--text,#1F2937);">Mis Citas</h1></div>
+        <div style="display:inline-flex;gap:4px;background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);padding:5px;border-radius:12px;margin-bottom:16px;">
+          <button onClick="{{ citasProx }}" style="{{ sProx }}">Próximas</button>
+          <button onClick="{{ citasHist }}" style="{{ sHist }}">Historial</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <sc-for list="{{ citasList }}" as="c" hint-placeholder-count="2">
+            <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));padding:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+              <div style="{{ c.dateBoxStyle }}"><div style="font-size:20px;font-weight:800;line-height:1;">{{ c.day }}</div><div style="font-size:10.5px;font-weight:700;text-transform:uppercase;">{{ c.mon }}</div></div>
+              <div style="flex:1;min-width:160px;"><div style="font-size:15px;font-weight:800;color:var(--text,#1F2937);">{{ c.service }}</div><div style="font-size:12.5px;color:var(--text2,#6B7280);margin-top:3px;"><i class="bi bi-clock"></i> {{ c.time }} · <i class="bi bi-person"></i> {{ c.stylist }}</div></div>
+              <span style="{{ c.statusStyle }}">{{ c.status }}</span>
+              <div style="display:flex;gap:8px;">
+                <sc-for list="{{ c.actions }}" as="a" hint-placeholder-count="2"><button onClick="{{ a.onClick }}" style="{{ a.style }}"><i class="bi {{ a.icon }}"></i> {{ a.label }}</button></sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ MI HISTORIAL ============ -->
+    <sc-if value="{{ vHistorial }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:22px;">
+        <div><h1 style="margin:0;font-size:23px;font-weight:800;letter-spacing:-.4px;color:var(--text,#1F2937);">Mi Historial</h1><p style="margin:4px 0 0;font-size:13.5px;color:var(--text2,#6B7280);">Tus servicios recibidos</p></div>
+
+        <!-- timeline -->
+        <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));padding:20px;">
+          <sc-for list="{{ historyTimeline }}" as="h" hint-placeholder-count="3">
+            <div style="display:flex;gap:14px;">
+              <div style="display:flex;flex-direction:column;align-items:center;"><div style="width:13px;height:13px;border-radius:50%;background:#0DCAA8;margin-top:4px;"></div><div style="{{ h.lineStyle }}"></div></div>
+              <div style="padding-bottom:18px;flex:1;">
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;"><div style="font-size:14px;font-weight:800;color:var(--text,#1F2937);">{{ h.service }}</div><div style="font-size:13px;font-weight:800;color:#0DCAA8;">{{ h.amount }}</div></div>
+                <div style="font-size:12px;color:var(--text2,#6B7280);margin:2px 0 8px;">{{ h.date }} · con {{ h.stylist }}</div>
+                <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:11.5px;color:var(--text2,#6B7280);font-weight:600;">Tu calificación:</span>
+                  <div style="display:flex;gap:2px;"><sc-for list="{{ h.stars }}" as="s" hint-placeholder-count="5"><i onClick="{{ s.set }}" class="bi {{ s.icon }}" style="color:#F59E0B;font-size:15px;cursor:pointer;"></i></sc-for></div>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+
+        <!-- galería antes/después -->
+        <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));padding:20px;">
+          <div style="font-size:15px;font-weight:800;color:var(--text,#1F2937);margin-bottom:4px;">Mi galería Antes / Después</div>
+          <p style="margin:0 0 16px;font-size:12.5px;color:var(--text2,#6B7280);">Desliza para comparar · Keratina (15 May 2026)</p>
+          <div style="position:relative;width:100%;max-width:520px;margin:0 auto;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:#ccc;user-select:none;">
+            <div style="position:absolute;inset:0;background-image:url({{ afterImg }});background-size:cover;background-position:center;"></div>
+            <div style="position:absolute;inset:0;width:{{ baPct }}%;overflow:hidden;background-image:url({{ beforeImg }});background-size:cover;background-position:center;border-right:3px solid #fff;"></div>
+            <span style="position:absolute;top:12px;left:12px;background:rgba(8,12,24,.6);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:8px;">ANTES</span>
+            <span style="position:absolute;top:12px;right:12px;background:#0DCAA8;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:8px;">DESPUÉS</span>
+          </div>
+          <input type="range" min="0" max="100" value="{{ baPct }}" onInput="{{ onBaSlide }}" style="width:100%;max-width:520px;display:block;margin:14px auto 0;accent-color:#0DCAA8;" />
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ PUNTOS ============ -->
+    <sc-if value="{{ vPuntos }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div><h1 style="margin:0;font-size:23px;font-weight:800;letter-spacing:-.4px;color:var(--text,#1F2937);">Mis Puntos y Recompensas</h1></div>
+        <div style="background:linear-gradient(135deg,#F59E0B,#FBBF24);border-radius:20px;padding:26px;color:#fff;box-shadow:0 14px 30px rgba(245,158,11,.32);">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+            <div><div style="font-size:13px;font-weight:600;opacity:.95;">Saldo de puntos</div><div style="font-size:40px;font-weight:800;line-height:1.1;">148 <span style="font-size:18px;font-weight:700;opacity:.9;">pts</span></div><div style="font-size:13px;opacity:.95;">Equivale a RD$1,480 en servicios</div></div>
+            <div style="background:rgba(255,255,255,.22);backdrop-filter:blur(4px);padding:9px 16px;border-radius:12px;text-align:center;"><div style="font-size:11px;font-weight:600;opacity:.95;">Nivel actual</div><div style="font-size:18px;font-weight:800;">Oro ★</div></div>
+          </div>
+          <div style="margin-top:20px;"><div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;margin-bottom:6px;"><span>Oro</span><span>52 pts para VIP</span></div><div style="height:9px;background:rgba(255,255,255,.3);border-radius:6px;overflow:hidden;"><div style="height:100%;width:74%;background:#fff;border-radius:6px;"></div></div></div>
+        </div>
+
+        <div>
+          <div style="font-size:15px;font-weight:800;color:var(--text,#1F2937);margin-bottom:14px;">Catálogo de recompensas</div>
+          <div class="pc-grid-4" style="display:grid;gap:14px;">
+            <sc-for list="{{ rewards }}" as="r" hint-placeholder-count="4">
+              <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));padding:18px;display:flex;flex-direction:column;gap:11px;">
+                <div style="{{ r.iconStyle }}"><i class="bi {{ r.icon }}"></i></div>
+                <div style="flex:1;"><div style="font-size:13.5px;font-weight:800;color:var(--text,#1F2937);line-height:1.25;">{{ r.name }}</div><div style="font-size:13px;font-weight:800;color:#F59E0B;margin-top:5px;">{{ r.cost }} pts</div></div>
+                <button onClick="{{ r.redeem }}" disabled="{{ r.disabled }}" style="{{ r.btnStyle }}">{{ r.btnLabel }}</button>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));overflow:hidden;">
+          <div style="padding:16px 20px;border-bottom:1px solid var(--border,#EAECEF);font-size:14px;font-weight:800;color:var(--text,#1F2937);">Historial de puntos</div>
+          <sc-for list="{{ pointsHistory }}" as="p" hint-placeholder-count="4">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 20px;border-bottom:1px solid var(--border,#EAECEF);"><div><div style="font-size:13px;font-weight:700;color:var(--text,#1F2937);">{{ p.concept }}</div><div style="font-size:11.5px;color:var(--text2,#6B7280);">{{ p.date }}</div></div><span style="font-size:14px;font-weight:800;color:{{ p.color }};">{{ p.amount }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ MEMBRESÍA ============ -->
+    <sc-if value="{{ vMembresia }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div><h1 style="margin:0;font-size:23px;font-weight:800;letter-spacing:-.4px;color:var(--text,#1F2937);">Mi Membresía</h1></div>
+        <div style="background:linear-gradient(135deg,#8B5CF6,#6366F1);border-radius:20px;padding:26px;color:#fff;box-shadow:0 14px 30px rgba(139,92,246,.3);">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;"><div><div style="font-size:13px;opacity:.95;font-weight:600;">Plan actual</div><div style="font-size:26px;font-weight:800;">Premium ✦</div></div><span style="background:rgba(255,255,255,.22);padding:7px 14px;border-radius:10px;font-size:12px;font-weight:700;">Renueva: 15 Jul 2026</span></div>
+        </div>
+        <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));padding:20px;">
+          <div style="font-size:14px;font-weight:800;color:var(--text,#1F2937);margin-bottom:16px;">Servicios incluidos este mes</div>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <sc-for list="{{ memBenefits }}" as="b" hint-placeholder-count="3">
+              <div><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--text,#1F2937);margin-bottom:6px;"><span>{{ b.label }}</span><span style="color:var(--text2,#6B7280);">{{ b.usedText }}</span></div><div style="height:8px;background:var(--bg,#F4F6FA);border-radius:6px;overflow:hidden;"><div style="{{ b.barStyle }}"></div></div></div>
+            </sc-for>
+          </div>
+          <button style="margin-top:20px;width:100%;background:linear-gradient(135deg,#8B5CF6,#6366F1);border:none;color:#fff;font-weight:800;font-size:14px;padding:13px;border-radius:12px;cursor:pointer;font-family:inherit;box-shadow:0 8px 16px rgba(139,92,246,.3);">Renovar Membresía</button>
+        </div>
+        <div>
+          <div style="font-size:15px;font-weight:800;color:var(--text,#1F2937);margin-bottom:14px;">Otros planes disponibles</div>
+          <div class="pc-grid-3" style="display:grid;gap:14px;">
+            <sc-for list="{{ plans }}" as="p" hint-placeholder-count="3">
+              <div style="{{ p.cardStyle }}">
+                <div style="font-size:15px;font-weight:800;color:var(--text,#1F2937);">{{ p.name }}</div>
+                <div style="font-size:24px;font-weight:800;color:#0DCAA8;margin:6px 0;">{{ p.price }}<span style="font-size:12px;color:var(--text2,#6B7280);font-weight:600;">/mes</span></div>
+                <div style="display:flex;flex-direction:column;gap:7px;margin:10px 0 14px;"><sc-for list="{{ p.feats }}" as="f" hint-placeholder-count="3"><div style="font-size:12.5px;color:var(--text2,#6B7280);"><i class="bi bi-check2" style="color:#0DCAA8;"></i> {{ f }}</div></sc-for></div>
+                <button style="{{ p.btnStyle }}">{{ p.btnLabel }}</button>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ TIENDA ============ -->
+    <sc-if value="{{ vTienda }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+          <div><h1 style="margin:0;font-size:23px;font-weight:800;letter-spacing:-.4px;color:var(--text,#1F2937);">Tienda</h1><p style="margin:4px 0 0;font-size:13.5px;color:var(--text2,#6B7280);">Productos profesionales para llevar a casa</p></div>
+          <button onClick="{{ openCart }}" style="position:relative;display:inline-flex;align-items:center;gap:8px;background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:13px;padding:10px 16px;border-radius:11px;cursor:pointer;font-family:inherit;"><i class="bi bi-bag" style="color:#0DCAA8;"></i> Carrito <sc-if value="{{ hasCart }}" hint-placeholder-val="{{ false }}"><span style="background:#0DCAA8;color:#fff;font-size:11px;font-weight:800;min-width:19px;height:19px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px;">{{ cartCount }}</span></sc-if></button>
+        </div>
+        <div class="pc-grid-4" style="display:grid;gap:14px;">
+          <sc-for list="{{ products }}" as="p" hint-placeholder-count="6">
+            <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));overflow:hidden;display:flex;flex-direction:column;">
+              <div style="height:130px;background-image:url({{ p.img }});background-size:cover;background-position:center;"></div>
+              <div style="padding:14px;display:flex;flex-direction:column;gap:4px;flex:1;">
+                <div style="font-size:13.5px;font-weight:800;color:var(--text,#1F2937);line-height:1.25;">{{ p.name }}</div>
+                <div style="font-size:11.5px;color:var(--text2,#6B7280);">{{ p.brand }}</div>
+                <div style="font-size:16px;font-weight:800;color:#0DCAA8;margin-top:6px;">{{ p.priceFmt }}</div>
+                <button onClick="{{ p.add }}" style="margin-top:10px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:rgba(13,202,168,.12);border:none;color:#0DCAA8;font-weight:700;font-size:12.5px;padding:10px;border-radius:10px;cursor:pointer;font-family:inherit;"><i class="bi bi-bag-plus"></i> Agregar</button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ FACTURAS ============ -->
+    <sc-if value="{{ vFacturas }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <div style="margin-bottom:16px;"><h1 style="margin:0;font-size:23px;font-weight:800;letter-spacing:-.4px;color:var(--text,#1F2937);">Mis Facturas</h1></div>
+        <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));overflow:hidden;">
+          <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;min-width:560px;">
+              <thead><tr style="background:var(--bg,#F4F6FA);">
+                <th style="padding:12px 16px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);"># Factura</th>
+                <th style="padding:12px 8px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">NCF</th>
+                <th style="padding:12px 8px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Fecha</th>
+                <th style="padding:12px 8px;text-align:right;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Monto</th>
+                <th style="padding:12px 8px;text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Estado</th>
+                <th style="padding:12px 16px;text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">PDF</th>
+              </tr></thead>
+              <tbody>
+                <sc-for list="{{ invoices }}" as="f" hint-placeholder-count="4">
+                  <tr style="border-top:1px solid var(--border,#EAECEF);" style-hover="background:var(--hover,#F4F6FA);">
+                    <td style="padding:12px 16px;font-size:13px;font-weight:800;color:#0DCAA8;">{{ f.num }}</td>
+                    <td style="padding:12px 8px;font-size:12px;font-family:monospace;color:var(--text2,#6B7280);">{{ f.ncf }}</td>
+                    <td style="padding:12px 8px;font-size:12.5px;color:var(--text2,#6B7280);">{{ f.date }}</td>
+                    <td style="padding:12px 8px;text-align:right;font-size:13px;font-weight:800;color:var(--text,#1F2937);">{{ f.amount }}</td>
+                    <td style="padding:12px 8px;text-align:center;"><span style="font-size:11px;font-weight:800;color:#10B981;background:rgba(16,185,129,.13);padding:3px 10px;border-radius:8px;">{{ f.status }}</span></td>
+                    <td style="padding:12px 16px;text-align:center;"><button style="width:32px;height:32px;border:none;border-radius:9px;background:rgba(239,68,68,.12);color:#EF4444;cursor:pointer;font-size:14px;"><i class="bi bi-file-earmark-pdf"></i></button></td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ PERFIL ============ -->
+    <sc-if value="{{ vPerfil }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <div style="margin-bottom:16px;"><h1 style="margin:0;font-size:23px;font-weight:800;letter-spacing:-.4px;color:var(--text,#1F2937);">Mi Perfil</h1></div>
+        <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));padding:22px;">
+          <div style="display:flex;align-items:center;gap:16px;margin-bottom:22px;flex-wrap:wrap;">
+            <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#0DCAA8,#00B894);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px;">MP</div>
+            <div><div style="font-size:18px;font-weight:800;color:var(--text,#1F2937);">María Pérez</div><div style="font-size:12.5px;color:var(--text2,#6B7280);">Cliente desde marzo 2024 · Nivel Oro</div><button style="margin-top:8px;background:var(--bg,#F4F6FA);border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:12px;padding:8px 13px;border-radius:10px;cursor:pointer;font-family:inherit;"><i class="bi bi-camera"></i> Cambiar foto</button></div>
+          </div>
+          <div class="pc-grid-2" style="display:grid;gap:14px;">
+            <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Nombre completo</label><input value="María Pérez" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;" /></div>
+            <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">WhatsApp / Teléfono</label><input value="(809) 555-3344" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;" /></div>
+            <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Email</label><input value="maria.perez@email.com" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;" /></div>
+            <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Cumpleaños</label><input value="14/03/1990" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;" /></div>
+            <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Preferencias de tratamientos</label><input value="Keratina, Manicure Gel, Faciales" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;" /></div>
+            <div><label style="font-size:12px;font-weight:700;color:#EF4444;">Alergias</label><input value="Ninguna conocida" style="margin-top:5px;width:100%;border:1px solid rgba(239,68,68,.4);background:rgba(239,68,68,.05);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;" /></div>
+          </div>
+          <div style="margin-top:18px;padding-top:18px;border-top:1px solid var(--border,#EAECEF);">
+            <div style="font-size:13px;font-weight:800;color:var(--text,#1F2937);margin-bottom:12px;">Preferencias de notificación</div>
+            <div style="display:flex;flex-direction:column;gap:0;border:1px solid var(--border,#EAECEF);border-radius:12px;overflow:hidden;">
+              <sc-for list="{{ notifPrefs }}" as="t" hint-placeholder-count="3">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 16px;border-bottom:1px solid var(--border,#EAECEF);"><div style="display:flex;align-items:center;gap:11px;"><i class="bi {{ t.icon }}" style="color:{{ t.color }};font-size:16px;width:20px;"></i><span style="font-size:13.5px;font-weight:700;color:var(--text,#1F2937);">{{ t.label }}</span></div><span onClick="{{ t.toggle }}" style="{{ t.trackStyle }}"><span style="{{ t.knobStyle }}"></span></span></div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px;"><button style="background:linear-gradient(135deg,#0DCAA8,#00B894);border:none;color:#fff;font-weight:800;font-size:13.5px;padding:12px 22px;border-radius:12px;cursor:pointer;font-family:inherit;box-shadow:0 8px 16px rgba(13,202,168,.32);">Guardar cambios</button></div>
+        </div>
+      </div>
+    </sc-if>
+
+  </main>
+
+  <!-- ============ FOOTER PÚBLICO ============ -->
+  <footer style="background:var(--sidebar,#16213E);color:#AEB8CC;margin-top:20px;">
+    <div style="max-width:1140px;margin:0 auto;padding:36px 18px 24px;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:28px;" class="pc-grid-3">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;"><div style="width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#0DCAA8,#00B894);display:flex;align-items:center;justify-content:center;"><i class="bi bi-flower1" style="color:#fff;font-size:20px;"></i></div><div style="color:#fff;font-weight:800;font-size:16px;">Beauty &amp; Spa</div></div>
+        <p style="margin:0;font-size:12.5px;line-height:1.6;max-width:280px;">Tu espacio de belleza y bienestar en República Dominicana. Reserva, relájate y luce espectacular.</p>
+        <div style="display:flex;gap:9px;margin-top:14px;">
+          <a href="#" style="width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.08);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:16px;"><i class="bi bi-instagram"></i></a>
+          <a href="#" style="width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.08);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:16px;"><i class="bi bi-facebook"></i></a>
+          <a href="#" style="width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.08);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:16px;"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <div style="color:#fff;font-weight:700;font-size:13px;margin-bottom:12px;">Contacto</div>
+        <div style="font-size:12.5px;line-height:2;"><div><i class="bi bi-geo-alt" style="color:#0DCAA8;"></i> Av. Tiradentes #45, Naco</div><div><i class="bi bi-telephone" style="color:#0DCAA8;"></i> (809) 555-1234</div><div><i class="bi bi-clock" style="color:#0DCAA8;"></i> Lun–Sáb · 9AM–8PM</div></div>
+      </div>
+      <div>
+        <div style="color:#fff;font-weight:700;font-size:13px;margin-bottom:12px;">Enlaces</div>
+        <div style="font-size:12.5px;line-height:2;"><div><a href="#" style="color:#AEB8CC;text-decoration:none;">Términos y condiciones</a></div><div><a href="#" style="color:#AEB8CC;text-decoration:none;">Política de privacidad</a></div><div><a href="#" style="color:#AEB8CC;text-decoration:none;">Política de cancelación</a></div></div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.08);padding:16px 18px;text-align:center;font-size:12px;">© 2014–2026 Beauty &amp; Spa Manager · República Dominicana 🇩🇴</div>
+  </footer>
+
+</div>
+
+<!-- ============ CARRITO (drawer) ============ -->
+<sc-if value="{{ cartOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeCart }}" style="position:fixed;inset:0;z-index:80;background:rgba(8,12,24,.5);"></div>
+  <div style="position:fixed;top:0;right:0;bottom:0;z-index:81;width:380px;max-width:90vw;background:var(--surface,#fff);box-shadow:-12px 0 40px rgba(8,12,24,.3);display:flex;flex-direction:column;font-family:'Plus Jakarta Sans',sans-serif;">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--border,#EAECEF);"><div style="font-size:17px;font-weight:800;color:var(--text,#1F2937);">Tu carrito</div><button onClick="{{ closeCart }}" style="width:32px;height:32px;border:none;border-radius:9px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:15px;"><i class="bi bi-x-lg"></i></button></div>
+    <div style="flex:1;overflow-y:auto;padding:14px 20px;">
+      <sc-if value="{{ hasCart }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:13px;">
+          <sc-for list="{{ cartItems }}" as="c" hint-placeholder-count="2">
+            <div style="display:flex;gap:12px;align-items:center;"><div style="width:54px;height:54px;border-radius:11px;background-image:url({{ c.img }});background-size:cover;background-position:center;flex-shrink:0;"></div><div style="flex:1;min-width:0;"><div style="font-size:13px;font-weight:700;color:var(--text,#1F2937);">{{ c.name }}</div><div style="font-size:12.5px;font-weight:800;color:#0DCAA8;">{{ c.priceFmt }}</div></div><div style="display:flex;align-items:center;gap:7px;"><button onClick="{{ c.dec }}" style="width:26px;height:26px;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);border-radius:8px;cursor:pointer;color:var(--text,#1F2937);font-size:12px;">−</button><span style="font-size:13px;font-weight:700;min-width:18px;text-align:center;color:var(--text,#1F2937);">{{ c.qty }}</span><button onClick="{{ c.inc }}" style="width:26px;height:26px;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);border-radius:8px;cursor:pointer;color:var(--text,#1F2937);font-size:12px;">+</button></div></div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ cartEmpty }}" hint-placeholder-val="{{ false }}">
+        <div style="text-align:center;padding:50px 20px;color:var(--text2,#6B7280);"><i class="bi bi-bag" style="font-size:40px;opacity:.4;"></i><div style="font-size:13.5px;font-weight:600;margin-top:12px;">Tu carrito está vacío</div></div>
+      </sc-if>
+    </div>
+    <sc-if value="{{ hasCart }}" hint-placeholder-val="{{ false }}">
+      <div style="border-top:1px solid var(--border,#EAECEF);padding:18px 20px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:14px;"><span style="font-size:14px;font-weight:700;color:var(--text2,#6B7280);">Total</span><span style="font-size:20px;font-weight:800;color:#0DCAA8;">{{ cartTotal }}</span></div>
+        <button onClick="{{ openCheckout }}" style="width:100%;background:linear-gradient(135deg,#0DCAA8,#00B894);border:none;color:#fff;font-weight:800;font-size:14px;padding:13px;border-radius:12px;cursor:pointer;font-family:inherit;box-shadow:0 8px 16px rgba(13,202,168,.32);">Finalizar compra</button>
+      </div>
+    </sc-if>
+  </div>
+</sc-if>
+
+<!-- ============ MODAL CHECKOUT ============ -->
+<sc-if value="{{ mCheckout }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeModals }}" style="position:fixed;inset:0;z-index:90;background:rgba(8,12,24,.55);display:flex;align-items:center;justify-content:center;padding:20px;font-family:'Plus Jakarta Sans',sans-serif;">
+    <div onClick="{{ stop }}" style="width:440px;max-width:100%;background:var(--surface,#fff);border-radius:18px;box-shadow:0 24px 60px rgba(8,12,24,.4);">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border,#EAECEF);"><div style="font-size:17px;font-weight:800;color:var(--text,#1F2937);">Finalizar compra</div><button onClick="{{ closeModals }}" style="width:32px;height:32px;border:none;border-radius:9px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:15px;"><i class="bi bi-x-lg"></i></button></div>
+      <div style="padding:22px;display:flex;flex-direction:column;gap:14px;">
+        <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Entrega</label><div style="display:flex;gap:10px;margin-top:6px;"><label style="flex:1;display:flex;align-items:center;gap:8px;padding:11px;border:1px solid #0DCAA8;background:rgba(13,202,168,.06);border-radius:10px;cursor:pointer;"><input type="radio" name="ent" checked /><span style="font-size:12.5px;font-weight:700;color:var(--text,#1F2937);">Recoger en sucursal</span></label><label style="flex:1;display:flex;align-items:center;gap:8px;padding:11px;border:1px solid var(--border,#EAECEF);border-radius:10px;cursor:pointer;"><input type="radio" name="ent" /><span style="font-size:12.5px;font-weight:700;color:var(--text,#1F2937);">Delivery</span></label></div></div>
+        <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Método de pago</label><select style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;cursor:pointer;"><option>Tarjeta de crédito/débito</option><option>Transferencia</option><option>Pago en sucursal</option></select></div>
+        <div style="background:var(--bg,#F4F6FA);border-radius:11px;padding:14px;display:flex;justify-content:space-between;align-items:center;"><span style="font-size:14px;font-weight:700;color:var(--text2,#6B7280);">Total a pagar</span><span style="font-size:19px;font-weight:800;color:#0DCAA8;">{{ cartTotal }}</span></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;padding:16px 22px;border-top:1px solid var(--border,#EAECEF);"><button onClick="{{ closeModals }}" style="background:var(--bg,#F4F6FA);border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:13.5px;padding:11px 18px;border-radius:11px;cursor:pointer;font-family:inherit;">Cancelar</button><button onClick="{{ finishOrder }}" style="background:linear-gradient(135deg,#0DCAA8,#00B894);border:none;color:#fff;font-weight:800;font-size:13.5px;padding:11px 20px;border-radius:11px;cursor:pointer;font-family:inherit;">Confirmar pago</button></div>
+    </div>
+  </div>
+</sc-if>
+
+<!-- ============ MODAL CANJEAR ============ -->
+<sc-if value="{{ mRedeem }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeModals }}" style="position:fixed;inset:0;z-index:90;background:rgba(8,12,24,.55);display:flex;align-items:center;justify-content:center;padding:20px;font-family:'Plus Jakarta Sans',sans-serif;">
+    <div onClick="{{ stop }}" style="width:380px;max-width:100%;background:var(--surface,#fff);border-radius:18px;box-shadow:0 24px 60px rgba(8,12,24,.4);text-align:center;padding:30px 24px;">
+      <div style="width:64px;height:64px;border-radius:16px;background:rgba(245,158,11,.14);color:#F59E0B;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 16px;"><i class="bi bi-gift"></i></div>
+      <div style="font-size:18px;font-weight:800;color:var(--text,#1F2937);">Canjear recompensa</div>
+      <p style="margin:8px 0 20px;font-size:13px;color:var(--text2,#6B7280);">¿Deseas canjear <strong style="color:var(--text,#1F2937);">{{ redeemName }}</strong> por <strong style="color:#F59E0B;">{{ redeemCost }} pts</strong>?</p>
+      <div style="display:flex;gap:10px;justify-content:center;"><button onClick="{{ closeModals }}" style="flex:1;background:var(--bg,#F4F6FA);border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:13.5px;padding:11px;border-radius:11px;cursor:pointer;font-family:inherit;">Cancelar</button><button onClick="{{ closeModals }}" style="flex:1;background:linear-gradient(135deg,#F59E0B,#FBBF24);border:none;color:#fff;font-weight:800;font-size:13.5px;padding:11px;border-radius:11px;cursor:pointer;font-family:inherit;">Canjear</button></div>
+    </div>
+  </div>
+</sc-if>
+
+<!-- ============ MODAL CANCELAR / REPROGRAMAR ============ -->
+<sc-if value="{{ mCancel }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeModals }}" style="position:fixed;inset:0;z-index:90;background:rgba(8,12,24,.55);display:flex;align-items:center;justify-content:center;padding:20px;font-family:'Plus Jakarta Sans',sans-serif;">
+    <div onClick="{{ stop }}" style="width:400px;max-width:100%;background:var(--surface,#fff);border-radius:18px;box-shadow:0 24px 60px rgba(8,12,24,.4);">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border,#EAECEF);"><div style="font-size:16px;font-weight:800;color:var(--text,#1F2937);">{{ cancelTitle }}</div><button onClick="{{ closeModals }}" style="width:32px;height:32px;border:none;border-radius:9px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:15px;"><i class="bi bi-x-lg"></i></button></div>
+      <div style="padding:22px;">
+        <div style="display:flex;align-items:flex-start;gap:11px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.28);border-radius:11px;padding:13px 15px;font-size:12.5px;color:var(--text2,#6B7280);line-height:1.5;"><i class="bi bi-info-circle" style="color:#F59E0B;font-size:15px;margin-top:1px;"></i><div>Puedes cancelar o reprogramar sin penalidad hasta <strong style="color:var(--text,#1F2937);">24 horas antes</strong> de tu cita.</div></div>
+        <p style="margin:16px 0 0;font-size:13.5px;color:var(--text,#1F2937);">{{ cancelMsg }}</p>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;padding:16px 22px;border-top:1px solid var(--border,#EAECEF);"><button onClick="{{ closeModals }}" style="background:var(--bg,#F4F6FA);border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:13.5px;padding:11px 18px;border-radius:11px;cursor:pointer;font-family:inherit;">Volver</button><button onClick="{{ closeModals }}" style="{{ cancelBtnStyle }}">{{ cancelBtnLabel }}</button></div>
+    </div>
+  </div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1140,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { theme: 'light', menuOpen: false, view: 'inicio',
+    step: 1, selServices: { keratina: true }, selStylist: 'Carla Rosario', selDay: 0, selSlot: '10:00', confirmed: false,
+    citasTab: 'prox', baPct: 50, ratings: { 0: 5, 1: 4, 2: 5 },
+    cart: {}, cartOpen: false, mCheckout: false, mRedeem: false, mCancel: false, cancelMode: 'cancel',
+    redeemName: '', redeemCost: 0,
+    notif: { whatsapp: true, email: true, promos: false } };
+
+  NAV = [
+    { k: 'inicio', label: 'Inicio' }, { k: 'reservar', label: 'Reservar' }, { k: 'citas', label: 'Mis Citas' },
+    { k: 'historial', label: 'Mi Historial' }, { k: 'puntos', label: 'Puntos' }, { k: 'tienda', label: 'Tienda' }, { k: 'facturas', label: 'Facturas' }
+  ];
+
+  SERVICES = [
+    { id: 'manicure', name: 'Manicure Gel', category: 'Uñas', duration: '45 min', price: 1200, img: 'https://placehold.co/400x300/0DCAA8/ffffff?text=Manicure' },
+    { id: 'pedicure', name: 'Pedicure Spa', category: 'Uñas', duration: '60 min', price: 1500, img: 'https://placehold.co/400x300/8B5CF6/ffffff?text=Pedicure' },
+    { id: 'botox', name: 'Botox Capilar', category: 'Tratamientos', duration: '90 min', price: 3500, img: 'https://placehold.co/400x300/3B82F6/ffffff?text=Botox' },
+    { id: 'facial', name: 'Facial Hidratante', category: 'Faciales', duration: '60 min', price: 1800, img: 'https://placehold.co/400x300/F59E0B/ffffff?text=Facial' },
+    { id: 'masaje', name: 'Masaje Relajante', category: 'Masajes', duration: '60 min', price: 2500, img: 'https://placehold.co/400x300/EC4899/ffffff?text=Masaje' },
+    { id: 'keratina', name: 'Keratina', category: 'Cabello', duration: '120 min', price: 4500, img: 'https://placehold.co/400x300/10B981/ffffff?text=Keratina' }
+  ];
+
+  STYLISTS = [
+    { name: 'Carla Rosario', role: 'Estilista Senior', rating: '4.9', img: 'https://placehold.co/200x200/0DCAA8/ffffff?text=CR' },
+    { name: 'Yochi Martínez', role: 'Especialista', rating: '4.8', img: 'https://placehold.co/200x200/8B5CF6/ffffff?text=YM' },
+    { name: 'Andrea Peña', role: 'Estilista', rating: '4.7', img: 'https://placehold.co/200x200/3B82F6/ffffff?text=AP' },
+    { name: 'Sin preferencia', role: 'Cualquier disponible', rating: '—', img: 'https://placehold.co/200x200/9AA6BC/ffffff?text=%3F' }
+  ];
+
+  DAYS = [
+    { dow: 'Lun', day: '23', mon: 'Jun' }, { dow: 'Mar', day: '24', mon: 'Jun' }, { dow: 'Mié', day: '25', mon: 'Jun' },
+    { dow: 'Jue', day: '26', mon: 'Jun' }, { dow: 'Vie', day: '27', mon: 'Jun' }, { dow: 'Sáb', day: '28', mon: 'Jun' }, { dow: 'Lun', day: '30', mon: 'Jun' }
+  ];
+  SLOTS = [
+    { time: '9:00', off: false }, { time: '10:00', off: false }, { time: '11:00', off: true }, { time: '12:00', off: false },
+    { time: '2:00', off: false }, { time: '3:00', off: true }, { time: '4:00', off: false }, { time: '5:00', off: false }
+  ];
+
+  PRODUCTS = [
+    { id: 'p1', name: 'Shampoo Profesional', brand: "L'Oréal", price: 900, img: 'https://placehold.co/400x300/0DCAA8/ffffff?text=Shampoo' },
+    { id: 'p2', name: 'Crema Hidratante Facial', brand: 'Cetaphil', price: 1100, img: 'https://placehold.co/400x300/3B82F6/ffffff?text=Crema' },
+    { id: 'p3', name: 'Aceite de Argán', brand: 'Moroccanoil', price: 1800, img: 'https://placehold.co/400x300/F59E0B/ffffff?text=Argan' },
+    { id: 'p4', name: 'Sérum Vitamina C', brand: 'The Ordinary', price: 1250, img: 'https://placehold.co/400x300/8B5CF6/ffffff?text=Serum' },
+    { id: 'p5', name: 'Base de Maquillaje', brand: 'MAC', price: 1600, img: 'https://placehold.co/400x300/EC4899/ffffff?text=Base' },
+    { id: 'p6', name: 'Mascarilla Aloe', brand: 'Natura', price: 650, img: 'https://placehold.co/400x300/10B981/ffffff?text=Aloe' }
+  ];
+
+  REWARDS = [
+    { name: 'Manicure Gel gratis', cost: 80, icon: 'bi-hand-index-thumb', color: '#0DCAA8' },
+    { name: 'Producto sorpresa', cost: 60, icon: 'bi-box2-heart', color: '#3B82F6' },
+    { name: 'Facial 50% descuento', cost: 120, icon: 'bi-flower2', color: '#F59E0B' },
+    { name: 'Masaje relajante gratis', cost: 200, icon: 'bi-emoji-smile', color: '#8B5CF6' }
+  ];
+
+  POINTSHIST = [
+    { concept: 'Compra · Keratina + Tinte', date: '20 Jun 2026', amount: '+33', up: true },
+    { concept: 'Canje · Manicure gratis', date: '02 Jun 2026', amount: '−80', up: false },
+    { concept: 'Compra · Botox Capilar', date: '02 Jun 2026', amount: '+35', up: true },
+    { concept: 'Bono de cumpleaños', date: '14 Mar 2026', amount: '+50', up: true }
+  ];
+
+  componentDidMount() { try { const t = localStorage.getItem('bsm-theme'); if (t === 'dark' || t === 'light') this.setState({ theme: t }); } catch (e) {} }
+  componentDidUpdate(_, prev) { if (prev && prev.theme !== this.state.theme) { try { localStorage.setItem('bsm-theme', this.state.theme); } catch (e) {} } }
+
+  _stop(e) { if (e && e.stopPropagation) e.stopPropagation(); }
+  _fmt(n) { return 'RD$' + Number(n).toLocaleString('en-US'); }
+  _go(v) { this.setState({ view: v, menuOpen: false }); try { window.scrollTo(0, 0); } catch (e) {} }
+
+  renderVals() {
+    const dark = this.state.theme === 'dark';
+    const light = "--bg:#F4F6FA;--surface:#FFFFFF;--text:#1F2937;--text2:#6B7280;--border:#EAECEF;--hover:#F4F6FA;--sidebar:#16213E;--shadow:0 1px 3px rgba(16,24,40,.07),0 1px 2px rgba(16,24,40,.04);";
+    const dk = "--bg:#0B1220;--surface:#16213E;--text:#F1F5F9;--text2:#94A3B8;--border:#243049;--hover:#1E2A45;--sidebar:#0B1220;--shadow:0 1px 3px rgba(0,0,0,.35);";
+    const v = this.state.view;
+
+    // nav
+    const nav = this.NAV.map(n => {
+      const on = n.k === v;
+      return { label: n.label, go: () => this._go(n.k), goClose: () => this._go(n.k),
+        style: { border: 'none', background: on ? 'rgba(13,202,168,.13)' : 'transparent', color: on ? '#0DCAA8' : 'var(--text2,#6B7280)', fontWeight: 700, fontSize: '13.5px', padding: '9px 14px', borderRadius: '10px', cursor: 'pointer', fontFamily: 'inherit', whiteSpace: 'nowrap' },
+        mStyle: { textAlign: 'left', border: 'none', background: on ? 'rgba(13,202,168,.13)' : 'transparent', color: on ? '#0DCAA8' : 'var(--text,#1F2937)', fontWeight: 700, fontSize: '14px', padding: '12px 14px', borderRadius: '10px', cursor: 'pointer', fontFamily: 'inherit' } };
+    });
+
+    // inicio quick cards
+    const qIcon = (c) => ({ width: '46px', height: '46px', borderRadius: '13px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '21px', color: '#fff', background: 'linear-gradient(135deg,' + c + ')' });
+    const quick = [
+      { label: 'Reservar', sub: 'Agenda tu cita', icon: 'bi-calendar-plus', iconStyle: qIcon('#0DCAA8,#00B894'), go: () => this._go('reservar') },
+      { label: 'Mis Puntos', sub: '148 pts · Oro', icon: 'bi-star', iconStyle: qIcon('#F59E0B,#FBBF24'), go: () => this._go('puntos') },
+      { label: 'Mi Membresía', sub: 'Premium ✦', icon: 'bi-card-checklist', iconStyle: qIcon('#8B5CF6,#6366F1'), go: () => this._go('membresia') },
+      { label: 'Tienda', sub: 'Productos', icon: 'bi-bag', iconStyle: qIcon('#3B82F6,#60A5FA'), go: () => this._go('tienda') }
+    ];
+
+    // wizard steps
+    const step = this.state.step;
+    const stepDefs = [{ num: '1', label: 'Servicio' }, { num: '2', label: 'Estilista' }, { num: '3', label: 'Fecha' }, { num: '4', label: 'Confirmar' }];
+    const steps = stepDefs.map((s, i) => {
+      const idx = i + 1; const done = idx < step; const cur = idx === step;
+      return { num: done ? '✓' : s.num, label: s.label, barColor: (cur || done) ? '#0DCAA8' : 'transparent', labelColor: cur ? '#0DCAA8' : (done ? 'var(--text,#1F2937)' : 'var(--text2,#6B7280)'),
+        numStyle: { width: '24px', height: '24px', borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: 800, color: (cur || done) ? '#fff' : 'var(--text2,#6B7280)', background: (cur || done) ? 'linear-gradient(135deg,#0DCAA8,#00B894)' : 'var(--bg,#F4F6FA)' } };
+    });
+
+    const services = this.SERVICES.map(sv => {
+      const sel = !!this.state.selServices[sv.id];
+      return { name: sv.name, category: sv.category, duration: sv.duration, priceFmt: this._fmt(sv.price), img: sv.img,
+        toggle: () => { const ns = Object.assign({}, this.state.selServices); if (ns[sv.id]) delete ns[sv.id]; else ns[sv.id] = true; this.setState({ selServices: ns }); },
+        cardStyle: { textAlign: 'left', cursor: 'pointer', fontFamily: 'inherit', background: 'var(--surface,#fff)', border: sel ? '2px solid #0DCAA8' : '2px solid var(--border,#EAECEF)', borderRadius: '14px', padding: '10px', boxShadow: sel ? '0 8px 18px rgba(13,202,168,.18)' : 'none' },
+        checkStyle: { position: 'absolute', top: '8px', right: '8px', width: '26px', height: '26px', borderRadius: '50%', background: sel ? '#0DCAA8' : 'rgba(255,255,255,.7)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '14px', opacity: sel ? 1 : 0 } };
+    });
+
+    const stylists = this.STYLISTS.map(st => {
+      const sel = st.name === this.state.selStylist;
+      return { name: st.name, role: st.role, rating: st.rating, img: st.img, select: () => this.setState({ selStylist: st.name }),
+        cardStyle: { display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', cursor: 'pointer', fontFamily: 'inherit', background: 'var(--surface,#fff)', border: sel ? '2px solid #0DCAA8' : '2px solid var(--border,#EAECEF)', borderRadius: '14px', padding: '16px 10px', boxShadow: sel ? '0 8px 18px rgba(13,202,168,.18)' : 'none' } };
+    });
+
+    const days = this.DAYS.map((d, i) => {
+      const sel = i === this.state.selDay;
+      return { dow: d.dow, day: d.day, mon: d.mon, select: () => this.setState({ selDay: i }),
+        style: { flexShrink: 0, minWidth: '64px', textAlign: 'center', cursor: 'pointer', fontFamily: 'inherit', borderRadius: '13px', padding: '11px 8px', border: 'none', background: sel ? 'linear-gradient(135deg,#0DCAA8,#00B894)' : 'var(--bg,#F4F6FA)', color: sel ? '#fff' : 'var(--text,#1F2937)' } };
+    });
+    const slots = this.SLOTS.map(sl => {
+      const sel = sl.time === this.state.selSlot && !sl.off;
+      return { time: sl.time, disabled: sl.off, select: () => { if (!sl.off) this.setState({ selSlot: sl.time }); },
+        style: { border: sel ? 'none' : '1px solid var(--border,#EAECEF)', background: sl.off ? 'var(--bg,#F4F6FA)' : (sel ? 'linear-gradient(135deg,#0DCAA8,#00B894)' : 'var(--surface,#fff)'), color: sl.off ? 'var(--text2,#9AA6BC)' : (sel ? '#fff' : 'var(--text,#1F2937)'), fontWeight: 700, fontSize: '13px', padding: '10px 16px', borderRadius: '10px', cursor: sl.off ? 'not-allowed' : 'pointer', fontFamily: 'inherit', textDecoration: sl.off ? 'line-through' : 'none', opacity: sl.off ? 0.6 : 1 } };
+    });
+
+    // summary
+    const selSvNames = this.SERVICES.filter(s => this.state.selServices[s.id]).map(s => s.name);
+    const total = this.SERVICES.filter(s => this.state.selServices[s.id]).reduce((a, s) => a + s.price, 0);
+    const dsel = this.DAYS[this.state.selDay];
+
+    const advance = () => {
+      if (this.state.step < 4) this.setState(s => ({ step: s.step + 1 }));
+      else this.setState({ confirmed: true });
+    };
+
+    // citas
+    const PROX = [
+      { day: '24', mon: 'Jun', service: 'Keratina', time: '10:00 AM', stylist: 'Carla R.', status: 'Confirmada', sc: '#10B981', past: false },
+      { day: '28', mon: 'Jun', service: 'Manicure Gel', time: '3:00 PM', stylist: 'Andrea P.', status: 'Confirmada', sc: '#10B981', past: false }
+    ];
+    const HIST = [
+      { day: '02', mon: 'Jun', service: 'Botox Capilar', time: '11:00 AM', stylist: 'Yochi M.', status: 'Completada', sc: '#3B82F6', past: true },
+      { day: '15', mon: 'May', service: 'Manicure + Tinte', time: '10:30 AM', stylist: 'Carla R.', status: 'Completada', sc: '#3B82F6', past: true },
+      { day: '20', mon: 'Abr', service: 'Facial Hidratante', time: '4:00 PM', stylist: 'Andrea P.', status: 'Completada', sc: '#3B82F6', past: true }
+    ];
+    const citasRaw = this.state.citasTab === 'prox' ? PROX : HIST;
+    const citasList = citasRaw.map(c => ({
+      day: c.day, mon: c.mon, service: c.service, time: c.time, stylist: c.stylist, status: c.status,
+      dateBoxStyle: { width: '58px', height: '58px', borderRadius: '13px', background: c.past ? 'var(--bg,#F4F6FA)' : 'linear-gradient(135deg,#0DCAA8,#00B894)', color: c.past ? 'var(--text,#1F2937)' : '#fff', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
+      statusStyle: { fontSize: '11px', fontWeight: 800, padding: '4px 11px', borderRadius: '8px', color: c.sc, background: c.sc + '22', whiteSpace: 'nowrap' },
+      actions: c.past
+        ? [{ label: 'Volver a reservar', icon: 'bi-arrow-repeat', onClick: () => this._go('reservar'), style: { display: 'inline-flex', alignItems: 'center', gap: '6px', border: 'none', background: 'rgba(13,202,168,.12)', color: '#0DCAA8', fontWeight: 700, fontSize: '12px', padding: '8px 12px', borderRadius: '9px', cursor: 'pointer', fontFamily: 'inherit' } }]
+        : [{ label: 'Reprogramar', icon: 'bi-calendar2-week', onClick: () => this.setState({ mCancel: true, cancelMode: 'reprog' }), style: { display: 'inline-flex', alignItems: 'center', gap: '6px', border: '1px solid var(--border,#EAECEF)', background: 'var(--surface,#fff)', color: 'var(--text,#1F2937)', fontWeight: 700, fontSize: '12px', padding: '8px 12px', borderRadius: '9px', cursor: 'pointer', fontFamily: 'inherit' } },
+           { label: 'Cancelar', icon: 'bi-x-circle', onClick: () => this.setState({ mCancel: true, cancelMode: 'cancel' }), style: { display: 'inline-flex', alignItems: 'center', gap: '6px', border: 'none', background: 'rgba(239,68,68,.12)', color: '#EF4444', fontWeight: 700, fontSize: '12px', padding: '8px 12px', borderRadius: '9px', cursor: 'pointer', fontFamily: 'inherit' } }]
+    }));
+
+    // historial timeline + ratings
+    const HTL = [
+      { service: 'Botox Capilar', date: '02 Jun 2026', stylist: 'Yochi M.', amount: 'RD$3,500' },
+      { service: 'Manicure + Tinte', date: '15 May 2026', stylist: 'Carla R.', amount: 'RD$2,800' },
+      { service: 'Facial Hidratante', date: '20 Abr 2026', stylist: 'Andrea P.', amount: 'RD$1,800' }
+    ];
+    const historyTimeline = HTL.map((h, i) => {
+      const rating = this.state.ratings[i] || 0;
+      return { service: h.service, date: h.date, stylist: h.stylist, amount: h.amount,
+        lineStyle: { width: '2px', flex: 1, background: i < HTL.length - 1 ? 'var(--border,#EAECEF)' : 'transparent', minHeight: '10px' },
+        stars: [1, 2, 3, 4, 5].map(n => ({ icon: n <= rating ? 'bi-star-fill' : 'bi-star', set: () => { const r = Object.assign({}, this.state.ratings); r[i] = n; this.setState({ ratings: r }); } })) };
+    });
+
+    // puntos rewards
+    const balance = 148;
+    const rewards = this.REWARDS.map(r => {
+      const can = balance >= r.cost;
+      return { name: r.name, cost: r.cost, icon: r.icon,
+        iconStyle: { width: '44px', height: '44px', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px', color: '#fff', background: r.color },
+        redeem: () => { if (can) this.setState({ mRedeem: true, redeemName: r.name, redeemCost: r.cost }); }, disabled: !can,
+        btnLabel: can ? 'Canjear' : 'Faltan ' + (r.cost - balance) + ' pts',
+        btnStyle: { width: '100%', border: 'none', borderRadius: '10px', padding: '10px', fontWeight: 700, fontSize: '12.5px', fontFamily: 'inherit', cursor: can ? 'pointer' : 'not-allowed', color: can ? '#fff' : 'var(--text2,#9AA6BC)', background: can ? 'linear-gradient(135deg,#F59E0B,#FBBF24)' : 'var(--bg,#F4F6FA)' } };
+    });
+    const pointsHistory = this.POINTSHIST.map(p => ({ concept: p.concept, date: p.date, amount: p.amount, color: p.up ? '#10B981' : '#EF4444' }));
+
+    // membresia
+    const memBenefits = [
+      { label: 'Faciales incluidos', used: 1, total: 2 },
+      { label: 'Masajes incluidos', used: 0, total: 1 },
+      { label: 'Descuento en productos (15%)', used: 1, total: 1 }
+    ].map(b => ({ label: b.label, usedText: b.used + ' de ' + b.total + ' usados', barStyle: { height: '100%', width: Math.round((b.used / b.total) * 100) + '%', background: 'linear-gradient(90deg,#8B5CF6,#6366F1)', borderRadius: '6px' } }));
+    const plans = [
+      { name: 'Básico', price: 'RD$1,500', feats: ['1 servicio al mes', '5% descuento', 'Puntos x1'], current: false },
+      { name: 'Premium', price: 'RD$3,500', feats: ['3 servicios al mes', '15% descuento', 'Puntos x2'], current: true },
+      { name: 'VIP', price: 'RD$6,500', feats: ['Servicios ilimitados', '25% descuento', 'Puntos x3 + regalos'], current: false }
+    ].map(p => ({ name: p.name, price: p.price, feats: p.feats,
+      cardStyle: { background: 'var(--surface,#fff)', border: p.current ? '2px solid #8B5CF6' : '1px solid var(--border,#EAECEF)', borderRadius: '16px', padding: '20px', boxShadow: 'var(--shadow,0 1px 3px rgba(16,24,40,.07))' },
+      btnLabel: p.current ? 'Plan actual' : 'Cambiar a este plan',
+      btnStyle: { width: '100%', border: 'none', borderRadius: '11px', padding: '11px', fontWeight: 800, fontSize: '13px', fontFamily: 'inherit', cursor: 'pointer', color: p.current ? 'var(--text2,#6B7280)' : '#fff', background: p.current ? 'var(--bg,#F4F6FA)' : 'linear-gradient(135deg,#0DCAA8,#00B894)' } }));
+
+    // tienda + cart
+    const products = this.PRODUCTS.map(p => ({ name: p.name, brand: p.brand, priceFmt: this._fmt(p.price), img: p.img,
+      add: () => { const c = Object.assign({}, this.state.cart); c[p.id] = (c[p.id] || 0) + 1; this.setState({ cart: c, cartOpen: true }); } }));
+    const cartIds = Object.keys(this.state.cart).filter(k => this.state.cart[k] > 0);
+    const cartItems = cartIds.map(id => { const p = this.PRODUCTS.find(x => x.id === id); const qty = this.state.cart[id];
+      return { name: p.name, priceFmt: this._fmt(p.price), img: p.img, qty,
+        inc: () => { const c = Object.assign({}, this.state.cart); c[id] = c[id] + 1; this.setState({ cart: c }); },
+        dec: () => { const c = Object.assign({}, this.state.cart); c[id] = c[id] - 1; if (c[id] <= 0) delete c[id]; this.setState({ cart: c }); } }; });
+    const cartCount = cartIds.reduce((a, id) => a + this.state.cart[id], 0);
+    const cartTotalNum = cartIds.reduce((a, id) => { const p = this.PRODUCTS.find(x => x.id === id); return a + p.price * this.state.cart[id]; }, 0);
+
+    // invoices
+    const invoices = [
+      { num: 'FAC-001247', ncf: 'E320000000487', date: '20/06/2026', amount: 'RD$3,304', status: 'Pagada' },
+      { num: 'FAC-001198', ncf: 'E320000000441', date: '15/05/2026', amount: 'RD$3,304', status: 'Pagada' },
+      { num: 'FAC-001120', ncf: 'E320000000388', date: '20/04/2026', amount: 'RD$2,124', status: 'Pagada' },
+      { num: 'FAC-001044', ncf: 'E320000000302', date: '14/03/2026', amount: 'RD$1,416', status: 'Pagada' }
+    ];
+
+    // perfil notif toggles
+    const sw = (key, color) => { const on = !!this.state.notif[key]; return { toggle: () => this.setState(s => ({ notif: Object.assign({}, s.notif, { [key]: !s.notif[key] }) })),
+      trackStyle: { width: '42px', height: '24px', borderRadius: '13px', cursor: 'pointer', flexShrink: 0, position: 'relative', background: on ? color : 'var(--border,#CBD2DB)', display: 'inline-block' },
+      knobStyle: { position: 'absolute', top: '3px', left: on ? '21px' : '3px', width: '18px', height: '18px', borderRadius: '50%', background: '#fff', boxShadow: '0 1px 3px rgba(0,0,0,.25)' } }; };
+    const notifPrefs = [
+      Object.assign({ label: 'Recordatorios por WhatsApp', icon: 'bi-whatsapp', color: '#25D366' }, sw('whatsapp', '#25D366')),
+      Object.assign({ label: 'Confirmaciones por Email', icon: 'bi-envelope', color: '#3B82F6' }, sw('email', '#0DCAA8')),
+      Object.assign({ label: 'Promociones y ofertas', icon: 'bi-megaphone', color: '#F59E0B' }, sw('promos', '#0DCAA8'))
+    ];
+
+    return {
+      themeStyle: dark ? dk : light,
+      themeIcon: dark ? 'bi-sun-fill' : 'bi-moon-stars',
+      toggleTheme: () => this.setState(s => ({ theme: s.theme === 'dark' ? 'light' : 'dark' })),
+      menuOpen: this.state.menuOpen, toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      nav,
+      goInicio: () => this._go('inicio'), goReservar: () => this._go('reservar'), goCitas: () => this._go('citas'), goPerfil: () => this._go('perfil'),
+
+      vInicio: v === 'inicio', vReservar: v === 'reservar', vCitas: v === 'citas', vHistorial: v === 'historial', vPuntos: v === 'puntos', vMembresia: v === 'membresia', vTienda: v === 'tienda', vFacturas: v === 'facturas', vPerfil: v === 'perfil',
+      quick,
+
+      // wizard
+      notConfirmed: !this.state.confirmed, confirmed: this.state.confirmed,
+      steps, step1: step === 1, step2: step === 2, step3: step === 3, step4: step === 4,
+      services, stylists, days, slots,
+      summaryServices: selSvNames.join(', ') || 'Ninguno seleccionado', summaryStylist: this.state.selStylist, summaryDate: dsel.dow + ' ' + dsel.day + ' ' + dsel.mon + ' · ' + this.state.selSlot, summaryTotal: this._fmt(total),
+      nextStep: advance, prevStep: () => this.setState(s => ({ step: Math.max(1, s.step - 1) })),
+      nextLabel: step === 4 ? 'Confirmar Reserva' : 'Continuar',
+      backBtnStyle: { visibility: step === 1 ? 'hidden' : 'visible', display: 'inline-flex', alignItems: 'center', gap: '6px', border: '1px solid var(--border,#EAECEF)', background: 'var(--surface,#fff)', color: 'var(--text,#1F2937)', fontWeight: 700, fontSize: '13.5px', padding: '12px 18px', borderRadius: '12px', cursor: 'pointer', fontFamily: 'inherit' },
+
+      // citas
+      citasTab: this.state.citasTab, citasProx: () => this.setState({ citasTab: 'prox' }), citasHist: () => this.setState({ citasTab: 'hist' }),
+      sProx: this._segStyle(this.state.citasTab === 'prox'), sHist: this._segStyle(this.state.citasTab === 'hist'),
+      citasList,
+
+      // historial
+      historyTimeline,
+      baPct: this.state.baPct, onBaSlide: (e) => this.setState({ baPct: parseInt(e.target.value, 10) }),
+      beforeImg: 'https://placehold.co/520x320/9AA6BC/ffffff?text=ANTES', afterImg: 'https://placehold.co/520x320/0DCAA8/ffffff?text=DESPUES',
+
+      // puntos
+      rewards, pointsHistory,
+
+      // membresia
+      memBenefits, plans,
+
+      // tienda
+      products, hasCart: cartCount > 0, cartEmpty: cartCount === 0, cartCount, cartItems, cartTotal: this._fmt(cartTotalNum),
+      cartOpen: this.state.cartOpen, openCart: () => this.setState({ cartOpen: true }), closeCart: () => this.setState({ cartOpen: false }),
+      openCheckout: () => this.setState({ cartOpen: false, mCheckout: true }), finishOrder: () => this.setState({ mCheckout: false, cart: {} }),
+
+      // facturas
+      invoices,
+
+      // perfil
+      notifPrefs,
+
+      // modals
+      mCheckout: this.state.mCheckout, mRedeem: this.state.mRedeem, mCancel: this.state.mCancel,
+      redeemName: this.state.redeemName, redeemCost: this.state.redeemCost,
+      cancelTitle: this.state.cancelMode === 'cancel' ? 'Cancelar cita' : 'Reprogramar cita',
+      cancelMsg: this.state.cancelMode === 'cancel' ? '¿Seguro que deseas cancelar tu cita de Keratina del 24 de junio?' : 'Selecciona una nueva fecha para tu cita de Keratina. Te contactaremos para confirmar disponibilidad.',
+      cancelBtnLabel: this.state.cancelMode === 'cancel' ? 'Sí, cancelar' : 'Solicitar cambio',
+      cancelBtnStyle: { border: 'none', color: '#fff', fontWeight: 800, fontSize: '13.5px', padding: '11px 18px', borderRadius: '11px', cursor: 'pointer', fontFamily: 'inherit', background: this.state.cancelMode === 'cancel' ? 'linear-gradient(135deg,#EF4444,#F87171)' : 'linear-gradient(135deg,#0DCAA8,#00B894)' },
+      closeModals: () => this.setState({ mCheckout: false, mRedeem: false, mCancel: false }), stop: (e) => this._stop(e)
+    };
+  }
+
+  _segStyle(on) { return { padding: '8px 18px', borderRadius: '9px', border: 'none', cursor: 'pointer', fontFamily: 'inherit', fontWeight: 700, fontSize: '13px', background: on ? 'linear-gradient(135deg,#0DCAA8,#00B894)' : 'transparent', color: on ? '#fff' : 'var(--text2,#6B7280)' }; }
+}
+</script>
+</body>
+</html>

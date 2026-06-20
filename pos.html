@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  ::-webkit-scrollbar{width:8px;height:8px;}
+  ::-webkit-scrollbar-thumb{background:rgba(120,130,150,.4);border-radius:8px;}
+  ::-webkit-scrollbar-track{background:transparent;}
+  .bsm-fab{display:none;}
+  @media (max-width:980px){
+    .bsm-order{position:fixed !important;top:0;right:0;height:100vh !important;width:min(420px,92vw) !important;z-index:70;transform:translateX(102%);transition:transform .26s ease;box-shadow:-12px 0 40px rgba(8,12,24,.25);}
+    .bsm-order.open{transform:translateX(0);}
+    .bsm-fab{display:inline-flex !important;}
+    .bsm-order-backdrop.open{display:block;position:fixed;inset:0;background:rgba(8,12,24,.45);z-index:65;}
+  }
+  @media (max-width:620px){
+    .bsm-catrail{flex-direction:row !important;width:100% !important;height:auto !important;overflow-x:auto !important;overflow-y:hidden !important;}
+    .bsm-catrail > div{min-width:74px;}
+    .bsm-left-body{flex-direction:column !important;}
+    .bsm-hide-sm{display:none !important;}
+  }
+</style>
+</helmet>
+
+<!-- ===================== ROOT (theme tokens) ===================== -->
+<div style="{{ themeStyle }}">
+<div style="height:100vh;display:flex;flex-direction:column;background:var(--bg,#F4F6FA);font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--text,#1F2937);overflow:hidden;">
+
+  <!-- ===================== HEADER POS ===================== -->
+  <header style="height:62px;flex-shrink:0;background:var(--sidebar,#16213E);display:flex;align-items:center;gap:16px;padding:0 18px;">
+    <div style="display:flex;align-items:center;gap:11px;">
+      <div style="width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#0DCAA8,#00B894);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(13,202,168,.4);"><i class="bi bi-flower1" style="color:#fff;font-size:20px;"></i></div>
+      <div class="bsm-hide-sm" style="line-height:1.1;"><div style="color:#fff;font-weight:800;font-size:15px;">Beauty &amp; Spa</div><div style="color:#0DCAA8;font-weight:700;font-size:10.5px;letter-spacing:1.5px;">MANAGER · POS</div></div>
+    </div>
+
+    <!-- reloj en vivo -->
+    <div style="display:inline-flex;align-items:center;gap:7px;background:rgba(13,202,168,.16);border:1px solid rgba(13,202,168,.35);padding:7px 13px;border-radius:10px;">
+      <i class="bi bi-clock-fill" style="color:#0DCAA8;font-size:13px;"></i>
+      <span style="color:#0DCAA8;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums;letter-spacing:.5px;">{{ clock }}</span>
+    </div>
+
+    <div style="flex:1;"></div>
+
+    <a href="dashboard.html" style="display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.08);color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:8px 14px;border-radius:10px;" style-hover="background:rgba(255,255,255,.16);"><i class="bi bi-grid-1x2"></i><span class="bsm-hide-sm">Dashboard</span></a>
+
+    <select class="bsm-hide-sm" style="border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#fff;border-radius:10px;padding:8px 11px;font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;">
+      <option style="color:#1F2937;">Estética Central</option>
+      <option style="color:#1F2937;">Sucursal Piantini</option>
+      <option style="color:#1F2937;">Sucursal Santiago</option>
+    </select>
+
+    <div class="bsm-hide-sm" style="display:flex;align-items:center;gap:4px;">
+      <button onClick="{{ toggleTheme }}" style="width:36px;height:36px;border:none;border-radius:9px;background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-size:15px;"><i class="bi {{ themeIcon }}"></i></button>
+      <button onClick="{{ toggleFs }}" style="width:36px;height:36px;border:none;border-radius:9px;background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-size:14px;"><i class="bi bi-arrows-fullscreen"></i></button>
+      <button onClick="{{ openReceipt }}" style="width:36px;height:36px;border:none;border-radius:9px;background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-size:15px;"><i class="bi bi-printer"></i></button>
+      <button style="width:36px;height:36px;border:none;border-radius:9px;background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-size:15px;"><i class="bi bi-calculator"></i></button>
+      <a href="reportes.html" style="width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,.08);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;text-decoration:none;"><i class="bi bi-bar-chart"></i></a>
+      <a href="configuracion.html" style="width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,.08);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;text-decoration:none;"><i class="bi bi-gear"></i></a>
+    </div>
+    <div style="width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#8B5CF6,#6366F1);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;">YC</div>
+  </header>
+
+  <!-- ===================== MAIN (dos paneles) ===================== -->
+  <div style="flex:1;display:flex;min-height:0;">
+
+    <!-- ============ PANEL IZQUIERDO — CATÁLOGO ============ -->
+    <section style="flex:1;min-width:0;display:flex;flex-direction:column;">
+
+      <!-- encabezado catálogo -->
+      <div style="padding:16px 20px 12px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:180px;">
+          <div style="font-size:17px;font-weight:800;color:var(--text,#1F2937);">Bienvenida, Yocairy 👋</div>
+          <div style="font-size:12.5px;color:var(--text2,#6B7280);font-weight:500;">Lunes, 19 de junio 2026 · Caja #2</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:9px;background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:11px;padding:9px 14px;width:300px;max-width:42vw;">
+          <i class="bi bi-search" style="color:var(--text2,#6B7280);font-size:14px;"></i>
+          <input value="{{ q }}" onInput="{{ onSearch }}" placeholder="Buscar servicio o producto…" style="border:none;background:transparent;outline:none;width:100%;font-family:inherit;font-size:13px;color:var(--text,#1F2937);" />
+        </div>
+        <button class="bsm-hide-sm" style="display:inline-flex;align-items:center;gap:7px;background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:12.5px;padding:9px 13px;border-radius:11px;cursor:pointer;font-family:inherit;"><i class="bi bi-shop-window" style="color:#0DCAA8;"></i>Ver Marcas</button>
+        <button class="bsm-hide-sm" style="display:inline-flex;align-items:center;gap:7px;background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:12.5px;padding:9px 13px;border-radius:11px;cursor:pointer;font-family:inherit;"><i class="bi bi-star-fill" style="color:#F59E0B;"></i>Destacados</button>
+      </div>
+
+      <!-- cuerpo: rail categorías + grid -->
+      <div class="bsm-left-body" style="flex:1;display:flex;min-height:0;padding:0 20px 16px;gap:14px;">
+
+        <!-- rail de categorías -->
+        <div class="bsm-catrail" style="width:92px;flex-shrink:0;display:flex;flex-direction:column;gap:8px;overflow-y:auto;padding-right:2px;">
+          <sc-for list="{{ cats }}" as="c" hint-placeholder-count="8">
+            <div onClick="{{ c.onClick }}" style="{{ c.style }}">
+              <i class="bi {{ c.icon }}" style="font-size:19px;"></i>
+              <span style="font-size:11px;font-weight:700;text-align:center;line-height:1.1;">{{ c.label }}</span>
+            </div>
+          </sc-for>
+        </div>
+
+        <!-- grid de tarjetas -->
+        <div style="flex:1;min-width:0;overflow-y:auto;padding-right:4px;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:13px;">
+            <sc-for list="{{ catalog }}" as="it" hint-placeholder-count="10">
+              <div onClick="{{ it.add }}" style="{{ it.cardStyle }}">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                  <div style="width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:{{ it.tint }};color:{{ it.color }};font-size:22px;"><i class="bi {{ it.icon }}"></i></div>
+                  <span style="{{ it.checkStyle }}"><i class="bi bi-check-lg"></i></span>
+                </div>
+                <div style="margin-top:11px;flex:1;">
+                  <div style="font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:{{ it.color }};">{{ it.category }}</div>
+                  <div style="font-size:13.5px;font-weight:700;color:var(--text,#1F2937);line-height:1.25;margin-top:3px;">{{ it.name }}</div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-top:11px;gap:6px;">
+                  <div style="font-size:15px;font-weight:800;color:var(--text,#1F2937);">{{ it.priceFmt }}</div>
+                  <div style="{{ it.stepperStyle }}">
+                    <button onClick="{{ it.dec }}" style="width:24px;height:24px;border:none;border-radius:7px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;">−</button>
+                    <span style="min-width:16px;text-align:center;font-weight:800;font-size:13px;color:var(--text,#1F2937);">{{ it.qty }}</span>
+                    <button onClick="{{ it.inc }}" style="width:24px;height:24px;border:none;border-radius:7px;background:#0DCAA8;color:#fff;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;">+</button>
+                  </div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- mobile backdrop for order -->
+    <div class="bsm-order-backdrop {{ orderCls }}" onClick="{{ closeOrder }}" style="display:none;"></div>
+
+    <!-- ============ PANEL DERECHO — ORDEN ============ -->
+    <aside class="bsm-order {{ orderCls }}" style="width:382px;flex-shrink:0;background:var(--surface,#fff);border-left:1px solid var(--border,#EAECEF);display:flex;flex-direction:column;min-height:0;">
+
+      <!-- header orden -->
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:15px 18px 12px;border-bottom:1px solid var(--border,#EAECEF);">
+        <div><div style="font-size:16px;font-weight:800;color:var(--text,#1F2937);">Orden Actual</div><div style="font-size:12px;color:var(--text2,#6B7280);font-weight:600;">#ORD-1042</div></div>
+        <div style="display:flex;gap:7px;">
+          <button class="bsm-fab-close bsm-hide-sm" onClick="{{ closeOrder }}" style="width:34px;height:34px;border:none;border-radius:9px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:15px;display:none;"><i class="bi bi-x-lg"></i></button>
+          <button onClick="{{ clearOrder }}" style="width:34px;height:34px;border:none;border-radius:9px;background:rgba(239,68,68,.12);color:#EF4444;cursor:pointer;font-size:15px;"><i class="bi bi-trash3"></i></button>
+        </div>
+      </div>
+
+      <!-- cuerpo scroll -->
+      <div style="flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:14px;">
+
+        <!-- cliente -->
+        <div>
+          <div style="display:flex;gap:8px;">
+            <select value="{{ client }}" onChange="{{ onClient }}" style="flex:1;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:9px 11px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;">
+              <option value="paso">Cliente de paso</option>
+              <option value="maria">María Pérez</option>
+              <option value="julissa">Julissa Tavárez</option>
+              <option value="carmen">Carmen Gómez</option>
+            </select>
+            <button onClick="{{ openClient }}" style="width:40px;border:1px solid var(--border,#EAECEF);background:var(--surface,#fff);color:#0DCAA8;border-radius:10px;cursor:pointer;font-size:16px;"><i class="bi bi-person-plus"></i></button>
+            <button style="width:40px;border:1px solid var(--border,#EAECEF);background:var(--surface,#fff);color:var(--text2,#6B7280);border-radius:10px;cursor:pointer;font-size:15px;"><i class="bi bi-search"></i></button>
+          </div>
+          <sc-if value="{{ hasClient }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top:9px;display:flex;align-items:center;gap:11px;background:linear-gradient(90deg,rgba(13,202,168,.1),rgba(13,202,168,.02));border:1px solid rgba(13,202,168,.28);border-radius:12px;padding:11px 13px;">
+              <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#0DCAA8,#00B894);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;">{{ clientInitials }}</div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-weight:700;font-size:13.5px;color:var(--text,#1F2937);">{{ clientName }}</div>
+                <div style="display:flex;gap:6px;margin-top:3px;">
+                  <span style="font-size:10.5px;font-weight:700;color:#8B5CF6;background:rgba(139,92,246,.13);padding:2px 7px;border-radius:6px;">{{ clientPoints }} pts</span>
+                  <span style="font-size:10.5px;font-weight:700;color:#0DCAA8;background:rgba(13,202,168,.13);padding:2px 7px;border-radius:6px;">Fidelidad {{ clientFidelity }}</span>
+                </div>
+              </div>
+              <button style="background:#0DCAA8;color:#fff;border:none;border-radius:8px;padding:6px 11px;font-weight:700;font-size:12px;cursor:pointer;font-family:inherit;">Aplicar</button>
+            </div>
+          </sc-if>
+        </div>
+
+        <!-- detalle orden -->
+        <div>
+          <div style="display:flex;justify-content:space-between;padding:0 4px 7px;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text2,#6B7280);"><span>Ítem</span><span>Subtotal</span></div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <sc-for list="{{ order }}" as="o" hint-placeholder-count="4">
+              <div style="display:flex;align-items:center;gap:10px;background:var(--bg,#F4F6FA);border-radius:11px;padding:9px 11px;">
+                <div style="flex:1;min-width:0;">
+                  <div style="display:flex;align-items:center;gap:6px;"><span style="font-weight:700;font-size:13px;color:var(--text,#1F2937);">{{ o.name }}</span><span style="{{ o.badgeStyle }}">{{ o.typeLabel }}</span></div>
+                  <div style="font-size:11.5px;color:var(--text2,#6B7280);margin-top:2px;">{{ o.priceFmt }} c/u</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:5px;background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:8px;padding:3px;">
+                  <button onClick="{{ o.dec }}" style="width:22px;height:22px;border:none;border-radius:6px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:12px;">−</button>
+                  <span style="min-width:16px;text-align:center;font-weight:800;font-size:12.5px;color:var(--text,#1F2937);">{{ o.qty }}</span>
+                  <button onClick="{{ o.inc }}" style="width:22px;height:22px;border:none;border-radius:6px;background:#0DCAA8;color:#fff;cursor:pointer;font-size:12px;">+</button>
+                </div>
+                <div style="width:78px;text-align:right;font-weight:800;font-size:13px;color:var(--text,#1F2937);">{{ o.subFmt }}</div>
+                <button onClick="{{ o.remove }}" style="border:none;background:transparent;color:#EF4444;cursor:pointer;font-size:15px;"><i class="bi bi-x-circle"></i></button>
+              </div>
+            </sc-for>
+          </div>
+          <sc-if value="{{ orderEmpty }}" hint-placeholder-val="{{ false }}">
+            <div style="text-align:center;padding:26px 10px;color:var(--text2,#6B7280);"><i class="bi bi-bag" style="font-size:30px;opacity:.4;"></i><div style="font-size:13px;font-weight:600;margin-top:8px;">La orden está vacía. Toca un servicio o producto para agregarlo.</div></div>
+          </sc-if>
+        </div>
+
+        <!-- promoción -->
+        <sc-if value="{{ hasDiscount }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;align-items:center;gap:11px;background:linear-gradient(90deg,rgba(139,92,246,.12),rgba(139,92,246,.03));border:1px solid rgba(139,92,246,.3);border-radius:12px;padding:11px 13px;">
+            <div style="width:34px;height:34px;border-radius:10px;background:rgba(139,92,246,.18);color:#8B5CF6;display:flex;align-items:center;justify-content:center;font-size:16px;"><i class="bi bi-percent"></i></div>
+            <div style="flex:1;"><div style="font-weight:700;font-size:12.5px;color:var(--text,#1F2937);">Descuento 5% aplicado</div><div style="font-size:11px;color:var(--text2,#6B7280);">Por compra mínima de RD$2,000</div></div>
+            <button style="border:none;background:transparent;color:#8B5CF6;cursor:pointer;font-size:15px;"><i class="bi bi-x-circle"></i></button>
+          </div>
+        </sc-if>
+
+        <!-- resumen de pago -->
+        <div style="border-top:1px dashed var(--border,#EAECEF);padding-top:13px;display:flex;flex-direction:column;gap:9px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;"><span style="color:var(--text2,#6B7280);font-weight:600;"><i class="bi bi-pencil-square" style="font-size:11px;margin-right:5px;opacity:.5;"></i>Subtotal</span><span style="font-weight:700;color:var(--text,#1F2937);">{{ subtotal }}</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;"><span style="color:var(--text2,#6B7280);font-weight:600;"><i class="bi bi-pencil-square" style="font-size:11px;margin-right:5px;opacity:.5;"></i>ITBIS (18%)</span><span style="font-weight:700;color:var(--text,#1F2937);">{{ itbis }}</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;"><span style="color:var(--text2,#6B7280);font-weight:600;"><i class="bi bi-pencil-square" style="font-size:11px;margin-right:5px;opacity:.5;"></i>Propina</span><span style="font-weight:700;color:var(--text,#1F2937);">{{ tip }}</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;"><span style="color:var(--text2,#6B7280);font-weight:600;"><i class="bi bi-pencil-square" style="font-size:11px;margin-right:5px;opacity:.5;"></i>Cupón</span><span style="font-weight:700;color:var(--text,#1F2937);">{{ coupon }}</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;"><span style="color:var(--text2,#6B7280);font-weight:600;"><i class="bi bi-tag" style="font-size:11px;margin-right:5px;opacity:.5;"></i>Descuento</span><span style="font-weight:700;color:#EF4444;">−{{ discount }}</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;">
+            <span style="color:var(--text2,#6B7280);font-weight:600;display:inline-flex;align-items:center;gap:8px;">Redondeo
+              <button onClick="{{ toggleRound }}" style="{{ roundToggleStyle }}"><span style="{{ roundKnobStyle }}"></span></button>
+            </span>
+            <span style="font-weight:700;color:var(--text,#1F2937);">{{ rounding }}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,rgba(13,202,168,.12),rgba(13,202,168,.03));border:1px solid rgba(13,202,168,.3);border-radius:12px;padding:12px 14px;margin-top:3px;">
+            <span style="font-weight:800;font-size:14px;color:var(--text,#1F2937);">Total a Pagar</span><span style="font-weight:800;font-size:21px;color:#0DCAA8;letter-spacing:-.5px;">{{ total }}</span>
+          </div>
+        </div>
+
+        <!-- NCF -->
+        <div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text2,#6B7280);margin-bottom:6px;">Comprobante Fiscal (NCF)</div>
+          <select value="{{ ncf }}" onChange="{{ onNcf }}" style="width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:9px 11px;font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;">
+            <option value="B02">Consumidor Final (B02)</option>
+            <option value="B01">Crédito Fiscal (B01)</option>
+            <option value="none">Sin comprobante</option>
+          </select>
+        </div>
+
+        <!-- métodos de pago -->
+        <div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text2,#6B7280);margin-bottom:7px;">Método de Pago</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;">
+            <sc-for list="{{ methods }}" as="m" hint-placeholder-count="9">
+              <div onClick="{{ m.onClick }}" style="{{ m.style }}"><i class="bi {{ m.icon }}" style="font-size:17px;"></i><span style="font-size:10.5px;font-weight:700;text-align:center;line-height:1.1;">{{ m.label }}</span></div>
+            </sc-for>
+          </div>
+          <!-- panel efectivo -->
+          <sc-if value="{{ showCash }}" hint-placeholder-val="{{ true }}">
+            <div style="margin-top:10px;background:var(--bg,#F4F6FA);border:1px solid var(--border,#EAECEF);border-radius:12px;padding:12px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                <span style="font-size:12.5px;font-weight:700;color:var(--text,#1F2937);">Efectivo recibido</span>
+                <div style="display:flex;align-items:center;gap:6px;background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:9px;padding:6px 10px;">
+                  <span style="font-size:12.5px;font-weight:700;color:var(--text2,#6B7280);">RD$</span>
+                  <input value="{{ cash }}" onInput="{{ onCash }}" inputmode="decimal" placeholder="0.00" style="border:none;background:transparent;outline:none;width:84px;text-align:right;font-family:inherit;font-size:14px;font-weight:800;color:var(--text,#1F2937);" />
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:9px;padding-top:9px;border-top:1px dashed var(--border,#EAECEF);">
+                <span style="font-size:12.5px;font-weight:700;color:var(--text,#1F2937);">Cambio / Vuelto</span>
+                <span style="font-size:16px;font-weight:800;color:{{ changeColor }};">{{ change }}</span>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+
+      <!-- footer orden -->
+      <div style="flex-shrink:0;border-top:1px solid var(--border,#EAECEF);padding:13px 16px;display:flex;gap:9px;">
+        <button onClick="{{ openReceipt }}" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--bg,#F4F6FA);border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:13px;padding:13px;border-radius:12px;cursor:pointer;font-family:inherit;"><i class="bi bi-printer"></i>Imprimir</button>
+        <button onClick="{{ openPay }}" style="flex:2;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#0DCAA8,#00B894);border:none;color:#fff;font-weight:800;font-size:14px;padding:13px;border-radius:12px;cursor:pointer;font-family:inherit;box-shadow:0 8px 18px rgba(13,202,168,.35);"><i class="bi bi-bag-check-fill"></i>Procesar Venta · {{ total }}</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===================== BARRA INFERIOR ===================== -->
+  <footer style="height:54px;flex-shrink:0;background:var(--sidebar,#16213E);display:flex;align-items:center;gap:8px;padding:0 16px;overflow-x:auto;">
+    <button style="display:inline-flex;align-items:center;gap:7px;background:rgba(245,158,11,.18);color:#FBBF24;border:none;border-radius:10px;padding:9px 14px;font-weight:700;font-size:12.5px;cursor:pointer;font-family:inherit;white-space:nowrap;"><i class="bi bi-pause-circle"></i>Suspender</button>
+    <button style="display:inline-flex;align-items:center;gap:7px;background:rgba(239,68,68,.18);color:#F87171;border:none;border-radius:10px;padding:9px 14px;font-weight:700;font-size:12.5px;cursor:pointer;font-family:inherit;white-space:nowrap;"><i class="bi bi-slash-circle"></i>Anular</button>
+    <button onClick="{{ openPay }}" style="display:inline-flex;align-items:center;gap:7px;background:rgba(13,202,168,.18);color:#0DCAA8;border:none;border-radius:10px;padding:9px 14px;font-weight:700;font-size:12.5px;cursor:pointer;font-family:inherit;white-space:nowrap;"><i class="bi bi-cash-coin"></i>Pagos</button>
+    <button style="display:inline-flex;align-items:center;gap:7px;background:rgba(59,130,246,.18);color:#60A5FA;border:none;border-radius:10px;padding:9px 14px;font-weight:700;font-size:12.5px;cursor:pointer;font-family:inherit;white-space:nowrap;"><i class="bi bi-list-check"></i>Ver Órdenes</button>
+    <button onClick="{{ clearOrder }}" style="display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.1);color:#fff;border:none;border-radius:10px;padding:9px 14px;font-weight:700;font-size:12.5px;cursor:pointer;font-family:inherit;white-space:nowrap;"><i class="bi bi-arrow-counterclockwise"></i>Reiniciar</button>
+    <button style="display:inline-flex;align-items:center;gap:7px;background:rgba(139,92,246,.18);color:#A78BFA;border:none;border-radius:10px;padding:9px 14px;font-weight:700;font-size:12.5px;cursor:pointer;font-family:inherit;white-space:nowrap;"><i class="bi bi-receipt"></i>Transacciones</button>
+    <div style="flex:1;"></div>
+    <div class="bsm-hide-sm" style="color:#AEB8CC;font-size:12px;font-weight:600;white-space:nowrap;">Caja abierta · Turno mañana </div>
+  </footer>
+
+  <!-- FAB ver orden (móvil) -->
+  <button class="bsm-fab" onClick="{{ openOrder }}" style="position:fixed;right:18px;bottom:68px;z-index:60;align-items:center;gap:9px;background:linear-gradient(135deg,#0DCAA8,#00B894);color:#fff;border:none;border-radius:14px;padding:13px 18px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;box-shadow:0 10px 26px rgba(13,202,168,.5);"><i class="bi bi-bag-check-fill"></i>Ver Orden ({{ orderCount }})</button>
+
+  <!-- ===================== MODAL: PROCESAR PAGO ===================== -->
+  <sc-if value="{{ mPay }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeModals }}" style="position:fixed;inset:0;z-index:90;background:rgba(8,12,24,.55);display:flex;align-items:center;justify-content:center;padding:20px;">
+      <div onClick="{{ stop }}" style="width:430px;max-width:100%;max-height:90vh;overflow-y:auto;background:var(--surface,#fff);border-radius:18px;box-shadow:0 24px 60px rgba(8,12,24,.4);">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--border,#EAECEF);"><div style="font-size:17px;font-weight:800;color:var(--text,#1F2937);">Procesar Pago</div><button onClick="{{ closeModals }}" style="width:32px;height:32px;border:none;border-radius:9px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:15px;"><i class="bi bi-x-lg"></i></button></div>
+        <div style="padding:20px;">
+          <div style="text-align:center;background:linear-gradient(135deg,rgba(13,202,168,.12),rgba(13,202,168,.03));border:1px solid rgba(13,202,168,.3);border-radius:14px;padding:18px;"><div style="font-size:12.5px;font-weight:700;color:var(--text2,#6B7280);">Total a cobrar</div><div style="font-size:34px;font-weight:800;color:#0DCAA8;letter-spacing:-1px;margin-top:3px;">{{ total }}</div></div>
+          <div style="margin-top:16px;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text2,#6B7280);">Método seleccionado</div>
+          <div style="margin-top:7px;display:flex;align-items:center;gap:11px;background:var(--bg,#F4F6FA);border:1px solid var(--border,#EAECEF);border-radius:12px;padding:12px 14px;"><div style="width:38px;height:38px;border-radius:10px;background:rgba(13,202,168,.15);color:#0DCAA8;display:flex;align-items:center;justify-content:center;font-size:18px;"><i class="bi {{ methodIcon }}"></i></div><div style="font-weight:700;font-size:14px;color:var(--text,#1F2937);">{{ method }}</div></div>
+          <div style="margin-top:14px;display:flex;justify-content:space-between;font-size:13px;"><span style="color:var(--text2,#6B7280);font-weight:600;">Efectivo recibido</span><span style="font-weight:800;color:var(--text,#1F2937);">{{ cashFmt }}</span></div>
+          <div style="margin-top:8px;display:flex;justify-content:space-between;font-size:13px;"><span style="color:var(--text2,#6B7280);font-weight:600;">Cambio / Vuelto</span><span style="font-weight:800;color:{{ changeColor }};">{{ change }}</span></div>
+          <button onClick="{{ closeModals }}" style="margin-top:18px;width:100%;background:linear-gradient(135deg,#0DCAA8,#00B894);border:none;color:#fff;font-weight:800;font-size:15px;padding:14px;border-radius:13px;cursor:pointer;font-family:inherit;box-shadow:0 8px 18px rgba(13,202,168,.35);"><i class="bi bi-check2-circle"></i> Confirmar Venta</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===================== MODAL: NUEVO CLIENTE ===================== -->
+  <sc-if value="{{ mClient }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeModals }}" style="position:fixed;inset:0;z-index:90;background:rgba(8,12,24,.55);display:flex;align-items:center;justify-content:center;padding:20px;">
+      <div onClick="{{ stop }}" style="width:420px;max-width:100%;background:var(--surface,#fff);border-radius:18px;box-shadow:0 24px 60px rgba(8,12,24,.4);">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--border,#EAECEF);"><div style="font-size:17px;font-weight:800;color:var(--text,#1F2937);">Nuevo Cliente</div><button onClick="{{ closeModals }}" style="width:32px;height:32px;border:none;border-radius:9px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:15px;"><i class="bi bi-x-lg"></i></button></div>
+        <div style="padding:20px;display:flex;flex-direction:column;gap:13px;">
+          <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Nombre completo</label><input placeholder="Ej: Ana Familia" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:11px 13px;font-family:inherit;font-size:13.5px;outline:none;" /></div>
+          <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Teléfono / WhatsApp</label><input placeholder="809-000-0000" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:11px 13px;font-family:inherit;font-size:13.5px;outline:none;" /></div>
+          <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Correo electrónico</label><input placeholder="cliente@correo.com" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:11px 13px;font-family:inherit;font-size:13.5px;outline:none;" /></div>
+          <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Cumpleaños</label><input type="date" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:11px 13px;font-family:inherit;font-size:13.5px;outline:none;" /></div>
+          <button onClick="{{ closeModals }}" style="margin-top:4px;width:100%;background:linear-gradient(135deg,#0DCAA8,#00B894);border:none;color:#fff;font-weight:800;font-size:14px;padding:13px;border-radius:12px;cursor:pointer;font-family:inherit;">Guardar Cliente</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===================== MODAL: FACTURA / RECIBO ===================== -->
+  <sc-if value="{{ mReceipt }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeModals }}" style="position:fixed;inset:0;z-index:90;background:rgba(8,12,24,.55);display:flex;align-items:center;justify-content:center;padding:20px;">
+      <div onClick="{{ stop }}" style="width:340px;max-width:100%;max-height:90vh;overflow-y:auto;background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(8,12,24,.4);color:#1F2937;font-family:'Plus Jakarta Sans',monospace;">
+        <div style="padding:22px 22px 16px;text-align:center;border-bottom:1px dashed #CBD2DE;">
+          <div style="width:44px;height:44px;margin:0 auto;border-radius:13px;background:linear-gradient(135deg,#0DCAA8,#00B894);display:flex;align-items:center;justify-content:center;"><i class="bi bi-flower1" style="color:#fff;font-size:22px;"></i></div>
+          <div style="font-weight:800;font-size:16px;margin-top:9px;">Beauty &amp; Spa Manager</div>
+          <div style="font-size:11px;color:#6B7280;line-height:1.5;margin-top:3px;">Av. Winston Churchill #45, Naco<br>Santo Domingo, R.D. · Tel: 809-555-0102<br>RNC: 1-31-12345-6</div>
+        </div>
+        <div style="padding:14px 22px;border-bottom:1px dashed #CBD2DE;font-size:11.5px;color:#374151;">
+          <div style="display:flex;justify-content:space-between;"><span>NCF (B02):</span><span style="font-weight:700;">B0200001042</span></div>
+          <div style="display:flex;justify-content:space-between;margin-top:3px;"><span>Fecha:</span><span>19/06/2026 · {{ clock }}</span></div>
+          <div style="display:flex;justify-content:space-between;margin-top:3px;"><span>Cajera:</span><span>Yocairy C.</span></div>
+          <div style="display:flex;justify-content:space-between;margin-top:3px;"><span>Cliente:</span><span style="font-weight:700;">{{ clientName }}</span></div>
+        </div>
+        <div style="padding:14px 22px;border-bottom:1px dashed #CBD2DE;">
+          <sc-for list="{{ order }}" as="o" hint-placeholder-count="4">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;"><span style="flex:1;">{{ o.qty }}× {{ o.name }}</span><span style="font-weight:700;">{{ o.subFmt }}</span></div>
+          </sc-for>
+        </div>
+        <div style="padding:14px 22px;border-bottom:1px dashed #CBD2DE;font-size:12px;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:5px;color:#6B7280;"><span>Subtotal</span><span>{{ subtotal }}</span></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:5px;color:#6B7280;"><span>ITBIS (18%)</span><span>{{ itbis }}</span></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:5px;color:#EF4444;"><span>Descuento</span><span>−{{ discount }}</span></div>
+          <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:15px;font-weight:800;"><span>TOTAL</span><span style="color:#0DCAA8;">{{ total }}</span></div>
+          <div style="display:flex;justify-content:space-between;margin-top:7px;font-size:11.5px;color:#6B7280;"><span>Pago ({{ method }})</span><span>{{ cashFmt }}</span></div>
+        </div>
+        <div style="padding:18px 22px;text-align:center;"><div style="font-size:12.5px;font-weight:700;">¡Gracias por su visita! 💚</div><div style="font-size:10.5px;color:#9CA3AF;margin-top:4px;">Síguenos @beautyspard · beautyspa.do</div>
+          <button onClick="{{ closeModals }}" style="margin-top:14px;width:100%;background:#16213E;border:none;color:#fff;font-weight:700;font-size:13px;padding:11px;border-radius:11px;cursor:pointer;font-family:inherit;"><i class="bi bi-printer"></i> Imprimir Recibo</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    theme: 'light', cat: 'Todos', q: '', order: {}, client: 'paso',
+    rounding: true, ncf: 'B02', method: 'Efectivo', cash: '', clock: '00:00:00',
+    mPay: false, mClient: false, mReceipt: false, showOrder: false
+  };
+
+  // ---- catálogo mock ----
+  CATALOG = [
+    { id: 'manicure-gel', name: 'Manicure Gel', category: 'Uñas', price: 1200, type: 'servicio', icon: 'bi-brush', color: '#0DCAA8' },
+    { id: 'pedicure-spa', name: 'Pedicure Spa', category: 'Uñas', price: 1500, type: 'servicio', icon: 'bi-droplet-half', color: '#3B82F6' },
+    { id: 'unas-acrilicas', name: 'Uñas Acrílicas', category: 'Uñas', price: 1800, type: 'servicio', icon: 'bi-gem', color: '#8B5CF6' },
+    { id: 'semipermanente', name: 'Esmaltado Semipermanente', category: 'Uñas', price: 900, type: 'servicio', icon: 'bi-palette', color: '#EF4444' },
+    { id: 'corte', name: 'Corte de Cabello', category: 'Cabello', price: 800, type: 'servicio', icon: 'bi-scissors', color: '#F59E0B' },
+    { id: 'tinte', name: 'Tinte Completo', category: 'Cabello', price: 2500, type: 'servicio', icon: 'bi-palette2', color: '#8B5CF6' },
+    { id: 'keratina', name: 'Keratina', category: 'Cabello', price: 4500, type: 'servicio', icon: 'bi-stars', color: '#0DCAA8' },
+    { id: 'botox-capilar', name: 'Botox Capilar', category: 'Cabello', price: 3500, type: 'servicio', icon: 'bi-droplet', color: '#3B82F6' },
+    { id: 'peinado', name: 'Peinado', category: 'Cabello', price: 1200, type: 'servicio', icon: 'bi-wind', color: '#F59E0B' },
+    { id: 'facial-hidratante', name: 'Facial Hidratante', category: 'Faciales', price: 2200, type: 'servicio', icon: 'bi-flower2', color: '#0DCAA8' },
+    { id: 'limpieza-facial', name: 'Limpieza Facial Profunda', category: 'Faciales', price: 1800, type: 'servicio', icon: 'bi-emoji-smile', color: '#3B82F6' },
+    { id: 'masaje-relajante', name: 'Masaje Relajante', category: 'Masajes', price: 2800, type: 'servicio', icon: 'bi-peace', color: '#8B5CF6' },
+    { id: 'masaje-descon', name: 'Masaje Descontracturante', category: 'Masajes', price: 3200, type: 'servicio', icon: 'bi-heart-pulse', color: '#EF4444' },
+    { id: 'depilacion-cera', name: 'Depilación con Cera', category: 'Depilación', price: 1500, type: 'servicio', icon: 'bi-stars', color: '#F59E0B' },
+    { id: 'depilacion-laser', name: 'Depilación Láser', category: 'Depilación', price: 3000, type: 'servicio', icon: 'bi-lightning-charge', color: '#0DCAA8' },
+    { id: 'shampoo-prof', name: 'Shampoo Profesional', category: 'Productos', price: 900, type: 'producto', icon: 'bi-moisture', color: '#3B82F6' },
+    { id: 'mascarilla-cap', name: 'Mascarilla Capilar', category: 'Productos', price: 650, type: 'producto', icon: 'bi-droplet', color: '#8B5CF6' },
+    { id: 'crema-hidratante', name: 'Crema Hidratante', category: 'Productos', price: 750, type: 'producto', icon: 'bi-flower1', color: '#0DCAA8' },
+    { id: 'aceite-capilar', name: 'Aceite Capilar', category: 'Productos', price: 850, type: 'producto', icon: 'bi-droplet-half', color: '#F59E0B' },
+    { id: 'maquillaje-labial', name: 'Maquillaje Labial', category: 'Productos', price: 600, type: 'producto', icon: 'bi-palette', color: '#EF4444' },
+    { id: 'paquete-novia', name: 'Paquete Novia', category: 'Paquetes', price: 8500, type: 'paquete', icon: 'bi-gift', color: '#8B5CF6' },
+    { id: 'combo-spa', name: 'Combo Spa Total', category: 'Paquetes', price: 5500, type: 'paquete', icon: 'bi-stars', color: '#0DCAA8' }
+  ];
+  CATS = [
+    { key: 'Todos', label: 'Todos', icon: 'bi-grid' },
+    { key: 'Uñas', label: 'Uñas', icon: 'bi-brush' },
+    { key: 'Cabello', label: 'Cabello', icon: 'bi-scissors' },
+    { key: 'Faciales', label: 'Faciales', icon: 'bi-flower2' },
+    { key: 'Masajes', label: 'Masajes', icon: 'bi-peace' },
+    { key: 'Depilación', label: 'Depilación', icon: 'bi-stars' },
+    { key: 'Productos', label: 'Productos', icon: 'bi-box-seam' },
+    { key: 'Paquetes', label: 'Paquetes', icon: 'bi-gift' }
+  ];
+  METHODS = [
+    { key: 'Efectivo', label: 'Efectivo', icon: 'bi-cash-coin' },
+    { key: 'Tarjeta', label: 'Tarjeta', icon: 'bi-credit-card' },
+    { key: 'Puntos', label: 'Puntos', icon: 'bi-star' },
+    { key: 'Transferencia', label: 'Transfer.', icon: 'bi-arrow-left-right' },
+    { key: 'Depósito', label: 'Depósito', icon: 'bi-bank' },
+    { key: 'Cheque', label: 'Cheque', icon: 'bi-card-text' },
+    { key: 'Gift Card', label: 'Gift Card', icon: 'bi-gift' },
+    { key: 'Pago Mixto', label: 'Mixto', icon: 'bi-diagram-3' },
+    { key: 'Pagar Después', label: 'Crédito', icon: 'bi-clock-history' }
+  ];
+  CLIENTS = {
+    paso: { name: 'Cliente de paso' },
+    maria: { name: 'María Pérez', points: 148, fidelity: 20 },
+    julissa: { name: 'Julissa Tavárez', points: 96, fidelity: 12 },
+    carmen: { name: 'Carmen Gómez', points: 64, fidelity: 8 }
+  };
+
+  componentDidMount() {
+    try { const t = localStorage.getItem('bsm-theme'); if (t === 'dark' || t === 'light') this.setState({ theme: t }); } catch (e) {}
+    // orden de ejemplo pre-cargada
+    this.setState({ order: { 'botox-capilar': 1, 'manicure-gel': 1, 'shampoo-prof': 2, 'masaje-relajante': 1 } });
+    const tick = () => this.setState({ clock: new Date().toLocaleTimeString('es-DO', { hour12: false }) });
+    tick();
+    this._t = setInterval(tick, 1000);
+  }
+  componentWillUnmount() { if (this._t) clearInterval(this._t); }
+  componentDidUpdate(_, prev) {
+    if (prev && prev.theme !== this.state.theme) { try { localStorage.setItem('bsm-theme', this.state.theme); } catch (e) {} }
+  }
+
+  // ---- helpers ----
+  _stop(e) { if (e && e.stopPropagation) e.stopPropagation(); }
+  fmt(n) { return 'RD$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  fmt0(n) { return 'RD$' + Number(n).toLocaleString('en-US'); }
+
+  _add(id) { this.setState(s => ({ order: { ...s.order, [id]: (s.order[id] || 0) + 1 } })); }
+  _inc(id) { this._add(id); }
+  _dec(id) { this.setState(s => { const o = { ...s.order }; const v = (o[id] || 0) - 1; if (v <= 0) delete o[id]; else o[id] = v; return { order: o }; }); }
+  _remove(id) { this.setState(s => { const o = { ...s.order }; delete o[id]; return { order: o }; }); }
+
+  renderVals() {
+    const dark = this.state.theme === 'dark';
+    const light = "--bg:#F4F6FA;--surface:#FFFFFF;--text:#1F2937;--text2:#6B7280;--border:#EAECEF;--hover:#F4F6FA;--sidebar:#16213E;";
+    const dk = "--bg:#0B1220;--surface:#16213E;--text:#F1F5F9;--text2:#94A3B8;--border:#243049;--hover:#1E2A45;--sidebar:#0E1830;";
+
+    const hexToTint = (hex) => hex + '22';
+
+    // ---- categorías ----
+    const cats = this.CATS.map(c => {
+      const on = this.state.cat === c.key;
+      return {
+        label: c.label, icon: c.icon,
+        onClick: () => this.setState({ cat: c.key }),
+        style: {
+          display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '5px',
+          padding: '12px 6px', borderRadius: '13px', cursor: 'pointer', flexShrink: 0,
+          background: on ? 'linear-gradient(135deg,#0DCAA8,#00B894)' : 'var(--surface,#fff)',
+          border: on ? '1px solid #0DCAA8' : '1px solid var(--border,#EAECEF)',
+          color: on ? '#fff' : 'var(--text2,#6B7280)',
+          boxShadow: on ? '0 8px 16px rgba(13,202,168,.32)' : 'none'
+        }
+      };
+    });
+
+    // ---- catálogo filtrado ----
+    const q = this.state.q.trim().toLowerCase();
+    const catalog = this.CATALOG
+      .filter(it => (this.state.cat === 'Todos' || it.category === this.state.cat) && (!q || it.name.toLowerCase().includes(q)))
+      .map(it => {
+        const qty = this.state.order[it.id] || 0;
+        const inOrder = qty > 0;
+        const isProduct = it.type === 'producto' || it.type === 'paquete';
+        return {
+          name: it.name, category: it.category, icon: it.icon, color: it.color, tint: hexToTint(it.color),
+          priceFmt: this.fmt0(it.price), qty,
+          add: (e) => { this._stop(e); this._add(it.id); },
+          inc: (e) => { this._stop(e); this._inc(it.id); },
+          dec: (e) => { this._stop(e); this._dec(it.id); },
+          cardStyle: {
+            display: 'flex', flexDirection: 'column', cursor: 'pointer', borderRadius: '15px', padding: '14px',
+            background: 'var(--surface,#fff)',
+            border: inOrder ? '2px solid #0DCAA8' : '1px solid var(--border,#EAECEF)',
+            boxShadow: inOrder ? '0 8px 18px rgba(13,202,168,.18)' : '0 1px 3px rgba(16,24,40,.06)',
+            transition: 'transform .12s'
+          },
+          checkStyle: {
+            display: inOrder ? 'flex' : 'none', alignItems: 'center', justifyContent: 'center',
+            width: '24px', height: '24px', borderRadius: '50%', background: '#0DCAA8', color: '#fff', fontSize: '14px'
+          },
+          stepperStyle: {
+            display: (inOrder && isProduct) ? 'flex' : 'none', alignItems: 'center', gap: '5px',
+            background: 'var(--bg,#F4F6FA)', borderRadius: '9px', padding: '3px'
+          }
+        };
+      });
+
+    // ---- orden ----
+    const order = Object.keys(this.state.order).map(id => {
+      const it = this.CATALOG.find(x => x.id === id);
+      const qty = this.state.order[id];
+      const sub = it.price * qty;
+      const isProduct = it.type === 'producto';
+      const typeLabel = it.type === 'producto' ? 'Producto' : (it.type === 'paquete' ? 'Paquete' : 'Servicio');
+      return {
+        name: it.name, qty, priceFmt: this.fmt0(it.price), subFmt: this.fmt(sub), typeLabel,
+        inc: () => this._inc(id), dec: () => this._dec(id), remove: () => this._remove(id),
+        badgeStyle: {
+          fontSize: '9.5px', fontWeight: 700, padding: '1px 6px', borderRadius: '6px',
+          background: isProduct ? 'rgba(59,130,246,.14)' : 'rgba(13,202,168,.14)',
+          color: isProduct ? '#3B82F6' : '#0DCAA8'
+        }
+      };
+    });
+
+    // ---- totales ----
+    let sub = 0;
+    Object.keys(this.state.order).forEach(id => { const it = this.CATALOG.find(x => x.id === id); sub += it.price * this.state.order[id]; });
+    const itbisN = sub * 0.18;
+    const discountN = sub >= 2000 ? sub * 0.05 : 0;
+    const tipN = 0, couponN = 0;
+    const preTotal = sub + itbisN + tipN - discountN - couponN;
+    const roundingN = this.state.rounding ? (Math.round(preTotal) - preTotal) : 0;
+    const totalN = preTotal + roundingN;
+    const cashN = parseFloat(this.state.cash) || 0;
+    const changeN = cashN - totalN;
+
+    // ---- métodos ----
+    const methods = this.METHODS.map(m => {
+      const on = this.state.method === m.key;
+      return {
+        label: m.label, icon: m.icon,
+        onClick: () => this.setState({ method: m.key }),
+        style: {
+          display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '4px',
+          padding: '11px 4px', borderRadius: '11px', cursor: 'pointer',
+          background: on ? 'linear-gradient(135deg,#0DCAA8,#00B894)' : 'var(--bg,#F4F6FA)',
+          border: on ? '1px solid #0DCAA8' : '1px solid var(--border,#EAECEF)',
+          color: on ? '#fff' : 'var(--text2,#6B7280)'
+        }
+      };
+    });
+    const methodMeta = this.METHODS.find(m => m.key === this.state.method) || this.METHODS[0];
+
+    // ---- cliente ----
+    const c = this.CLIENTS[this.state.client] || this.CLIENTS.paso;
+    const hasClient = this.state.client !== 'paso';
+    const initials = c.name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+
+    return {
+      themeStyle: dark ? dk : light,
+      themeIcon: dark ? 'bi-sun-fill' : 'bi-moon-stars',
+      toggleTheme: () => this.setState(s => ({ theme: s.theme === 'dark' ? 'light' : 'dark' })),
+      toggleFs: () => { try { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); } catch (e) {} },
+      clock: this.state.clock,
+
+      cats, catalog, order, methods,
+      q: this.state.q,
+      onSearch: (e) => this.setState({ q: e.target.value }),
+
+      orderEmpty: order.length === 0,
+      orderCount: order.length,
+      clearOrder: () => this.setState({ order: {} }),
+
+      client: this.state.client,
+      onClient: (e) => this.setState({ client: e.target.value }),
+      hasClient, clientName: c.name, clientInitials: initials,
+      clientPoints: c.points || 0, clientFidelity: this.fmt0(c.fidelity || 0),
+
+      hasDiscount: discountN > 0,
+      subtotal: this.fmt(sub), itbis: this.fmt(itbisN), tip: this.fmt(tipN),
+      coupon: this.fmt(couponN), discount: this.fmt(discountN),
+      rounding: (roundingN >= 0 ? '+' : '') + this.fmt(roundingN).replace('RD$', ''),
+      total: this.fmt(totalN),
+
+      roundToggleStyle: {
+        position: 'relative', width: '36px', height: '20px', borderRadius: '11px', border: 'none', cursor: 'pointer',
+        background: this.state.rounding ? '#0DCAA8' : '#CBD5E1', transition: 'background .15s', padding: 0
+      },
+      roundKnobStyle: {
+        position: 'absolute', top: '2px', left: this.state.rounding ? '18px' : '2px', width: '16px', height: '16px',
+        borderRadius: '50%', background: '#fff', transition: 'left .15s', boxShadow: '0 1px 2px rgba(0,0,0,.3)'
+      },
+      toggleRound: () => this.setState(s => ({ rounding: !s.rounding })),
+
+      ncf: this.state.ncf, onNcf: (e) => this.setState({ ncf: e.target.value }),
+
+      method: this.state.method, methodIcon: methodMeta.icon,
+      showCash: this.state.method === 'Efectivo',
+      cash: this.state.cash, onCash: (e) => this.setState({ cash: e.target.value.replace(/[^0-9.]/g, '') }),
+      cashFmt: this.fmt(cashN),
+      change: this.fmt(changeN < 0 ? 0 : changeN),
+      changeColor: changeN < 0 ? '#EF4444' : '#10B981',
+
+      // modales / paneles
+      mPay: this.state.mPay, mClient: this.state.mClient, mReceipt: this.state.mReceipt,
+      openPay: () => this.setState({ mPay: true }),
+      openClient: () => this.setState({ mClient: true }),
+      openReceipt: () => this.setState({ mReceipt: true }),
+      closeModals: () => this.setState({ mPay: false, mClient: false, mReceipt: false }),
+      stop: (e) => this._stop(e),
+
+      orderCls: this.state.showOrder ? 'open' : '',
+      openOrder: () => this.setState({ showOrder: true }),
+      closeOrder: () => this.setState({ showOrder: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

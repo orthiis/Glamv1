@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<script src="https://cdn.jsdelivr.net/npm/apexcharts@3.49.1/dist/apexcharts.min.js"></script>
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  ::-webkit-scrollbar{width:9px;height:9px;}
+  ::-webkit-scrollbar-thumb{background:rgba(120,130,150,.4);border-radius:8px;}
+  ::-webkit-scrollbar-track{background:transparent;}
+  .bsm-backdrop{display:none;}
+  @media (max-width:860px){ .bsm-backdrop.open{display:block;position:fixed;inset:0;background:rgba(8,12,24,.45);z-index:55;} .bsm-kpis{grid-template-columns:repeat(2,1fr) !important;} .bsm-charts{flex-direction:column !important;} .bsm-charts > div{width:100% !important;} }
+  @media (max-width:520px){ .bsm-kpis{grid-template-columns:1fr !important;} }
+</style>
+</helmet>
+
+<div style="{{ themeStyle }}">
+<div style="height:100vh;display:flex;background:var(--bg,#F4F6FA);font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--text,#1F2937);overflow:hidden;">
+
+  <div class="bsm-backdrop {{ backdropCls }}" onClick="{{ toggleSidebar }}"></div>
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="bsm-sidebar {{ backdropCls }}" style="width:264px;flex-shrink:0;height:100vh;position:sticky;top:0;background:var(--sidebar,#16213E);display:flex;flex-direction:column;overflow:hidden;">
+    <div style="display:flex;align-items:center;gap:12px;padding:20px 20px 16px;">
+      <div style="width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#0DCAA8,#00B894);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(13,202,168,.4);"><i class="bi bi-flower1" style="color:#fff;font-size:22px;"></i></div>
+      <div style="line-height:1.1;"><div style="color:#fff;font-weight:800;font-size:16px;letter-spacing:-.3px;">Beauty &amp; Spa</div><div style="color:#0DCAA8;font-weight:700;font-size:12px;letter-spacing:1.5px;">MANAGER</div></div>
+    </div>
+    <nav style="flex:1;overflow-y:auto;padding:4px 12px 24px;">
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">PRINCIPAL</div>
+      <a href="dashboard.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-grid-1x2-fill" style="width:20px;text-align:center;font-size:16px;"></i>Dashboard</a>
+      <a href="agenda.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-calendar2-week" style="width:20px;text-align:center;font-size:16px;"></i>Agenda y Citas</a>
+      <a href="pos.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-bag-check" style="width:20px;text-align:center;font-size:16px;"></i>POS / Punto de Venta</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">INVENTARIO</div>
+      <a href="inventario.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-box-seam" style="width:20px;text-align:center;font-size:16px;"></i>Productos</a>
+      <a href="categorias.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-tags" style="width:20px;text-align:center;font-size:16px;"></i>Categorías</a>
+      <a href="consumo-interno.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-arrow-left-right" style="width:20px;text-align:center;font-size:16px;"></i>Consumo Interno</a>
+      <a href="compras.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-cart-plus" style="width:20px;text-align:center;font-size:16px;"></i>Compras</a>
+      <a href="proveedores.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-truck" style="width:20px;text-align:center;font-size:16px;"></i>Proveedores</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">VENTAS</div>
+      <a href="facturacion.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-receipt" style="width:20px;text-align:center;font-size:16px;"></i>Facturación</a>
+      <a href="facturacion-electronica.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px 10px 9px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:700;color:#fff;background:rgba(13,202,168,.16);border-left:3px solid #0DCAA8;"><i class="bi bi-file-earmark-text" style="width:20px;text-align:center;font-size:16px;color:#0DCAA8;"></i>Facturación Electrónica</a>
+      <a href="membresias.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-card-checklist" style="width:20px;text-align:center;font-size:16px;"></i>Membresías y Paquetes</a>
+      <a href="puntos.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-star" style="width:20px;text-align:center;font-size:16px;"></i>Programa de Puntos</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">FINANZAS</div>
+      <a href="caja.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-cash-coin" style="width:20px;text-align:center;font-size:16px;"></i>Caja y Tesorería</a>
+      <a href="gastos.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-wallet2" style="width:20px;text-align:center;font-size:16px;"></i>Gastos Operativos</a>
+      <a href="cuentas-cobrar.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-arrow-down-circle" style="width:20px;text-align:center;font-size:16px;"></i>Cuentas por Cobrar</a>
+      <a href="cuentas-pagar.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-arrow-up-circle" style="width:20px;text-align:center;font-size:16px;"></i>Cuentas por Pagar</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">PERSONAL</div>
+      <a href="empleados.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-people" style="width:20px;text-align:center;font-size:16px;"></i>Empleados</a>
+      <a href="comisiones.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-percent" style="width:20px;text-align:center;font-size:16px;"></i>Comisiones</a>
+      <a href="nomina.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-cash-stack" style="width:20px;text-align:center;font-size:16px;"></i>Nómina</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">CRM Y MARKETING</div>
+      <a href="clientes.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-person-hearts" style="width:20px;text-align:center;font-size:16px;"></i>Clientes</a>
+      <a href="marketing.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-megaphone" style="width:20px;text-align:center;font-size:16px;"></i>Marketing</a>
+      <a href="galeria.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-images" style="width:20px;text-align:center;font-size:16px;"></i>Galería Antes/Después</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">REPORTES</div>
+      <a href="reportes.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-bar-chart" style="width:20px;text-align:center;font-size:16px;"></i>Reportes</a>
+      <a href="asistente-ia.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-robot" style="width:20px;text-align:center;font-size:16px;"></i>Asistente IA</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">CONFIGURACIÓN</div>
+      <a href="sucursales.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-shop" style="width:20px;text-align:center;font-size:16px;"></i>Sucursales</a>
+      <a href="roles.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-shield-lock" style="width:20px;text-align:center;font-size:16px;"></i>Roles y Permisos</a>
+      <a href="configuracion.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-gear" style="width:20px;text-align:center;font-size:16px;"></i>Configuración</a>
+    </nav>
+  </aside>
+
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0;">
+    <!-- ============ NAVBAR ============ -->
+    <header style="height:66px;flex-shrink:0;position:sticky;top:0;z-index:30;background:var(--topbar,#FFFFFF);border-bottom:1px solid var(--border,#EAECEF);display:flex;align-items:center;gap:14px;padding:0 20px;">
+      <button class="bsm-burger" onClick="{{ toggleSidebar }}" style="display:none;align-items:center;justify-content:center;width:40px;height:40px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:18px;"><i class="bi bi-list"></i></button>
+      <div class="bsm-search" style="display:flex;align-items:center;gap:10px;background:var(--hover,#F4F6FA);border:1px solid var(--border,#EAECEF);border-radius:11px;padding:9px 14px;width:320px;max-width:34vw;">
+        <i class="bi bi-search" style="color:var(--text2,#6B7280);font-size:15px;"></i>
+        <input placeholder="Buscar servicios, clientes, productos…" style="border:none;background:transparent;outline:none;width:100%;font-family:inherit;font-size:13.5px;color:var(--text,#1F2937);" />
+      </div>
+      <div style="flex:1;"></div>
+      <a href="pos.html" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#0DCAA8,#00B894);color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;padding:10px 16px;border-radius:11px;box-shadow:0 8px 16px rgba(13,202,168,.32);"><i class="bi bi-bag-check-fill"></i>POS</a>
+      <button class="bsm-hide-sm" style="display:inline-flex;align-items:center;gap:7px;background:transparent;border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:13.5px;padding:9px 14px;border-radius:11px;cursor:pointer;font-family:inherit;" style-hover="border-color:#0DCAA8;color:#0DCAA8;"><i class="bi bi-plus-lg"></i>Agregar</button>
+      <select class="bsm-hide-sm" style="border:1px solid var(--border,#EAECEF);background:var(--surface,#fff);color:var(--text,#1F2937);border-radius:11px;padding:9px 12px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;"><option>Sucursal Naco</option><option>Sucursal Piantini</option><option>Sucursal Santiago</option></select>
+      <button style="position:relative;width:40px;height:40px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:17px;"><i class="bi bi-bell"></i><span style="position:absolute;top:6px;right:6px;min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:#EF4444;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;">5</span></button>
+      <button class="bsm-hide-sm" style="position:relative;width:40px;height:40px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:17px;"><i class="bi bi-chat-dots"></i><span style="position:absolute;top:6px;right:6px;min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:#3B82F6;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;">3</span></button>
+      <button onClick="{{ toggleTheme }}" style="width:40px;height:40px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:17px;"><i class="bi {{ themeIcon }}"></i></button>
+      <button class="bsm-hide-sm" onClick="{{ toggleFs }}" style="width:40px;height:40px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:16px;"><i class="bi bi-arrows-fullscreen"></i></button>
+      <div style="width:1px;height:30px;background:var(--border,#EAECEF);"></div>
+      <div style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+        <div style="width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#8B5CF6,#6366F1);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;">AD</div>
+        <div class="bsm-hide-sm" style="line-height:1.2;"><div style="font-weight:700;font-size:13.5px;color:var(--text,#1F2937);">Admin</div><div style="font-size:11.5px;color:var(--text2,#6B7280);">Gerente</div></div>
+        <i class="bi bi-chevron-down bsm-hide-sm" style="color:var(--text2,#6B7280);font-size:12px;"></i>
+      </div>
+    </header>
+
+    <main style="flex:1;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:18px;min-height:0;">
+
+      <!-- header -->
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:14px;">
+        <div>
+          <div style="font-size:12px;color:var(--text2,#6B7280);font-weight:600;margin-bottom:5px;"><a href="dashboard.html" style="color:var(--text2,#6B7280);text-decoration:none;">Inicio</a> <span style="opacity:.5;">/</span> <span style="opacity:.7;">Ventas</span> <span style="opacity:.5;">/</span> <span style="color:#0DCAA8;">Facturación Electrónica</span></div>
+          <h1 style="margin:0;font-size:25px;font-weight:800;letter-spacing:-.5px;color:var(--text,#1F2937);">Facturación Electrónica (e-CF)</h1>
+          <p style="margin:4px 0 0;font-size:14px;color:var(--text2,#6B7280);font-weight:500;">Comprobantes fiscales electrónicos – DGII</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="display:inline-flex;align-items:center;gap:7px;background:rgba(16,185,129,.13);color:#10B981;font-weight:700;font-size:12.5px;padding:9px 14px;border-radius:11px;"><span style="width:8px;height:8px;border-radius:50%;background:#10B981;box-shadow:0 0 0 4px rgba(16,185,129,.2);"></span>Conectado con la DGII</span>
+        </div>
+      </div>
+
+      <!-- nota DGII -->
+      <div style="display:flex;align-items:center;gap:13px;background:linear-gradient(90deg,rgba(59,130,246,.12),rgba(59,130,246,.03));border:1px solid rgba(59,130,246,.28);border-radius:14px;padding:12px 16px;">
+        <div style="width:34px;height:34px;border-radius:10px;background:rgba(59,130,246,.16);color:#3B82F6;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;"><i class="bi bi-shield-check"></i></div>
+        <div style="flex:1;font-size:12.5px;color:var(--text2,#6B7280);font-weight:500;">Maqueta de referencia. Los formatos <strong style="color:var(--text,#1F2937);">e-CF / XML</strong> y la certificación deben validarse contra la <strong style="color:var(--text,#1F2937);">normativa vigente de la DGII</strong> al implementar el backend.</div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="bsm-kpis" style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;">
+        <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;padding:18px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));"><div style="width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#3B82F6,#60A5FA);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;"><i class="bi bi-file-earmark-text"></i></div><div><div style="font-size:22px;font-weight:800;color:var(--text,#1F2937);">412</div><div style="font-size:12.5px;color:var(--text2,#6B7280);font-weight:600;">e-CF Emitidos (mes)</div></div></div>
+        <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;padding:18px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));"><div style="width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#10B981,#34D399);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;"><i class="bi bi-check2-circle"></i></div><div><div style="font-size:22px;font-weight:800;color:#10B981;">405</div><div style="font-size:12.5px;color:var(--text2,#6B7280);font-weight:600;">Aceptados por DGII</div></div></div>
+        <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;padding:18px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));"><div style="width:46px;height:46px;border-radius:12px;background:rgba(245,158,11,.15);color:#F59E0B;display:flex;align-items:center;justify-content:center;font-size:20px;"><i class="bi bi-hourglass-split"></i></div><div><div style="font-size:22px;font-weight:800;color:#F59E0B;">7</div><div style="font-size:12.5px;color:var(--text2,#6B7280);font-weight:600;">Rechazados / En proceso</div></div></div>
+        <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;padding:18px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));"><div style="width:46px;height:46px;border-radius:12px;background:rgba(13,202,168,.13);color:#0DCAA8;display:flex;align-items:center;justify-content:center;font-size:20px;"><i class="bi bi-wifi"></i></div><div><div style="font-size:22px;font-weight:800;color:var(--text,#1F2937);">0</div><div style="font-size:12.5px;color:var(--text2,#6B7280);font-weight:600;">En Contingencia</div></div></div>
+      </div>
+
+      <!-- TABS BAR -->
+      <div style="display:flex;gap:4px;background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);padding:5px;border-radius:13px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));flex-wrap:wrap;">
+        <button onClick="{{ tComp }}" style="{{ sComp }}"><i class="bi bi-card-list"></i> Comprobantes Electrónicos</button>
+        <button onClick="{{ tSeq }}" style="{{ sSeq }}"><i class="bi bi-123"></i> Secuencias de NCF</button>
+        <button onClick="{{ tRep }}" style="{{ sRep }}"><i class="bi bi-clipboard-data"></i> Reportes DGII</button>
+        <button onClick="{{ tCfg }}" style="{{ sCfg }}"><i class="bi bi-gear"></i> Configuración Fiscal</button>
+      </div>
+
+      <!-- ===== TAB: COMPROBANTES ===== -->
+      <sc-if value="{{ isComp }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          <!-- charts -->
+          <div class="bsm-charts" style="display:flex;gap:18px;">
+            <div style="flex:2;min-width:0;background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));display:flex;flex-direction:column;">
+              <div style="padding:18px 20px 0;"><h3 style="margin:0;font-size:16px;font-weight:800;color:var(--text,#1F2937);">e-CF por día</h3><p style="margin:3px 0 0;font-size:12.5px;color:var(--text2,#6B7280);">Emitidos vs Aceptados vs Rechazados</p></div>
+              <div id="ncf-chart-daily" style="padding:0 8px;min-height:290px;"></div>
+            </div>
+            <div style="flex:1;min-width:0;background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));display:flex;flex-direction:column;">
+              <div style="padding:18px 20px 0;"><h3 style="margin:0;font-size:16px;font-weight:800;color:var(--text,#1F2937);">Por tipo de comprobante</h3><p style="margin:3px 0 0;font-size:12.5px;color:var(--text2,#6B7280);">Distribución del mes</p></div>
+              <div id="ncf-chart-type" style="min-height:290px;padding:6px;"></div>
+            </div>
+          </div>
+
+          <!-- filtro mini + tabla -->
+          <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));overflow:hidden;">
+            <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:16px;border-bottom:1px solid var(--border,#EAECEF);">
+              <div style="display:flex;align-items:center;gap:10px;background:var(--bg,#F4F6FA);border:1px solid var(--border,#EAECEF);border-radius:11px;padding:10px 14px;flex:1;min-width:200px;"><i class="bi bi-search" style="color:var(--text2,#6B7280);font-size:14px;"></i><input onInput="{{ onSearch }}" placeholder="Buscar e-NCF, cliente o TrackID…" style="border:none;background:transparent;outline:none;width:100%;font-family:inherit;font-size:13px;color:var(--text,#1F2937);" /></div>
+              <select onChange="{{ onEstado }}" style="border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:11px;padding:10px 12px;font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;"><option value="Todos">Estado DGII: Todos</option><option>Aceptado</option><option>Rechazado</option><option>Pendiente</option><option>En contingencia</option></select>
+              <select onChange="{{ onTipo }}" style="border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:11px;padding:10px 12px;font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;"><option value="Todos">Tipo: Todos</option><option>31 Crédito Fiscal</option><option>32 Consumo</option><option>33 N. Débito</option><option>34 N. Crédito</option></select>
+            </div>
+            <div style="overflow-x:auto;">
+              <table style="width:100%;border-collapse:collapse;min-width:1120px;">
+                <thead><tr style="background:var(--bg,#F4F6FA);">
+                  <th style="padding:12px 16px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">e-NCF</th>
+                  <th style="padding:12px 8px;text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Tipo</th>
+                  <th style="padding:12px 8px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Cliente</th>
+                  <th style="padding:12px 8px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">RNC</th>
+                  <th style="padding:12px 8px;text-align:right;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Monto</th>
+                  <th style="padding:12px 8px;text-align:right;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">ITBIS</th>
+                  <th style="padding:12px 8px;text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Estado DGII</th>
+                  <th style="padding:12px 8px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Fecha</th>
+                  <th style="padding:12px 8px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">TrackID</th>
+                  <th style="padding:12px 16px;text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Acciones</th>
+                </tr></thead>
+                <tbody>
+                  <sc-for list="{{ rows }}" as="c" hint-placeholder-count="10">
+                    <tr style="border-top:1px solid var(--border,#EAECEF);" style-hover="background:var(--hover,#F4F6FA);">
+                      <td style="padding:11px 16px;font-size:12px;font-family:monospace;font-weight:700;color:#0DCAA8;">{{ c.encf }}</td>
+                      <td style="padding:11px 8px;text-align:center;"><span style="{{ c.tipoStyle }}">{{ c.tipoLabel }}</span></td>
+                      <td style="padding:11px 8px;font-size:13px;font-weight:700;color:var(--text,#1F2937);">{{ c.cliente }}</td>
+                      <td style="padding:11px 8px;font-size:12.5px;color:var(--text2,#6B7280);">{{ c.rnc }}</td>
+                      <td style="padding:11px 8px;text-align:right;font-size:13px;font-weight:700;color:var(--text,#1F2937);">{{ c.montoFmt }}</td>
+                      <td style="padding:11px 8px;text-align:right;font-size:12.5px;color:var(--text2,#6B7280);">{{ c.itbisFmt }}</td>
+                      <td style="padding:11px 8px;text-align:center;"><span style="{{ c.estadoStyle }}"><i class="bi {{ c.estadoIcon }}" style="font-size:10px;"></i> {{ c.estado }}</span></td>
+                      <td style="padding:11px 8px;font-size:12.5px;color:var(--text2,#6B7280);">{{ c.fecha }}</td>
+                      <td style="padding:11px 8px;font-size:11.5px;font-family:monospace;color:var(--text2,#6B7280);">{{ c.trackid }}</td>
+                      <td style="padding:11px 16px;"><div style="display:flex;align-items:center;justify-content:center;gap:5px;">
+                        <button onClick="{{ openDetail }}" title="Ver detalle" style="width:30px;height:30px;border:none;border-radius:8px;background:rgba(13,202,168,.12);color:#0DCAA8;cursor:pointer;font-size:13px;"><i class="bi bi-eye"></i></button>
+                        <button title="Ver XML" style="width:30px;height:30px;border:none;border-radius:8px;background:rgba(59,130,246,.12);color:#3B82F6;cursor:pointer;font-size:13px;"><i class="bi bi-filetype-xml"></i></button>
+                        <button title="Reenviar a DGII" style="width:30px;height:30px;border:none;border-radius:8px;background:rgba(139,92,246,.12);color:#8B5CF6;cursor:pointer;font-size:13px;"><i class="bi bi-arrow-repeat"></i></button>
+                        <button title="Descargar" style="width:30px;height:30px;border:none;border-radius:8px;background:rgba(16,185,129,.12);color:#10B981;cursor:pointer;font-size:13px;"><i class="bi bi-download"></i></button>
+                      </div></td>
+                    </tr>
+                  </sc-for>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ===== TAB: SECUENCIAS ===== -->
+      <sc-if value="{{ isSeq }}" hint-placeholder-val="{{ false }}">
+        <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));overflow:hidden;">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:18px 20px;border-bottom:1px solid var(--border,#EAECEF);"><div><h3 style="margin:0;font-size:16px;font-weight:800;color:var(--text,#1F2937);">Secuencias de NCF autorizadas</h3><p style="margin:3px 0 0;font-size:12.5px;color:var(--text2,#6B7280);">Rangos otorgados por la DGII</p></div><button style="display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#0DCAA8,#00B894);border:none;color:#fff;font-weight:700;font-size:13px;padding:10px 16px;border-radius:11px;cursor:pointer;font-family:inherit;box-shadow:0 8px 16px rgba(13,202,168,.32);"><i class="bi bi-plus-lg"></i>Solicitar nueva secuencia</button></div>
+          <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;min-width:980px;">
+              <thead><tr style="background:var(--bg,#F4F6FA);">
+                <th style="padding:12px 16px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Tipo de comprobante</th>
+                <th style="padding:12px 8px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Secuencia desde – hasta</th>
+                <th style="padding:12px 8px;text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Usados</th>
+                <th style="padding:12px 8px;text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Disponibles</th>
+                <th style="padding:12px 8px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Consumo</th>
+                <th style="padding:12px 8px;text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Vencimiento</th>
+                <th style="padding:12px 16px;text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Alerta</th>
+              </tr></thead>
+              <tbody>
+                <sc-for list="{{ seqRows }}" as="s" hint-placeholder-count="5">
+                  <tr style="border-top:1px solid var(--border,#EAECEF);" style-hover="background:var(--hover,#F4F6FA);">
+                    <td style="padding:12px 16px;"><div style="display:flex;align-items:center;gap:9px;"><span style="{{ s.tipoStyle }}">{{ s.code }}</span><span style="font-size:13px;font-weight:700;color:var(--text,#1F2937);">{{ s.tipo }}</span></div></td>
+                    <td style="padding:12px 8px;font-size:12px;font-family:monospace;color:var(--text2,#6B7280);">{{ s.rango }}</td>
+                    <td style="padding:12px 8px;text-align:center;font-size:13px;font-weight:700;color:var(--text,#1F2937);">{{ s.usados }}</td>
+                    <td style="padding:12px 8px;text-align:center;font-size:13px;font-weight:700;color:var(--text,#1F2937);">{{ s.disp }}</td>
+                    <td style="padding:12px 8px;"><div style="display:flex;align-items:center;gap:9px;"><div style="flex:1;min-width:90px;height:7px;border-radius:6px;background:var(--bg,#F4F6FA);overflow:hidden;"><div style="{{ s.barStyle }}"></div></div><span style="font-size:11.5px;font-weight:700;color:var(--text2,#6B7280);">{{ s.pct }}%</span></div></td>
+                    <td style="padding:12px 8px;text-align:center;font-size:12.5px;color:var(--text2,#6B7280);">{{ s.vence }}</td>
+                    <td style="padding:12px 16px;text-align:center;"><span style="{{ s.alertStyle }}">{{ s.alert }}</span></td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ===== TAB: REPORTES DGII ===== -->
+      <sc-if value="{{ isRep }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;">
+          <sc-for list="{{ repRows }}" as="r" hint-placeholder-count="4">
+            <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;padding:20px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));display:flex;flex-direction:column;gap:14px;">
+              <div style="display:flex;align-items:center;gap:12px;"><div style="{{ r.iconStyle }}"><i class="bi {{ r.icon }}"></i></div><div><div style="font-size:17px;font-weight:800;color:var(--text,#1F2937);">{{ r.code }}</div><div style="font-size:12.5px;color:var(--text2,#6B7280);font-weight:600;">{{ r.name }}</div></div></div>
+              <p style="margin:0;font-size:12.5px;color:var(--text2,#6B7280);line-height:1.5;">{{ r.desc }}</p>
+              <div><label style="font-size:11.5px;font-weight:700;color:var(--text2,#6B7280);">Período</label><select style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:9px 12px;font-family:inherit;font-size:12.5px;cursor:pointer;"><option>Junio 2026</option><option>Mayo 2026</option><option>Abril 2026</option></select></div>
+              <div style="display:flex;gap:8px;margin-top:auto;"><button style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--bg,#F4F6FA);border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:12.5px;padding:9px;border-radius:10px;cursor:pointer;font-family:inherit;"><i class="bi bi-eye"></i> Vista previa</button><button style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg,#0DCAA8,#00B894);border:none;color:#fff;font-weight:700;font-size:12.5px;padding:9px;border-radius:10px;cursor:pointer;font-family:inherit;"><i class="bi bi-download"></i> Generar</button></div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <!-- ===== TAB: CONFIGURACIÓN FISCAL ===== -->
+      <sc-if value="{{ isCfg }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;">
+          <div style="flex:2;min-width:300px;background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));">
+            <div style="padding:18px 22px;border-bottom:1px solid var(--border,#EAECEF);"><h3 style="margin:0;font-size:16px;font-weight:800;color:var(--text,#1F2937);">Datos del emisor</h3></div>
+            <div style="padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+              <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">RNC</label><input value="1-31-12345-6" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;" /></div>
+              <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Razón social</label><input value="Beauty &amp; Spa Manager SRL" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;" /></div>
+              <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Nombre comercial</label><input value="Beauty &amp; Spa" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;" /></div>
+              <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Correo de recepción e-CF</label><input value="ecf@beautyspa.do" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;" /></div>
+              <div style="grid-column:span 2;"><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Dirección fiscal</label><input value="Av. Tiradentes #45, Naco, Santo Domingo, D.N." style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;" /></div>
+              <div style="grid-column:span 2;"><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">URL de servicios DGII</label><input value="https://ecf.dgii.gov.do/certecf/recepcion" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;font-family:monospace;" /></div>
+            </div>
+            <div style="display:flex;gap:10px;justify-content:flex-end;padding:0 22px 20px;"><button style="background:linear-gradient(135deg,#0DCAA8,#00B894);border:none;color:#fff;font-weight:800;font-size:13.5px;padding:11px 20px;border-radius:11px;cursor:pointer;font-family:inherit;box-shadow:0 8px 16px rgba(13,202,168,.32);">Guardar configuración</button></div>
+          </div>
+
+          <div style="flex:1;min-width:260px;display:flex;flex-direction:column;gap:18px;">
+            <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));padding:20px;">
+              <div style="display:flex;align-items:center;gap:11px;margin-bottom:14px;"><div style="width:42px;height:42px;border-radius:12px;background:rgba(16,185,129,.13);color:#10B981;display:flex;align-items:center;justify-content:center;font-size:19px;"><i class="bi bi-patch-check"></i></div><div><div style="font-size:14px;font-weight:800;color:var(--text,#1F2937);">Certificado digital</div><div style="font-size:12px;color:#10B981;font-weight:700;">Activo</div></div></div>
+              <div style="display:flex;justify-content:space-between;font-size:12.5px;padding:7px 0;border-top:1px solid var(--border,#EAECEF);"><span style="color:var(--text2,#6B7280);">Emisor</span><span style="font-weight:700;color:var(--text,#1F2937);">Avansi / DGII</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:12.5px;padding:7px 0;border-top:1px solid var(--border,#EAECEF);"><span style="color:var(--text2,#6B7280);">Vencimiento</span><span style="font-weight:700;color:#F59E0B;">14/02/2027</span></div>
+              <button style="margin-top:12px;width:100%;background:var(--bg,#F4F6FA);border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:12.5px;padding:10px;border-radius:10px;cursor:pointer;font-family:inherit;"><i class="bi bi-upload"></i> Cargar certificado (.p12)</button>
+            </div>
+            <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));padding:20px;">
+              <div style="font-size:14px;font-weight:800;color:var(--text,#1F2937);margin-bottom:12px;">Ambiente de operación</div>
+              <label style="display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid var(--border,#EAECEF);border-radius:11px;cursor:pointer;margin-bottom:9px;"><input type="radio" name="amb" /><div><div style="font-size:13px;font-weight:700;color:var(--text,#1F2937);">Pre-certificación</div><div style="font-size:11.5px;color:var(--text2,#6B7280);">Ambiente de pruebas DGII</div></div></label>
+              <label style="display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid #0DCAA8;background:rgba(13,202,168,.06);border-radius:11px;cursor:pointer;"><input type="radio" name="amb" checked /><div><div style="font-size:13px;font-weight:700;color:var(--text,#1F2937);">Producción</div><div style="font-size:11.5px;color:#0DCAA8;font-weight:700;">Activo · emisión real</div></div></label>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <footer style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:6px 4px 4px;border-top:1px solid var(--border,#EAECEF);">
+        <div style="font-size:12.5px;color:var(--text2,#6B7280);">© 2014–2026 <strong style="color:var(--text,#1F2937);">Beauty &amp; Spa Manager</strong>. Todos los derechos reservados.</div>
+        <div style="font-size:12.5px;color:var(--text2,#6B7280);">Versión 1.0 · República Dominicana 🇩🇴</div>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<!-- ===== MODAL DETALLE e-CF ===== -->
+<sc-if value="{{ mDetail }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeModals }}" style="position:fixed;inset:0;z-index:90;background:rgba(8,12,24,.55);display:flex;align-items:center;justify-content:center;padding:20px;font-family:'Plus Jakarta Sans',sans-serif;">
+    <div onClick="{{ stop }}" style="width:640px;max-width:100%;max-height:92vh;overflow-y:auto;background:var(--surface,#fff);border-radius:18px;box-shadow:0 24px 60px rgba(8,12,24,.4);">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--border,#EAECEF);position:sticky;top:0;background:var(--surface,#fff);z-index:2;"><div style="display:flex;align-items:center;gap:10px;"><div style="font-size:16px;font-weight:800;color:var(--text,#1F2937);">Detalle de e-CF</div><span style="font-size:11px;font-weight:800;padding:3px 10px;border-radius:8px;color:#10B981;background:rgba(16,185,129,.13);"><i class="bi bi-check2-circle"></i> Aceptado</span></div><button onClick="{{ closeModals }}" style="width:32px;height:32px;border:none;border-radius:9px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:15px;"><i class="bi bi-x-lg"></i></button></div>
+      <div style="padding:22px;display:grid;grid-template-columns:1fr 200px;gap:20px;">
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="background:var(--bg,#F4F6FA);border-radius:12px;padding:16px;">
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;"><span style="color:var(--text2,#6B7280);">e-NCF</span><span style="font-weight:800;font-family:monospace;color:#0DCAA8;">E320000000487</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;"><span style="color:var(--text2,#6B7280);">TrackID DGII</span><span style="font-weight:700;font-family:monospace;color:var(--text,#1F2937);">0AB91C7F2D</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;"><span style="color:var(--text2,#6B7280);">Cliente</span><span style="font-weight:700;color:var(--text,#1F2937);">María Pérez</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;"><span style="color:var(--text2,#6B7280);">Monto total</span><span style="font-weight:800;color:var(--text,#1F2937);">RD$3,304.00</span></div>
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#0DCAA8;letter-spacing:.5px;margin-bottom:9px;">Historial de envíos a la DGII</div>
+            <div style="display:flex;flex-direction:column;gap:0;">
+              <div style="display:flex;gap:11px;"><div style="display:flex;flex-direction:column;align-items:center;"><div style="width:11px;height:11px;border-radius:50%;background:#10B981;"></div><div style="width:2px;flex:1;background:var(--border,#EAECEF);"></div></div><div style="padding-bottom:14px;"><div style="font-size:12.5px;font-weight:700;color:var(--text,#1F2937);">Aceptado por la DGII</div><div style="font-size:11.5px;color:var(--text2,#6B7280);">20/06/2026 10:32:14 · Respuesta 200</div></div></div>
+              <div style="display:flex;gap:11px;"><div style="display:flex;flex-direction:column;align-items:center;"><div style="width:11px;height:11px;border-radius:50%;background:#3B82F6;"></div><div style="width:2px;flex:1;background:var(--border,#EAECEF);"></div></div><div style="padding-bottom:14px;"><div style="font-size:12.5px;font-weight:700;color:var(--text,#1F2937);">Recibido (en proceso)</div><div style="font-size:11.5px;color:var(--text2,#6B7280);">20/06/2026 10:32:02 · TrackID asignado</div></div></div>
+              <div style="display:flex;gap:11px;"><div style="display:flex;flex-direction:column;align-items:center;"><div style="width:11px;height:11px;border-radius:50%;background:#0DCAA8;"></div></div><div><div style="font-size:12.5px;font-weight:700;color:var(--text,#1F2937);">e-CF firmado y enviado</div><div style="font-size:11.5px;color:var(--text2,#6B7280);">20/06/2026 10:31:55 · XML generado</div></div></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+          <div style="width:150px;height:150px;border:1px solid var(--border,#EAECEF);border-radius:12px;background:repeating-conic-gradient(#1F2937 0% 25%,#fff 0% 50%) 0 0/18px 18px;"></div>
+          <div style="font-size:11px;color:var(--text2,#6B7280);text-align:center;">Código QR de validación<br/>en la web de la DGII</div>
+          <span style="font-size:11px;font-weight:700;color:#10B981;background:rgba(16,185,129,.13);padding:5px 11px;border-radius:8px;"><i class="bi bi-shield-check"></i> Firma digital válida</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;padding:16px 22px;border-top:1px solid var(--border,#EAECEF);position:sticky;bottom:0;background:var(--surface,#fff);"><button style="background:var(--bg,#F4F6FA);border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:13px;padding:10px 16px;border-radius:11px;cursor:pointer;font-family:inherit;"><i class="bi bi-arrow-repeat"></i> Reenviar</button><button style="background:var(--bg,#F4F6FA);border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:13px;padding:10px 16px;border-radius:11px;cursor:pointer;font-family:inherit;"><i class="bi bi-filetype-xml" style="color:#3B82F6;"></i> XML</button><button style="background:linear-gradient(135deg,#0DCAA8,#00B894);border:none;color:#fff;font-weight:800;font-size:13px;padding:10px 18px;border-radius:11px;cursor:pointer;font-family:inherit;"><i class="bi bi-file-earmark-pdf"></i> PDF</button></div>
+    </div>
+  </div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { theme: 'light', sidebarOpen: false, tab: 'comp', q: '', fEstado: 'Todos', fTipo: 'Todos', mDetail: false };
+
+  COMPS = [
+    { encf: 'E320000000487', tipo: '32', cliente: 'María Pérez', rnc: '001-1234567-8', monto: 2800, estado: 'Aceptado', fecha: '20/06/2026', trackid: '0AB91C7F2D' },
+    { encf: 'E310000000122', tipo: '31', cliente: 'Salón Belleza Total SRL', rnc: '1-30-55512-9', monto: 12500, estado: 'Aceptado', fecha: '20/06/2026', trackid: '7C2F90A1B4' },
+    { encf: 'E320000000486', tipo: '32', cliente: 'Julissa Tavárez', rnc: '402-9988776-1', monto: 5800, estado: 'Pendiente', fecha: '19/06/2026', trackid: 'D54E10C8FA' },
+    { encf: 'E320000000485', tipo: '32', cliente: 'Carmen Gómez', rnc: '001-7654321-0', monto: 1800, estado: 'Aceptado', fecha: '19/06/2026', trackid: '1F3B7AE2C9' },
+    { encf: 'E340000000087', tipo: '34', cliente: 'Rosa Santana', rnc: '031-0445566-2', monto: 1500, estado: 'Aceptado', fecha: '18/06/2026', trackid: '9B0C44D7E1' },
+    { encf: 'E310000000121', tipo: '31', cliente: 'Spa Aurora EIRL', rnc: '1-31-88899-0', monto: 24600, estado: 'Rechazado', fecha: '18/06/2026', trackid: 'A12D88F0C3' },
+    { encf: 'E320000000484', tipo: '32', cliente: 'Ana Familia', rnc: '402-1122334-5', monto: 1950, estado: 'En contingencia', fecha: '17/06/2026', trackid: '—' },
+    { encf: 'E320000000483', tipo: '32', cliente: 'Sofía Díaz', rnc: '001-5566778-3', monto: 1200, estado: 'Aceptado', fecha: '17/06/2026', trackid: '6E2A19BB07' },
+    { encf: 'E330000000044', tipo: '33', cliente: 'Spa Aurora EIRL', rnc: '1-31-88899-0', monto: 2200, estado: 'Aceptado', fecha: '16/06/2026', trackid: 'C7F1A4D920' },
+    { encf: 'E320000000482', tipo: '32', cliente: 'Laura Reyes', rnc: '402-7788990-6', monto: 3500, estado: 'Aceptado', fecha: '16/06/2026', trackid: 'B3E8C001AD' },
+    { encf: 'E310000000120', tipo: '31', cliente: 'Estética Glamour SRL', rnc: '1-30-22211-4', monto: 18900, estado: 'Aceptado', fecha: '15/06/2026', trackid: '4D9B7E2F18' },
+    { encf: 'E320000000481', tipo: '32', cliente: 'Patricia Núñez', rnc: '001-9988770-1', monto: 2500, estado: 'Pendiente', fecha: '15/06/2026', trackid: '0C5A3FB6E2' }
+  ];
+
+  TIPOMAP = { '31': 'Crédito Fiscal', '32': 'Consumo', '33': 'N. Débito', '34': 'N. Crédito' };
+
+  SEQS = [
+    { code: '31', tipo: 'Crédito Fiscal', from: 'E310000000001', to: 'E310000000500', usados: 122, total: 500, vence: '31/12/2026' },
+    { code: '32', tipo: 'Consumo', from: 'E320000000001', to: 'E320000001000', usados: 487, total: 1000, vence: '31/12/2026' },
+    { code: '33', tipo: 'Nota de Débito', from: 'E330000000001', to: 'E330000000100', usados: 44, total: 100, vence: '31/12/2026' },
+    { code: '34', tipo: 'Nota de Crédito', from: 'E340000000001', to: 'E340000000100', usados: 88, total: 100, vence: '31/12/2026' },
+    { code: '41', tipo: 'Compras', from: 'E410000000001', to: 'E410000000200', usados: 156, total: 200, vence: '31/12/2026' }
+  ];
+
+  REPORTS = [
+    { code: '606', name: 'Compras de bienes y servicios', desc: 'Reporte de todas las compras y gastos con NCF recibidos en el período. Se nutre de los módulos de Compras y Gastos.', icon: 'bi-cart-check', color: '#3B82F6' },
+    { code: '607', name: 'Ventas de bienes y servicios', desc: 'Detalle de los comprobantes de venta emitidos. Se genera a partir de la Facturación y el POS.', icon: 'bi-graph-up-arrow', color: '#0DCAA8' },
+    { code: '608', name: 'Comprobantes anulados', desc: 'Listado de NCF / e-CF anulados durante el período fiscal seleccionado.', icon: 'bi-x-octagon', color: '#EF4444' },
+    { code: '609', name: 'Pagos al exterior', desc: 'Registro de pagos por servicios a proveedores en el exterior (cuando aplique).', icon: 'bi-globe-americas', color: '#8B5CF6' }
+  ];
+
+  componentDidMount() { try { const t = localStorage.getItem('bsm-theme'); if (t === 'dark' || t === 'light') this.setState({ theme: t }); } catch (e) {} this._waitApex(); }
+  componentWillUnmount() { if (this._t) clearTimeout(this._t); this._destroy(); }
+  componentDidUpdate(_, prev) {
+    if (prev && prev.theme !== this.state.theme) { try { localStorage.setItem('bsm-theme', this.state.theme); } catch (e) {} }
+    if (prev && (prev.theme !== this.state.theme || prev.tab !== this.state.tab)) { this._scheduleCharts(); }
+  }
+
+  _waitApex() { if (window.ApexCharts) { this._scheduleCharts(); return; } this._t = setTimeout(() => this._waitApex(), 120); }
+  _scheduleCharts() { if (this.state.tab !== 'comp') return; clearTimeout(this._ct); this._ct = setTimeout(() => this._renderCharts(), 60); }
+  _destroy() { (this._charts || []).forEach(c => { try { c.destroy(); } catch (e) {} }); this._charts = []; }
+
+  _renderCharts() {
+    if (!window.ApexCharts) return;
+    this._destroy();
+    const dark = this.state.theme === 'dark';
+    const txt = dark ? '#94A3B8' : '#6B7280';
+    const grid = dark ? '#243049' : '#EEF1F5';
+    const tip = dark ? 'dark' : 'light';
+    const stroke = dark ? '#16213E' : '#ffffff';
+    const font = "'Plus Jakarta Sans', sans-serif";
+    const charts = [];
+    const draw = (id, opts) => { const el = document.getElementById(id); if (!el) return; const c = new ApexCharts(el, opts); c.render(); charts.push(c); };
+
+    draw('ncf-chart-daily', {
+      chart: { height: 290, type: 'bar', stacked: false, fontFamily: font, foreColor: txt, toolbar: { show: false } },
+      series: [
+        { name: 'Emitidos', data: [62, 58, 71, 66, 80, 45, 30] },
+        { name: 'Aceptados', data: [60, 57, 69, 64, 79, 44, 30] },
+        { name: 'Rechazados', data: [2, 1, 2, 2, 1, 1, 0] }
+      ],
+      colors: ['#3B82F6', '#10B981', '#EF4444'],
+      plotOptions: { bar: { columnWidth: '55%', borderRadius: 5 } },
+      dataLabels: { enabled: false },
+      xaxis: { categories: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'], axisBorder: { show: false }, axisTicks: { show: false } },
+      grid: { borderColor: grid, strokeDashArray: 4 },
+      legend: { position: 'top', horizontalAlign: 'right', markers: { radius: 12 } },
+      tooltip: { theme: tip, shared: true, intersect: false }
+    });
+
+    draw('ncf-chart-type', {
+      chart: { height: 290, type: 'donut', fontFamily: font, foreColor: txt },
+      series: [298, 92, 12, 10],
+      labels: ['32 Consumo', '31 Crédito Fiscal', '34 N. Crédito', '33 N. Débito'],
+      colors: ['#3B82F6', '#0DCAA8', '#8B5CF6', '#F59E0B'],
+      stroke: { width: 2, colors: [stroke] },
+      dataLabels: { enabled: true, formatter: v => v.toFixed(0) + '%', style: { fontSize: '11px', fontWeight: 700 } },
+      legend: { position: 'bottom', fontSize: '12px' },
+      plotOptions: { pie: { donut: { size: '64%', labels: { show: true, total: { show: true, label: 'Total', fontSize: '13px', formatter: () => '412' } } } } },
+      tooltip: { theme: tip }
+    });
+
+    this._charts = charts;
+  }
+
+  _stop(e) { if (e && e.stopPropagation) e.stopPropagation(); }
+  _fmt(n) { return 'RD$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  _tipoStyle(code) {
+    const m = { '32': { c: '#3B82F6', b: 'rgba(59,130,246,.13)' }, '31': { c: '#0DCAA8', b: 'rgba(13,202,168,.13)' }, '34': { c: '#8B5CF6', b: 'rgba(139,92,246,.13)' }, '33': { c: '#F59E0B', b: 'rgba(245,158,11,.15)' }, '41': { c: '#06B6D4', b: 'rgba(6,182,212,.13)' } }[code];
+    return { fontSize: '10.5px', fontWeight: 800, padding: '3px 9px', borderRadius: '7px', color: m.c, background: m.b, display: 'inline-block', whiteSpace: 'nowrap' };
+  }
+  _estadoStyle(s) {
+    const m = { 'Aceptado': { c: '#10B981', b: 'rgba(16,185,129,.13)' }, 'Rechazado': { c: '#EF4444', b: 'rgba(239,68,68,.13)' }, 'Pendiente': { c: '#F59E0B', b: 'rgba(245,158,11,.15)' }, 'En contingencia': { c: '#F97316', b: 'rgba(249,115,22,.13)' } }[s];
+    return { fontSize: '11px', fontWeight: 800, padding: '3px 10px', borderRadius: '8px', color: m.c, background: m.b, display: 'inline-flex', alignItems: 'center', gap: '4px' };
+  }
+  _estadoIcon(s) { return { 'Aceptado': 'bi-check2-circle', 'Rechazado': 'bi-x-circle', 'Pendiente': 'bi-hourglass-split', 'En contingencia': 'bi-wifi-off' }[s]; }
+
+  renderVals() {
+    const dark = this.state.theme === 'dark';
+    const light = "--bg:#F4F6FA;--surface:#FFFFFF;--text:#1F2937;--text2:#6B7280;--border:#EAECEF;--hover:#F4F6FA;--sidebar:#16213E;--sb-text:#AEB8CC;--sb-hover:#22315A;--topbar:#FFFFFF;--shadow:0 1px 3px rgba(16,24,40,.07),0 1px 2px rgba(16,24,40,.04);";
+    const dk = "--bg:#0B1220;--surface:#16213E;--text:#F1F5F9;--text2:#94A3B8;--border:#243049;--hover:#1E2A45;--sidebar:#0E1830;--sb-text:#AEB8CC;--sb-hover:#1E2A45;--topbar:#16213E;--shadow:0 1px 3px rgba(0,0,0,.35);";
+
+    const q = this.state.q.trim().toLowerCase();
+    const fTipoCode = this.state.fTipo === 'Todos' ? null : this.state.fTipo.split(' ')[0];
+    let list = this.COMPS.filter(c => {
+      if (q && !(c.encf.toLowerCase().includes(q) || c.cliente.toLowerCase().includes(q) || c.trackid.toLowerCase().includes(q))) return false;
+      if (this.state.fEstado !== 'Todos' && c.estado !== this.state.fEstado) return false;
+      if (fTipoCode && c.tipo !== fTipoCode) return false;
+      return true;
+    });
+    const rows = list.map(c => {
+      const itbis = Math.round(c.monto * 0.18);
+      return { encf: c.encf, cliente: c.cliente, rnc: c.rnc, fecha: c.fecha, trackid: c.trackid,
+        tipoStyle: this._tipoStyle(c.tipo), tipoLabel: c.tipo + ' ' + this.TIPOMAP[c.tipo],
+        montoFmt: this._fmt(c.monto), itbisFmt: this._fmt(itbis),
+        estado: c.estado, estadoStyle: this._estadoStyle(c.estado), estadoIcon: this._estadoIcon(c.estado) };
+    });
+
+    const seqRows = this.SEQS.map(s => {
+      const disp = s.total - s.usados;
+      const pct = Math.round((s.usados / s.total) * 100);
+      const low = pct >= 80;
+      const barColor = low ? '#EF4444' : (pct >= 60 ? '#F59E0B' : '#10B981');
+      return { code: s.code, tipo: s.tipo, rango: s.from + ' – ' + s.to, usados: s.usados, disp, pct, vence: s.vence,
+        tipoStyle: this._tipoStyle(s.code),
+        barStyle: { height: '100%', width: pct + '%', background: barColor, borderRadius: '6px' },
+        alert: low ? 'Por agotarse' : (pct >= 60 ? 'Atención' : 'OK'),
+        alertStyle: { fontSize: '10.5px', fontWeight: 800, padding: '3px 10px', borderRadius: '8px', display: 'inline-block',
+          color: low ? '#EF4444' : (pct >= 60 ? '#F59E0B' : '#10B981'),
+          background: low ? 'rgba(239,68,68,.13)' : (pct >= 60 ? 'rgba(245,158,11,.15)' : 'rgba(16,185,129,.13)') } };
+    });
+
+    const repRows = this.REPORTS.map(r => ({ code: r.code, name: r.name, desc: r.desc, icon: r.icon,
+      iconStyle: { width: '46px', height: '46px', borderRadius: '13px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '21px', color: '#fff', background: r.color, flexShrink: 0 } }));
+
+    const tabBtn = (on) => ({ display: 'inline-flex', alignItems: 'center', gap: '7px', flex: '1', justifyContent: 'center', minWidth: '160px', border: 'none', borderRadius: '10px', padding: '11px 14px', fontSize: '13px', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', whiteSpace: 'nowrap',
+      background: on ? 'linear-gradient(135deg,#0DCAA8,#00B894)' : 'transparent', color: on ? '#fff' : 'var(--text2,#6B7280)', boxShadow: on ? '0 6px 14px rgba(13,202,168,.3)' : 'none' });
+
+    return {
+      themeStyle: dark ? dk : light,
+      themeIcon: dark ? 'bi-sun-fill' : 'bi-moon-stars',
+      toggleTheme: () => this.setState(s => ({ theme: s.theme === 'dark' ? 'light' : 'dark' })),
+      toggleFs: () => { try { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); } catch (e) {} },
+      sidebarOpen: this.state.sidebarOpen, backdropCls: this.state.sidebarOpen ? 'open' : '',
+      toggleSidebar: () => this.setState(s => ({ sidebarOpen: !s.sidebarOpen })),
+
+      isComp: this.state.tab === 'comp', isSeq: this.state.tab === 'seq', isRep: this.state.tab === 'rep', isCfg: this.state.tab === 'cfg',
+      tComp: () => this.setState({ tab: 'comp' }), tSeq: () => this.setState({ tab: 'seq' }), tRep: () => this.setState({ tab: 'rep' }), tCfg: () => this.setState({ tab: 'cfg' }),
+      sComp: tabBtn(this.state.tab === 'comp'), sSeq: tabBtn(this.state.tab === 'seq'), sRep: tabBtn(this.state.tab === 'rep'), sCfg: tabBtn(this.state.tab === 'cfg'),
+
+      rows, seqRows, repRows,
+      onSearch: (e) => this.setState({ q: e.target.value }),
+      onEstado: (e) => this.setState({ fEstado: e.target.value }),
+      onTipo: (e) => this.setState({ fTipo: e.target.value }),
+
+      mDetail: this.state.mDetail,
+      openDetail: () => this.setState({ mDetail: true }),
+      closeModals: () => this.setState({ mDetail: false }),
+      stop: (e) => this._stop(e)
+    };
+  }
+}
+</script>
+</body>
+</html>

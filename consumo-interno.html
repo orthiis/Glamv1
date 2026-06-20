@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<script src="https://cdn.jsdelivr.net/npm/apexcharts@3.49.1/dist/apexcharts.min.js"></script>
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  ::-webkit-scrollbar{width:9px;height:9px;}
+  ::-webkit-scrollbar-thumb{background:rgba(120,130,150,.4);border-radius:8px;}
+  ::-webkit-scrollbar-track{background:transparent;}
+  .bsm-backdrop{display:none;}
+  @media (max-width:860px){ .bsm-backdrop.open{display:block;position:fixed;inset:0;background:rgba(8,12,24,.45);z-index:55;} .bsm-kpis{grid-template-columns:repeat(2,1fr) !important;} }
+  @media (max-width:520px){ .bsm-kpis{grid-template-columns:1fr !important;} }
+</style>
+</helmet>
+
+<div style="{{ themeStyle }}">
+<div style="height:100vh;display:flex;background:var(--bg,#F4F6FA);font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--text,#1F2937);overflow:hidden;">
+
+  <div class="bsm-backdrop {{ backdropCls }}" onClick="{{ toggleSidebar }}"></div>
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="bsm-sidebar {{ backdropCls }}" style="width:264px;flex-shrink:0;height:100vh;position:sticky;top:0;background:var(--sidebar,#16213E);display:flex;flex-direction:column;overflow:hidden;">
+    <div style="display:flex;align-items:center;gap:12px;padding:20px 20px 16px;">
+      <div style="width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#0DCAA8,#00B894);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(13,202,168,.4);"><i class="bi bi-flower1" style="color:#fff;font-size:22px;"></i></div>
+      <div style="line-height:1.1;"><div style="color:#fff;font-weight:800;font-size:16px;letter-spacing:-.3px;">Beauty &amp; Spa</div><div style="color:#0DCAA8;font-weight:700;font-size:12px;letter-spacing:1.5px;">MANAGER</div></div>
+    </div>
+    <nav style="flex:1;overflow-y:auto;padding:4px 12px 24px;">
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">PRINCIPAL</div>
+      <a href="dashboard.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-grid-1x2-fill" style="width:20px;text-align:center;font-size:16px;"></i>Dashboard</a>
+      <a href="agenda.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-calendar2-week" style="width:20px;text-align:center;font-size:16px;"></i>Agenda y Citas</a>
+      <a href="pos.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-bag-check" style="width:20px;text-align:center;font-size:16px;"></i>POS / Punto de Venta</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">INVENTARIO</div>
+      <a href="inventario.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-box-seam" style="width:20px;text-align:center;font-size:16px;"></i>Productos</a>
+      <a href="categorias.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-tags" style="width:20px;text-align:center;font-size:16px;"></i>Categorías</a>
+      <a href="consumo-interno.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px 10px 9px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:700;color:#fff;background:rgba(13,202,168,.16);border-left:3px solid #0DCAA8;"><i class="bi bi-arrow-left-right" style="width:20px;text-align:center;font-size:16px;color:#0DCAA8;"></i>Consumo Interno</a>
+      <a href="compras.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-cart-plus" style="width:20px;text-align:center;font-size:16px;"></i>Compras</a>
+      <a href="proveedores.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-truck" style="width:20px;text-align:center;font-size:16px;"></i>Proveedores</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">VENTAS</div>
+      <a href="facturacion.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-receipt" style="width:20px;text-align:center;font-size:16px;"></i>Facturación</a>
+      <a href="facturacion-electronica.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-file-earmark-text" style="width:20px;text-align:center;font-size:16px;"></i>Facturación Electrónica</a>
+      <a href="membresias.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-card-checklist" style="width:20px;text-align:center;font-size:16px;"></i>Membresías y Paquetes</a>
+      <a href="puntos.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-star" style="width:20px;text-align:center;font-size:16px;"></i>Programa de Puntos</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">FINANZAS</div>
+      <a href="caja.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-cash-coin" style="width:20px;text-align:center;font-size:16px;"></i>Caja y Tesorería</a>
+      <a href="gastos.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-wallet2" style="width:20px;text-align:center;font-size:16px;"></i>Gastos Operativos</a>
+      <a href="cuentas-cobrar.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-arrow-down-circle" style="width:20px;text-align:center;font-size:16px;"></i>Cuentas por Cobrar</a>
+      <a href="cuentas-pagar.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-arrow-up-circle" style="width:20px;text-align:center;font-size:16px;"></i>Cuentas por Pagar</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">PERSONAL</div>
+      <a href="empleados.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-people" style="width:20px;text-align:center;font-size:16px;"></i>Empleados</a>
+      <a href="comisiones.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-percent" style="width:20px;text-align:center;font-size:16px;"></i>Comisiones</a>
+      <a href="nomina.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-cash-stack" style="width:20px;text-align:center;font-size:16px;"></i>Nómina</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">CRM Y MARKETING</div>
+      <a href="clientes.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-person-hearts" style="width:20px;text-align:center;font-size:16px;"></i>Clientes</a>
+      <a href="marketing.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-megaphone" style="width:20px;text-align:center;font-size:16px;"></i>Marketing</a>
+      <a href="galeria.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-images" style="width:20px;text-align:center;font-size:16px;"></i>Galería Antes/Después</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">REPORTES</div>
+      <a href="reportes.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-bar-chart" style="width:20px;text-align:center;font-size:16px;"></i>Reportes</a>
+      <a href="asistente-ia.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-robot" style="width:20px;text-align:center;font-size:16px;"></i>Asistente IA</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">CONFIGURACIÓN</div>
+      <a href="sucursales.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-shop" style="width:20px;text-align:center;font-size:16px;"></i>Sucursales</a>
+      <a href="roles.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-shield-lock" style="width:20px;text-align:center;font-size:16px;"></i>Roles y Permisos</a>
+      <a href="configuracion.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-gear" style="width:20px;text-align:center;font-size:16px;"></i>Configuración</a>
+    </nav>
+  </aside>
+
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0;">
+    <!-- ============ NAVBAR ============ -->
+    <header style="height:66px;flex-shrink:0;position:sticky;top:0;z-index:30;background:var(--topbar,#FFFFFF);border-bottom:1px solid var(--border,#EAECEF);display:flex;align-items:center;gap:14px;padding:0 20px;">
+      <button class="bsm-burger" onClick="{{ toggleSidebar }}" style="display:none;align-items:center;justify-content:center;width:40px;height:40px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:18px;"><i class="bi bi-list"></i></button>
+      <div class="bsm-search" style="display:flex;align-items:center;gap:10px;background:var(--hover,#F4F6FA);border:1px solid var(--border,#EAECEF);border-radius:11px;padding:9px 14px;width:320px;max-width:34vw;">
+        <i class="bi bi-search" style="color:var(--text2,#6B7280);font-size:15px;"></i>
+        <input placeholder="Buscar servicios, clientes, productos…" style="border:none;background:transparent;outline:none;width:100%;font-family:inherit;font-size:13.5px;color:var(--text,#1F2937);" />
+      </div>
+      <div style="flex:1;"></div>
+      <a href="pos.html" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#0DCAA8,#00B894);color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;padding:10px 16px;border-radius:11px;box-shadow:0 8px 16px rgba(13,202,168,.32);"><i class="bi bi-bag-check-fill"></i>POS</a>
+      <button class="bsm-hide-sm" style="display:inline-flex;align-items:center;gap:7px;background:transparent;border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:13.5px;padding:9px 14px;border-radius:11px;cursor:pointer;font-family:inherit;" style-hover="border-color:#0DCAA8;color:#0DCAA8;"><i class="bi bi-plus-lg"></i>Agregar</button>
+      <select class="bsm-hide-sm" style="border:1px solid var(--border,#EAECEF);background:var(--surface,#fff);color:var(--text,#1F2937);border-radius:11px;padding:9px 12px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;"><option>Sucursal Naco</option><option>Sucursal Piantini</option><option>Sucursal Santiago</option></select>
+      <button style="position:relative;width:40px;height:40px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:17px;"><i class="bi bi-bell"></i><span style="position:absolute;top:6px;right:6px;min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:#EF4444;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;">5</span></button>
+      <button class="bsm-hide-sm" style="position:relative;width:40px;height:40px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:17px;"><i class="bi bi-chat-dots"></i><span style="position:absolute;top:6px;right:6px;min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:#3B82F6;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;">3</span></button>
+      <button onClick="{{ toggleTheme }}" style="width:40px;height:40px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:17px;"><i class="bi {{ themeIcon }}"></i></button>
+      <button class="bsm-hide-sm" onClick="{{ toggleFs }}" style="width:40px;height:40px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:16px;"><i class="bi bi-arrows-fullscreen"></i></button>
+      <div style="width:1px;height:30px;background:var(--border,#EAECEF);"></div>
+      <div style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+        <div style="width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#8B5CF6,#6366F1);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;">AD</div>
+        <div class="bsm-hide-sm" style="line-height:1.2;"><div style="font-weight:700;font-size:13.5px;color:var(--text,#1F2937);">Admin</div><div style="font-size:11.5px;color:var(--text2,#6B7280);">Gerente</div></div>
+        <i class="bi bi-chevron-down bsm-hide-sm" style="color:var(--text2,#6B7280);font-size:12px;"></i>
+      </div>
+    </header>
+
+    <main style="flex:1;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:18px;min-height:0;">
+
+      <!-- header -->
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:14px;">
+        <div>
+          <div style="font-size:12px;color:var(--text2,#6B7280);font-weight:600;margin-bottom:5px;"><a href="dashboard.html" style="color:var(--text2,#6B7280);text-decoration:none;">Inicio</a> <span style="opacity:.5;">/</span> <a href="inventario.html" style="color:var(--text2,#6B7280);text-decoration:none;">Inventario</a> <span style="opacity:.5;">/</span> <span style="color:#0DCAA8;">Consumo Interno</span></div>
+          <h1 style="margin:0;font-size:25px;font-weight:800;letter-spacing:-.5px;color:var(--text,#1F2937);">Control de Consumo Interno</h1>
+          <p style="margin:4px 0 0;font-size:14px;color:var(--text2,#6B7280);font-weight:500;">Define cuánto producto consume cada servicio</p>
+        </div>
+        <div style="display:flex;gap:9px;flex-wrap:wrap;">
+          <button style="display:inline-flex;align-items:center;gap:7px;background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:13px;padding:10px 13px;border-radius:11px;cursor:pointer;font-family:inherit;"><i class="bi bi-download" style="color:#3B82F6;"></i>Exportar</button>
+          <button onClick="{{ openManual }}" style="display:inline-flex;align-items:center;gap:7px;background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:13px;padding:10px 13px;border-radius:11px;cursor:pointer;font-family:inherit;"><i class="bi bi-pencil-square" style="color:#8B5CF6;"></i>Consumo Manual</button>
+          <button onClick="{{ openReceta }}" style="display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#0DCAA8,#00B894);border:none;color:#fff;font-weight:700;font-size:13px;padding:10px 16px;border-radius:11px;cursor:pointer;font-family:inherit;box-shadow:0 8px 16px rgba(13,202,168,.32);"><i class="bi bi-plus-lg"></i>Nueva Receta</button>
+        </div>
+      </div>
+
+      <!-- banner -->
+      <div style="display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,rgba(245,158,11,.13),rgba(245,158,11,.03));border:1px solid rgba(245,158,11,.3);border-radius:14px;padding:13px 18px;">
+        <div style="width:38px;height:38px;border-radius:11px;background:rgba(245,158,11,.18);color:#F59E0B;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;"><i class="bi bi-lightbulb-fill"></i></div>
+        <div style="flex:1;font-size:13px;color:var(--text,#1F2937);font-weight:600;">Define una receta para cada servicio para controlar costos reales y automatizar el descuento de inventario. Tienes <strong>7 servicios sin receta</strong>.</div>
+        <button onClick="{{ filterSin }}" style="white-space:nowrap;background:#F59E0B;color:#fff;border:none;font-weight:700;font-size:12.5px;padding:8px 14px;border-radius:10px;cursor:pointer;font-family:inherit;">Ver pendientes</button>
+      </div>
+
+      <!-- KPIs -->
+      <div class="bsm-kpis" style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;">
+        <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:14px;padding:18px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));"><div style="width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#0DCAA8,#00B894);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;"><i class="bi bi-card-checklist"></i></div><div><div style="font-size:22px;font-weight:800;color:var(--text,#1F2937);">28 <span style="font-size:13px;color:var(--text2,#6B7280);">/ 35</span></div><div style="font-size:12.5px;color:var(--text2,#6B7280);font-weight:600;">Servicios con Receta</div></div></div>
+        <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:14px;padding:18px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));"><div style="width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#3B82F6,#60A5FA);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;"><i class="bi bi-cash-stack"></i></div><div><div style="font-size:20px;font-weight:800;color:var(--text,#1F2937);">RD$84,300</div><div style="font-size:12.5px;color:var(--text2,#6B7280);font-weight:600;">Costo Insumos del Mes</div></div></div>
+        <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:14px;padding:18px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));"><div style="width:46px;height:46px;border-radius:12px;background:rgba(139,92,246,.14);color:#8B5CF6;display:flex;align-items:center;justify-content:center;font-size:20px;"><i class="bi bi-trophy"></i></div><div><div style="font-size:14.5px;font-weight:800;color:var(--text,#1F2937);">Shampoo Profesional</div><div style="font-size:12.5px;color:var(--text2,#6B7280);font-weight:600;">Producto Más Consumido</div></div></div>
+        <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:14px;padding:18px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));"><div style="width:46px;height:46px;border-radius:12px;background:rgba(245,158,11,.15);color:#F59E0B;display:flex;align-items:center;justify-content:center;font-size:20px;"><i class="bi bi-exclamation-triangle"></i></div><div><div style="font-size:22px;font-weight:800;color:var(--text,#1F2937);">7</div><div style="font-size:12.5px;color:var(--text2,#6B7280);font-weight:600;">Servicios sin Receta</div></div></div>
+      </div>
+
+      <!-- tabs -->
+      <div style="display:flex;gap:5px;background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:13px;padding:6px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));width:max-content;max-width:100%;overflow-x:auto;">
+        <button onClick="{{ tRecetas }}" style="{{ sRecetas }}"><i class="bi bi-card-checklist"></i> Recetas de Servicios</button>
+        <button onClick="{{ tHist }}" style="{{ sHist }}"><i class="bi bi-clock-history"></i> Historial de Consumo</button>
+        <button onClick="{{ tProd }}" style="{{ sProd }}"><i class="bi bi-bar-chart"></i> Consumo por Producto</button>
+      </div>
+
+      <!-- TAB RECETAS -->
+      <sc-if value="{{ isRecetas }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+            <div style="display:flex;align-items:center;gap:10px;background:var(--bg,#F4F6FA);border:1px solid var(--border,#EAECEF);border-radius:11px;padding:10px 14px;flex:1;min-width:200px;"><i class="bi bi-search" style="color:var(--text2,#6B7280);font-size:14px;"></i><input onInput="{{ onSearch }}" placeholder="Buscar servicio…" style="border:none;background:transparent;outline:none;width:100%;font-family:inherit;font-size:13px;color:var(--text,#1F2937);" /></div>
+            <select onChange="{{ onCat }}" style="border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:11px;padding:10px 12px;font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;"><option value="Todas">Categoría: Todas</option><option>Cabello</option><option>Uñas</option><option>Faciales</option><option>Masajes</option></select>
+            <select onChange="{{ onReceta }}" value="{{ fReceta }}" style="border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:11px;padding:10px 12px;font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;"><option value="Todos">Todas</option><option value="Con receta">Con receta</option><option value="Sin receta">Sin receta</option></select>
+          </div>
+
+          <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));overflow:hidden;">
+            <div style="overflow-x:auto;">
+              <table style="width:100%;border-collapse:collapse;min-width:920px;">
+                <thead><tr style="background:var(--bg,#F4F6FA);">
+                  <th style="padding:12px 16px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Servicio</th>
+                  <th style="padding:12px 10px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Categoría</th>
+                  <th style="padding:12px 10px;text-align:right;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Precio</th>
+                  <th style="padding:12px 10px;text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Insumos</th>
+                  <th style="padding:12px 10px;text-align:right;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Costo Insumos</th>
+                  <th style="padding:12px 10px;text-align:right;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Margen Real</th>
+                  <th style="padding:12px 10px;text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Estado</th>
+                  <th style="padding:12px 16px;text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Acciones</th>
+                </tr></thead>
+                <tbody>
+                  <sc-for list="{{ recipes }}" as="r" hint-placeholder-count="8">
+                    <tr style="border-top:1px solid var(--border,#EAECEF);" style-hover="background:var(--hover,#F4F6FA);">
+                      <td style="padding:11px 16px;"><div style="display:flex;align-items:center;gap:11px;"><div style="width:36px;height:36px;border-radius:10px;background:{{ r.tint }};color:{{ r.color }};display:flex;align-items:center;justify-content:center;font-size:16px;"><i class="bi {{ r.icon }}"></i></div><span style="font-size:13.5px;font-weight:700;color:var(--text,#1F2937);">{{ r.name }}</span></div></td>
+                      <td style="padding:11px 10px;"><span style="font-size:11px;font-weight:700;color:{{ r.color }};background:{{ r.tint }};padding:3px 9px;border-radius:7px;">{{ r.category }}</span></td>
+                      <td style="padding:11px 10px;text-align:right;font-weight:700;font-size:13px;color:var(--text,#1F2937);">{{ r.priceFmt }}</td>
+                      <td style="padding:11px 10px;text-align:center;font-size:13px;color:var(--text2,#6B7280);">{{ r.insumos }}</td>
+                      <td style="padding:11px 10px;text-align:right;font-size:13px;color:var(--text2,#6B7280);">{{ r.costFmt }}</td>
+                      <td style="padding:11px 10px;text-align:right;"><div style="font-weight:800;font-size:13px;color:var(--text,#1F2937);">{{ r.marginFmt }}</div><div style="font-size:11px;font-weight:700;color:{{ r.pctColor }};">{{ r.pct }}</div></td>
+                      <td style="padding:11px 10px;text-align:center;"><span style="{{ r.stateStyle }}">{{ r.state }}</span></td>
+                      <td style="padding:11px 16px;"><div style="display:flex;align-items:center;justify-content:center;gap:6px;"><button onClick="{{ openReceta }}" title="Editar receta" style="width:30px;height:30px;border:none;border-radius:8px;background:rgba(59,130,246,.12);color:#3B82F6;cursor:pointer;font-size:13px;"><i class="bi bi-pencil"></i></button><button title="Duplicar" style="width:30px;height:30px;border:none;border-radius:8px;background:rgba(13,202,168,.12);color:#0DCAA8;cursor:pointer;font-size:13px;"><i class="bi bi-copy"></i></button><button title="Eliminar" style="width:30px;height:30px;border:none;border-radius:8px;background:rgba(239,68,68,.12);color:#EF4444;cursor:pointer;font-size:13px;"><i class="bi bi-trash3"></i></button></div></td>
+                    </tr>
+                  </sc-for>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- TAB HISTORIAL -->
+      <sc-if value="{{ isHist }}" hint-placeholder-val="{{ false }}">
+        <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));overflow:hidden;">
+          <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;min-width:960px;">
+              <thead><tr style="background:var(--bg,#F4F6FA);">
+                <th style="padding:12px 16px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Fecha / Hora</th>
+                <th style="padding:12px 10px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Servicio</th>
+                <th style="padding:12px 10px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Cliente</th>
+                <th style="padding:12px 10px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Estilista</th>
+                <th style="padding:12px 10px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Productos consumidos</th>
+                <th style="padding:12px 10px;text-align:right;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Costo</th>
+                <th style="padding:12px 16px;text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Referencia</th>
+              </tr></thead>
+              <tbody>
+                <sc-for list="{{ historial }}" as="h" hint-placeholder-count="6">
+                  <tr style="border-top:1px solid var(--border,#EAECEF);" style-hover="background:var(--hover,#F4F6FA);">
+                    <td style="padding:11px 16px;font-size:12.5px;color:var(--text2,#6B7280);font-weight:600;">{{ h.datetime }}</td>
+                    <td style="padding:11px 10px;font-size:13px;font-weight:700;color:var(--text,#1F2937);">{{ h.service }}</td>
+                    <td style="padding:11px 10px;font-size:13px;color:var(--text,#1F2937);">{{ h.client }}</td>
+                    <td style="padding:11px 10px;font-size:13px;color:var(--text2,#6B7280);">{{ h.stylist }}</td>
+                    <td style="padding:11px 10px;font-size:12px;color:var(--text2,#6B7280);">{{ h.products }}</td>
+                    <td style="padding:11px 10px;text-align:right;font-weight:800;font-size:13px;color:#8B5CF6;">{{ h.cost }}</td>
+                    <td style="padding:11px 16px;text-align:center;"><a href="pos.html" style="font-size:11.5px;font-weight:700;color:#0DCAA8;background:rgba(13,202,168,.12);padding:3px 10px;border-radius:7px;text-decoration:none;">{{ h.ref }}</a></td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- TAB CONSUMO POR PRODUCTO -->
+      <sc-if value="{{ isProd }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;padding:18px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));">
+            <div style="font-size:15px;font-weight:800;color:var(--text,#1F2937);margin-bottom:6px;">Top productos más consumidos del mes</div>
+            <div id="bsm-consumo-chart" style="min-height:260px;"></div>
+          </div>
+          <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));overflow:hidden;">
+            <div style="overflow-x:auto;">
+              <table style="width:100%;border-collapse:collapse;min-width:860px;">
+                <thead><tr style="background:var(--bg,#F4F6FA);">
+                  <th style="padding:12px 16px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Producto</th>
+                  <th style="padding:12px 10px;text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Consumo del mes</th>
+                  <th style="padding:12px 10px;text-align:right;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Costo total</th>
+                  <th style="padding:12px 10px;text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);"># Servicios</th>
+                  <th style="padding:12px 10px;text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Stock</th>
+                  <th style="padding:12px 16px;text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Proyección</th>
+                </tr></thead>
+                <tbody>
+                  <sc-for list="{{ porProducto }}" as="p" hint-placeholder-count="5">
+                    <tr style="border-top:1px solid var(--border,#EAECEF);" style-hover="background:var(--hover,#F4F6FA);">
+                      <td style="padding:11px 16px;font-size:13px;font-weight:700;color:var(--text,#1F2937);">{{ p.name }}</td>
+                      <td style="padding:11px 10px;text-align:center;font-size:13px;color:var(--text2,#6B7280);">{{ p.consumo }}</td>
+                      <td style="padding:11px 10px;text-align:right;font-weight:700;font-size:13px;color:var(--text,#1F2937);">{{ p.costTotal }}</td>
+                      <td style="padding:11px 10px;text-align:center;font-size:13px;color:var(--text2,#6B7280);">{{ p.servicios }}</td>
+                      <td style="padding:11px 10px;text-align:center;font-size:13px;font-weight:700;color:var(--text,#1F2937);">{{ p.stock }}</td>
+                      <td style="padding:11px 16px;text-align:center;"><span style="{{ p.projStyle }}">{{ p.proj }}</span></td>
+                    </tr>
+                  </sc-for>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <footer style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:6px 4px 4px;border-top:1px solid var(--border,#EAECEF);">
+        <div style="font-size:12.5px;color:var(--text2,#6B7280);">© 2014–2026 <strong style="color:var(--text,#1F2937);">Beauty &amp; Spa Manager</strong>. Todos los derechos reservados.</div>
+        <div style="font-size:12.5px;color:var(--text2,#6B7280);">Versión 1.0 · República Dominicana 🇩🇴</div>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<!-- ===== MODAL NUEVA RECETA ===== -->
+<sc-if value="{{ mReceta }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeModals }}" style="position:fixed;inset:0;z-index:90;background:rgba(8,12,24,.55);display:flex;align-items:center;justify-content:center;padding:20px;font-family:'Plus Jakarta Sans',sans-serif;">
+    <div onClick="{{ stop }}" style="width:720px;max-width:100%;max-height:92vh;overflow-y:auto;background:var(--surface,#fff);border-radius:18px;box-shadow:0 24px 60px rgba(8,12,24,.4);">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border,#EAECEF);position:sticky;top:0;background:var(--surface,#fff);z-index:2;"><div style="font-size:18px;font-weight:800;color:var(--text,#1F2937);">Nueva Receta de Servicio <span style="font-size:12px;font-weight:600;color:var(--text2,#6B7280);">· Ficha técnica</span></div><button onClick="{{ closeModals }}" style="width:32px;height:32px;border:none;border-radius:9px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:15px;"><i class="bi bi-x-lg"></i></button></div>
+      <div style="padding:22px;display:flex;flex-direction:column;gap:16px;">
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:12px;align-items:end;">
+          <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Servicio</label><select style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;cursor:pointer;"><option>Botox Capilar</option><option>Keratina</option><option>Manicure Gel</option><option>Facial Hidratante</option></select></div>
+          <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Precio del servicio</label><div style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:800;">RD$3,500</div></div>
+        </div>
+
+        <!-- tabla insumos -->
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;"><div style="font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#0DCAA8;">Insumos (receta de consumo)</div><button onClick="{{ addLine }}" style="display:inline-flex;align-items:center;gap:6px;background:rgba(13,202,168,.12);color:#0DCAA8;border:none;border-radius:9px;padding:7px 12px;font-weight:700;font-size:12px;cursor:pointer;font-family:inherit;"><i class="bi bi-plus-lg"></i>Agregar insumo</button></div>
+          <div style="border:1px solid var(--border,#EAECEF);border-radius:12px;overflow:hidden;">
+            <div style="display:grid;grid-template-columns:2.2fr .9fr .7fr 1fr 1fr 34px;gap:8px;padding:9px 12px;background:var(--bg,#F4F6FA);font-size:10px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);"><span>Producto</span><span style="text-align:center;">Cantidad</span><span style="text-align:center;">Unidad</span><span style="text-align:right;">Costo u.</span><span style="text-align:right;">Costo línea</span><span></span></div>
+            <sc-for list="{{ lines }}" as="ln" hint-placeholder-count="3">
+              <div style="display:grid;grid-template-columns:2.2fr .9fr .7fr 1fr 1fr 34px;gap:8px;padding:8px 12px;border-top:1px solid var(--border,#EAECEF);align-items:center;">
+                <select value="{{ ln.prod }}" onChange="{{ ln.onProd }}" style="border:1px solid var(--border,#EAECEF);background:var(--surface,#fff);color:var(--text,#1F2937);border-radius:8px;padding:7px 8px;font-family:inherit;font-size:12px;cursor:pointer;"><option>Producto Botox Capilar</option><option>Shampoo Profesional</option><option>Mascarilla Keratina</option><option>Tinte Castaño Oscuro</option><option>Crema Hidratante Facial</option><option>Aceite de Argán</option><option>Sérum Facial Vitamina C</option></select>
+                <input value="{{ ln.qty }}" onInput="{{ ln.onQty }}" inputmode="decimal" style="border:1px solid var(--border,#EAECEF);background:var(--surface,#fff);color:var(--text,#1F2937);border-radius:8px;padding:7px;font-family:inherit;font-size:12px;text-align:center;outline:none;" />
+                <div style="text-align:center;font-size:12px;font-weight:700;color:var(--text2,#6B7280);">{{ ln.unit }}</div>
+                <div style="text-align:right;font-size:12px;color:var(--text2,#6B7280);">{{ ln.cuFmt }}</div>
+                <div style="text-align:right;font-size:12.5px;font-weight:800;color:var(--text,#1F2937);">{{ ln.lineFmt }}</div>
+                <button onClick="{{ ln.remove }}" style="width:28px;height:28px;border:none;border-radius:7px;background:rgba(239,68,68,.12);color:#EF4444;cursor:pointer;font-size:12px;"><i class="bi bi-x-lg"></i></button>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <!-- resumen -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+          <div style="background:var(--bg,#F4F6FA);border-radius:12px;padding:14px;"><div style="font-size:11.5px;color:var(--text2,#6B7280);font-weight:600;">Costo de insumos</div><div style="font-size:19px;font-weight:800;color:#EF4444;margin-top:3px;">{{ costoTotal }}</div></div>
+          <div style="background:var(--bg,#F4F6FA);border-radius:12px;padding:14px;"><div style="font-size:11.5px;color:var(--text2,#6B7280);font-weight:600;">Precio servicio</div><div style="font-size:19px;font-weight:800;color:var(--text,#1F2937);margin-top:3px;">RD$3,500</div></div>
+          <div style="{{ marginCardStyle }}"><div style="font-size:11.5px;color:rgba(255,255,255,.85);font-weight:600;">Margen real</div><div style="font-size:19px;font-weight:800;color:#fff;margin-top:3px;">{{ margen }} <span style="font-size:13px;opacity:.9;">({{ margenPct }})</span></div></div>
+        </div>
+        <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Notas técnicas (instrucciones de aplicación)</label><textarea rows="2" placeholder="Ej: aplicar mecha por mecha, dejar actuar 40 min, enjuagar…" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;resize:vertical;"></textarea></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;padding:16px 22px;border-top:1px solid var(--border,#EAECEF);position:sticky;bottom:0;background:var(--surface,#fff);"><button onClick="{{ closeModals }}" style="background:var(--bg,#F4F6FA);border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:13.5px;padding:11px 18px;border-radius:11px;cursor:pointer;font-family:inherit;">Cancelar</button><button onClick="{{ closeModals }}" style="background:linear-gradient(135deg,#0DCAA8,#00B894);border:none;color:#fff;font-weight:800;font-size:13.5px;padding:11px 20px;border-radius:11px;cursor:pointer;font-family:inherit;box-shadow:0 8px 16px rgba(13,202,168,.32);">Guardar Receta</button></div>
+    </div>
+  </div>
+</sc-if>
+
+<!-- ===== MODAL CONSUMO MANUAL ===== -->
+<sc-if value="{{ mManual }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeModals }}" style="position:fixed;inset:0;z-index:90;background:rgba(8,12,24,.55);display:flex;align-items:center;justify-content:center;padding:20px;font-family:'Plus Jakarta Sans',sans-serif;">
+    <div onClick="{{ stop }}" style="width:440px;max-width:100%;background:var(--surface,#fff);border-radius:18px;box-shadow:0 24px 60px rgba(8,12,24,.4);">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border,#EAECEF);"><div style="font-size:17px;font-weight:800;color:var(--text,#1F2937);">Registrar Consumo Manual</div><button onClick="{{ closeModals }}" style="width:32px;height:32px;border:none;border-radius:9px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:15px;"><i class="bi bi-x-lg"></i></button></div>
+      <div style="padding:22px;display:flex;flex-direction:column;gap:13px;">
+        <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Producto</label><select style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;cursor:pointer;"><option>Shampoo Profesional</option><option>Producto Botox Capilar</option><option>Mascarilla Keratina</option></select></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Cantidad</label><input placeholder="0" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;" /></div>
+          <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Motivo</label><select style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;cursor:pointer;"><option>Demostración</option><option>Capacitación</option><option>Muestra</option><option>Reproceso</option></select></div>
+          <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Estilista responsable</label><select style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;cursor:pointer;"><option>Carla Reyes</option><option>Luisa Ramírez</option><option>Patricia Núñez</option></select></div>
+          <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Fecha</label><input type="date" value="2026-06-19" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;" /></div>
+        </div>
+        <div style="font-size:11.5px;color:var(--text2,#6B7280);background:var(--bg,#F4F6FA);border-radius:10px;padding:10px 12px;"><i class="bi bi-info-circle" style="color:#8B5CF6;"></i> Genera una salida en el kardex con tipo "Consumo".</div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;padding:16px 22px;border-top:1px solid var(--border,#EAECEF);"><button onClick="{{ closeModals }}" style="background:var(--bg,#F4F6FA);border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:13.5px;padding:11px 18px;border-radius:11px;cursor:pointer;font-family:inherit;">Cancelar</button><button onClick="{{ closeModals }}" style="background:linear-gradient(135deg,#0DCAA8,#00B894);border:none;color:#fff;font-weight:800;font-size:13.5px;padding:11px 20px;border-radius:11px;cursor:pointer;font-family:inherit;">Registrar</button></div>
+    </div>
+  </div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { theme: 'light', sidebarOpen: false, tab: 'recetas', q: '', fCat: 'Todas', fReceta: 'Todos', mReceta: false, mManual: false,
+    lines: [{ prod: 'Producto Botox Capilar', qty: 100 }, { prod: 'Shampoo Profesional', qty: 20 }, { prod: 'Mascarilla Keratina', qty: 10 }] };
+
+  // unidad + costo por unidad de medida (heredado del inventario, Fase 5)
+  PRODS = {
+    'Producto Botox Capilar': { unit: 'ml', cu: 2.4 },
+    'Shampoo Profesional': { unit: 'ml', cu: 0.9 },
+    'Mascarilla Keratina': { unit: 'ml', cu: 3.4 },
+    'Tinte Castaño Oscuro': { unit: 'ml', cu: 3.0 },
+    'Crema Hidratante Facial': { unit: 'g', cu: 2.08 },
+    'Aceite de Argán': { unit: 'ml', cu: 8.9 },
+    'Sérum Facial Vitamina C': { unit: 'ml', cu: 18 }
+  };
+  RECIPES = [
+    { name: 'Botox Capilar', category: 'Cabello', price: 3500, insumos: 3, cost: 340, hasR: true, icon: 'bi-droplet', color: '#0DCAA8' },
+    { name: 'Keratina', category: 'Cabello', price: 4200, insumos: 4, cost: 620, hasR: true, icon: 'bi-stars', color: '#3B82F6' },
+    { name: 'Manicure Gel', category: 'Uñas', price: 1200, insumos: 3, cost: 180, hasR: true, icon: 'bi-brush', color: '#EF4444' },
+    { name: 'Tinte Completo', category: 'Cabello', price: 2500, insumos: 2, cost: 360, hasR: true, icon: 'bi-palette', color: '#8B5CF6' },
+    { name: 'Facial Hidratante', category: 'Faciales', price: 2200, insumos: 4, cost: 410, hasR: true, icon: 'bi-flower2', color: '#06B6D4' },
+    { name: 'Pedicure Spa', category: 'Uñas', price: 1500, insumos: 3, cost: 210, hasR: true, icon: 'bi-droplet-half', color: '#F59E0B' },
+    { name: 'Masaje Relajante', category: 'Masajes', price: 2800, insumos: 0, cost: 0, hasR: false, icon: 'bi-peace', color: '#8B5CF6' },
+    { name: 'Depilación Láser', category: 'Faciales', price: 3000, insumos: 0, cost: 0, hasR: false, icon: 'bi-lightning-charge', color: '#10B981' }
+  ];
+  HISTORIAL = [
+    { datetime: '16 Mar 2026 · 2:30 PM', service: 'Botox Capilar', client: 'María Pérez', stylist: 'Carla Reyes', products: 'Botox 100ml, Shampoo 20ml, Mascarilla 10ml', cost: 'RD$340', ref: '#ORD-1042' },
+    { datetime: '16 Mar 2026 · 11:15 AM', service: 'Manicure Gel', client: 'Laura Gómez', stylist: 'Patricia Núñez', products: 'Esmalte Gel 1u, Base 5ml', cost: 'RD$180', ref: '#ORD-1039' },
+    { datetime: '15 Mar 2026 · 4:00 PM', service: 'Keratina', client: 'Carmen Díaz', stylist: 'Carla Reyes', products: 'Keratina 80ml, Shampoo 30ml', cost: 'RD$620', ref: '#ORD-1031' },
+    { datetime: '15 Mar 2026 · 1:20 PM', service: 'Facial Hidratante', client: 'Rosa Martínez', stylist: 'Andrea Peña', products: 'Sérum 5ml, Crema 15g, Mascarilla 10ml', cost: 'RD$410', ref: '#ORD-1028' },
+    { datetime: '14 Mar 2026 · 3:45 PM', service: 'Tinte Completo', client: 'Ana Jiménez', stylist: 'Luisa Ramírez', products: 'Tinte 60ml, Oxidante 60ml', cost: 'RD$360', ref: '#ORD-1019' },
+    { datetime: '14 Mar 2026 · 10:00 AM', service: 'Pedicure Spa', client: 'Yokairy Santos', stylist: 'Massiel Díaz', products: 'Exfoliante 20g, Crema 10g', cost: 'RD$210', ref: '#ORD-1012' }
+  ];
+  PORPROD = [
+    { name: 'Shampoo Profesional', consumo: '4,200 ml', costTotal: 'RD$3,780', servicios: 12, stock: 48, proj: '38 días', level: 'ok' },
+    { name: 'Producto Botox Capilar', consumo: '1,800 ml', costTotal: 'RD$4,320', servicios: 5, stock: 4, proj: '6 días', level: 'crit' },
+    { name: 'Mascarilla Keratina', consumo: '900 ml', costTotal: 'RD$3,060', servicios: 7, stock: 0, proj: 'Agotado', level: 'crit' },
+    { name: 'Tinte Castaño Oscuro', consumo: '720 ml', costTotal: 'RD$2,160', servicios: 6, stock: 6, proj: '11 días', level: 'warn' },
+    { name: 'Aceite de Argán', consumo: '300 ml', costTotal: 'RD$2,670', servicios: 4, stock: 15, proj: '45 días', level: 'ok' }
+  ];
+
+  componentDidMount() {
+    try { const t = localStorage.getItem('bsm-theme'); if (t === 'dark' || t === 'light') this.setState({ theme: t }); } catch (e) {}
+    this._wait();
+  }
+  componentWillUnmount() { if (this._t) clearTimeout(this._t); this._destroy(); }
+  componentDidUpdate(_, prev) {
+    if (prev && prev.theme !== this.state.theme) { try { localStorage.setItem('bsm-theme', this.state.theme); } catch (e) {} }
+    if (this.state.tab === 'producto') requestAnimationFrame(() => this._render());
+  }
+  _wait() { if (window.ApexCharts) { if (this.state.tab === 'producto') this._render(); return; } this._t = setTimeout(() => this._wait(), 120); }
+  _destroy() { if (this._c) { try { this._c.destroy(); } catch (e) {} this._c = null; } }
+  _render() {
+    if (!window.ApexCharts) return;
+    const el = document.getElementById('bsm-consumo-chart');
+    if (!el) return;
+    this._destroy();
+    const dark = this.state.theme === 'dark';
+    this._c = new ApexCharts(el, {
+      chart: { height: 260, type: 'bar', fontFamily: "'Plus Jakarta Sans',sans-serif", foreColor: dark ? '#94A3B8' : '#6B7280', toolbar: { show: false } },
+      series: [{ name: 'Costo consumido', data: [4320, 3780, 3060, 2670, 2160] }],
+      plotOptions: { bar: { horizontal: true, borderRadius: 6, barHeight: '55%', distributed: true } },
+      colors: ['#0DCAA8', '#3B82F6', '#8B5CF6', '#F59E0B', '#EF4444'],
+      dataLabels: { enabled: true, formatter: v => 'RD$' + v.toLocaleString('en-US'), style: { fontSize: '11px', fontWeight: 700, colors: ['#fff'] } },
+      xaxis: { categories: ['Botox Capilar', 'Shampoo Prof.', 'Mascarilla Ker.', 'Aceite Argán', 'Tinte Castaño'], axisBorder: { show: false }, axisTicks: { show: false } },
+      grid: { borderColor: dark ? '#243049' : '#EEF1F5', strokeDashArray: 4 },
+      legend: { show: false },
+      tooltip: { theme: dark ? 'dark' : 'light' }
+    });
+    this._c.render();
+  }
+
+  _stop(e) { if (e && e.stopPropagation) e.stopPropagation(); }
+  _fmt(n) { return 'RD$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 }); }
+  _setLine(i, key, val, fromProd) {
+    this.setState(s => { const lines = s.lines.map((l, idx) => idx === i ? { ...l, [key]: val } : l); return { lines }; });
+  }
+
+  renderVals() {
+    const dark = this.state.theme === 'dark';
+    const light = "--bg:#F4F6FA;--surface:#FFFFFF;--text:#1F2937;--text2:#6B7280;--border:#EAECEF;--hover:#F4F6FA;--sidebar:#16213E;--sb-text:#AEB8CC;--sb-hover:#22315A;--topbar:#FFFFFF;--shadow:0 1px 3px rgba(16,24,40,.07),0 1px 2px rgba(16,24,40,.04);";
+    const dk = "--bg:#0B1220;--surface:#16213E;--text:#F1F5F9;--text2:#94A3B8;--border:#243049;--hover:#1E2A45;--sidebar:#0E1830;--sb-text:#AEB8CC;--sb-hover:#1E2A45;--topbar:#16213E;--shadow:0 1px 3px rgba(0,0,0,.35);";
+
+    const tab = this.state.tab;
+    const tBtn = (on) => ({ display: 'inline-flex', alignItems: 'center', gap: '7px', whiteSpace: 'nowrap', padding: '9px 16px', borderRadius: '9px', border: 'none', cursor: 'pointer', fontFamily: 'inherit', fontSize: '13px', fontWeight: 700, background: on ? 'linear-gradient(135deg,#0DCAA8,#00B894)' : 'transparent', color: on ? '#fff' : 'var(--text2,#6B7280)' });
+
+    const q = this.state.q.trim().toLowerCase();
+    const recipes = this.RECIPES.filter(r =>
+      (!q || r.name.toLowerCase().includes(q)) &&
+      (this.state.fCat === 'Todas' || r.category === this.state.fCat) &&
+      (this.state.fReceta === 'Todos' || (this.state.fReceta === 'Con receta' ? r.hasR : !r.hasR))
+    ).map(r => {
+      const margin = r.price - r.cost;
+      const pct = r.hasR ? Math.round((margin / r.price) * 100) : 0;
+      const pctColor = pct >= 80 ? '#10B981' : (pct >= 60 ? '#F59E0B' : '#EF4444');
+      return {
+        name: r.name, category: r.category, icon: r.icon, color: r.color, tint: r.color + '22',
+        priceFmt: this._fmt(r.price), insumos: r.hasR ? r.insumos : '—',
+        costFmt: r.hasR ? this._fmt(r.cost) : '—', marginFmt: r.hasR ? this._fmt(margin) : '—', pct: r.hasR ? pct + '%' : '—', pctColor,
+        state: r.hasR ? 'Con receta' : 'Sin receta',
+        stateStyle: { fontSize: '11px', fontWeight: 700, padding: '3px 11px', borderRadius: '8px', display: 'inline-block', color: r.hasR ? '#10B981' : '#F59E0B', background: r.hasR ? 'rgba(16,185,129,.13)' : 'rgba(245,158,11,.15)' }
+      };
+    });
+
+    const porProducto = this.PORPROD.map(p => ({ name: p.name, consumo: p.consumo, costTotal: p.costTotal, servicios: p.servicios, stock: p.stock, proj: p.proj, projStyle: { fontSize: '11px', fontWeight: 700, padding: '3px 11px', borderRadius: '8px', display: 'inline-block', color: p.level === 'crit' ? '#EF4444' : (p.level === 'warn' ? '#F59E0B' : '#10B981'), background: p.level === 'crit' ? 'rgba(239,68,68,.13)' : (p.level === 'warn' ? 'rgba(245,158,11,.15)' : 'rgba(16,185,129,.13)') } }));
+
+    // receta modal — cálculo en vivo
+    const SERVICE_PRICE = 3500;
+    const lines = this.state.lines.map((ln, i) => {
+      const meta = this.PRODS[ln.prod] || { unit: 'ml', cu: 1 };
+      const lineCost = (parseFloat(ln.qty) || 0) * meta.cu;
+      return {
+        prod: ln.prod, qty: ln.qty, unit: meta.unit, cuFmt: 'RD$' + meta.cu, lineFmt: this._fmt(lineCost),
+        onProd: (e) => this._setLine(i, 'prod', e.target.value, true),
+        onQty: (e) => this._setLine(i, 'qty', e.target.value.replace(/[^0-9.]/g, '')),
+        remove: () => this.setState(s => ({ lines: s.lines.filter((_, idx) => idx !== i) }))
+      };
+    });
+    const costN = this.state.lines.reduce((a, l) => { const m = this.PRODS[l.prod] || { cu: 1 }; return a + (parseFloat(l.qty) || 0) * m.cu; }, 0);
+    const marginN = SERVICE_PRICE - costN;
+    const pctN = Math.round((marginN / SERVICE_PRICE) * 100);
+    const mColor = pctN >= 80 ? '#10B981' : (pctN >= 60 ? '#F59E0B' : '#EF4444');
+
+    return {
+      themeStyle: dark ? dk : light,
+      themeIcon: dark ? 'bi-sun-fill' : 'bi-moon-stars',
+      toggleTheme: () => this.setState(s => ({ theme: s.theme === 'dark' ? 'light' : 'dark' })),
+      toggleFs: () => { try { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); } catch (e) {} },
+      sidebarOpen: this.state.sidebarOpen, backdropCls: this.state.sidebarOpen ? 'open' : '',
+      toggleSidebar: () => this.setState(s => ({ sidebarOpen: !s.sidebarOpen })),
+
+      isRecetas: tab === 'recetas', isHist: tab === 'hist', isProd: tab === 'producto',
+      tRecetas: () => this.setState({ tab: 'recetas' }), tHist: () => this.setState({ tab: 'hist' }), tProd: () => this.setState({ tab: 'producto' }),
+      sRecetas: tBtn(tab === 'recetas'), sHist: tBtn(tab === 'hist'), sProd: tBtn(tab === 'producto'),
+
+      recipes, historial: this.HISTORIAL, porProducto,
+      onSearch: (e) => this.setState({ q: e.target.value }),
+      onCat: (e) => this.setState({ fCat: e.target.value }),
+      onReceta: (e) => this.setState({ fReceta: e.target.value }),
+      fReceta: this.state.fReceta,
+      filterSin: () => this.setState({ tab: 'recetas', fReceta: 'Sin receta' }),
+
+      lines, addLine: () => this.setState(s => ({ lines: [...s.lines, { prod: 'Shampoo Profesional', qty: 10 }] })),
+      costoTotal: this._fmt(costN), margen: this._fmt(marginN), margenPct: pctN + '%',
+      marginCardStyle: { borderRadius: '12px', padding: '14px', background: 'linear-gradient(135deg,' + mColor + ',' + mColor + 'cc)' },
+
+      mReceta: this.state.mReceta, mManual: this.state.mManual,
+      openReceta: () => this.setState({ mReceta: true }), openManual: () => this.setState({ mManual: true }),
+      closeModals: () => this.setState({ mReceta: false, mManual: false }),
+      stop: (e) => this._stop(e)
+    };
+  }
+}
+</script>
+</body>
+</html>

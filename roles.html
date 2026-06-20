@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  ::-webkit-scrollbar{width:9px;height:9px;}
+  ::-webkit-scrollbar-thumb{background:rgba(120,130,150,.4);border-radius:8px;}
+  ::-webkit-scrollbar-track{background:transparent;}
+  .bsm-backdrop{display:none;}
+  .bsm-rolegrid{grid-template-columns:repeat(3,1fr);}
+  @media (max-width:1000px){ .bsm-rolegrid{grid-template-columns:repeat(2,1fr) !important;} }
+  @media (max-width:860px){ .bsm-backdrop.open{display:block;position:fixed;inset:0;background:rgba(8,12,24,.45);z-index:55;} .bsm-kpis{grid-template-columns:repeat(2,1fr) !important;} .bsm-rolegrid{grid-template-columns:1fr !important;} }
+  @media (max-width:520px){ .bsm-kpis{grid-template-columns:1fr !important;} }
+</style>
+</helmet>
+
+<div style="{{ themeStyle }}">
+<div style="height:100vh;display:flex;background:var(--bg,#F4F6FA);font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--text,#1F2937);overflow:hidden;">
+
+  <div class="bsm-backdrop {{ backdropCls }}" onClick="{{ toggleSidebar }}"></div>
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="bsm-sidebar {{ backdropCls }}" style="width:264px;flex-shrink:0;height:100vh;position:sticky;top:0;background:var(--sidebar,#16213E);display:flex;flex-direction:column;overflow:hidden;">
+    <div style="display:flex;align-items:center;gap:12px;padding:20px 20px 16px;">
+      <div style="width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#0DCAA8,#00B894);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(13,202,168,.4);"><i class="bi bi-flower1" style="color:#fff;font-size:22px;"></i></div>
+      <div style="line-height:1.1;"><div style="color:#fff;font-weight:800;font-size:16px;letter-spacing:-.3px;">Beauty &amp; Spa</div><div style="color:#0DCAA8;font-weight:700;font-size:12px;letter-spacing:1.5px;">MANAGER</div></div>
+    </div>
+    <nav style="flex:1;overflow-y:auto;padding:4px 12px 24px;">
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">PRINCIPAL</div>
+      <a href="dashboard.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-grid-1x2-fill" style="width:20px;text-align:center;font-size:16px;"></i>Dashboard</a>
+      <a href="agenda.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-calendar2-week" style="width:20px;text-align:center;font-size:16px;"></i>Agenda y Citas</a>
+      <a href="pos.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-bag-check" style="width:20px;text-align:center;font-size:16px;"></i>POS / Punto de Venta</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">INVENTARIO</div>
+      <a href="inventario.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-box-seam" style="width:20px;text-align:center;font-size:16px;"></i>Productos</a>
+      <a href="categorias.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-tags" style="width:20px;text-align:center;font-size:16px;"></i>Categorías</a>
+      <a href="consumo-interno.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-arrow-left-right" style="width:20px;text-align:center;font-size:16px;"></i>Consumo Interno</a>
+      <a href="compras.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-cart-plus" style="width:20px;text-align:center;font-size:16px;"></i>Compras</a>
+      <a href="proveedores.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-truck" style="width:20px;text-align:center;font-size:16px;"></i>Proveedores</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">VENTAS</div>
+      <a href="facturacion.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-receipt" style="width:20px;text-align:center;font-size:16px;"></i>Facturación</a>
+      <a href="facturacion-electronica.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-file-earmark-text" style="width:20px;text-align:center;font-size:16px;"></i>Facturación Electrónica</a>
+      <a href="membresias.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-card-checklist" style="width:20px;text-align:center;font-size:16px;"></i>Membresías y Paquetes</a>
+      <a href="puntos.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-star" style="width:20px;text-align:center;font-size:16px;"></i>Programa de Puntos</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">FINANZAS</div>
+      <a href="caja.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-cash-coin" style="width:20px;text-align:center;font-size:16px;"></i>Caja y Tesorería</a>
+      <a href="gastos.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-wallet2" style="width:20px;text-align:center;font-size:16px;"></i>Gastos Operativos</a>
+      <a href="cuentas-cobrar.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-arrow-down-circle" style="width:20px;text-align:center;font-size:16px;"></i>Cuentas por Cobrar</a>
+      <a href="cuentas-pagar.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-arrow-up-circle" style="width:20px;text-align:center;font-size:16px;"></i>Cuentas por Pagar</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">PERSONAL</div>
+      <a href="empleados.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-people" style="width:20px;text-align:center;font-size:16px;"></i>Empleados</a>
+      <a href="comisiones.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-percent" style="width:20px;text-align:center;font-size:16px;"></i>Comisiones</a>
+      <a href="nomina.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-cash-stack" style="width:20px;text-align:center;font-size:16px;"></i>Nómina</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">CRM Y MARKETING</div>
+      <a href="clientes.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-person-hearts" style="width:20px;text-align:center;font-size:16px;"></i>Clientes</a>
+      <a href="marketing.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-megaphone" style="width:20px;text-align:center;font-size:16px;"></i>Marketing</a>
+      <a href="galeria.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-images" style="width:20px;text-align:center;font-size:16px;"></i>Galería Antes/Después</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">REPORTES</div>
+      <a href="reportes.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-bar-chart" style="width:20px;text-align:center;font-size:16px;"></i>Reportes</a>
+      <a href="asistente-ia.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-robot" style="width:20px;text-align:center;font-size:16px;"></i>Asistente IA</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">CONFIGURACIÓN</div>
+      <a href="sucursales.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-shop" style="width:20px;text-align:center;font-size:16px;"></i>Sucursales</a>
+      <a href="roles.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px 10px 9px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:700;color:#fff;background:rgba(13,202,168,.16);border-left:3px solid #0DCAA8;"><i class="bi bi-shield-lock" style="width:20px;text-align:center;font-size:16px;color:#0DCAA8;"></i>Roles y Permisos</a>
+      <a href="configuracion.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-gear" style="width:20px;text-align:center;font-size:16px;"></i>Configuración</a>
+    </nav>
+  </aside>
+
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0;">
+    <!-- ============ NAVBAR ============ -->
+    <header style="height:66px;flex-shrink:0;position:sticky;top:0;z-index:30;background:var(--topbar,#FFFFFF);border-bottom:1px solid var(--border,#EAECEF);display:flex;align-items:center;gap:14px;padding:0 20px;">
+      <button class="bsm-burger" onClick="{{ toggleSidebar }}" style="display:none;align-items:center;justify-content:center;width:40px;height:40px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:18px;"><i class="bi bi-list"></i></button>
+      <div class="bsm-search" style="display:flex;align-items:center;gap:10px;background:var(--hover,#F4F6FA);border:1px solid var(--border,#EAECEF);border-radius:11px;padding:9px 14px;width:320px;max-width:34vw;">
+        <i class="bi bi-search" style="color:var(--text2,#6B7280);font-size:15px;"></i>
+        <input placeholder="Buscar servicios, clientes, productos…" style="border:none;background:transparent;outline:none;width:100%;font-family:inherit;font-size:13.5px;color:var(--text,#1F2937);" />
+      </div>
+      <div style="flex:1;"></div>
+      <a href="pos.html" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#0DCAA8,#00B894);color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;padding:10px 16px;border-radius:11px;box-shadow:0 8px 16px rgba(13,202,168,.32);"><i class="bi bi-bag-check-fill"></i>POS</a>
+      <button class="bsm-hide-sm" style="display:inline-flex;align-items:center;gap:7px;background:transparent;border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:13.5px;padding:9px 14px;border-radius:11px;cursor:pointer;font-family:inherit;" style-hover="border-color:#0DCAA8;color:#0DCAA8;"><i class="bi bi-plus-lg"></i>Agregar</button>
+      <select class="bsm-hide-sm" style="border:1px solid var(--border,#EAECEF);background:var(--surface,#fff);color:var(--text,#1F2937);border-radius:11px;padding:9px 12px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;"><option>Sucursal Naco</option><option>Sucursal Piantini</option><option>Sucursal Santiago</option></select>
+      <button style="position:relative;width:40px;height:40px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:17px;"><i class="bi bi-bell"></i><span style="position:absolute;top:6px;right:6px;min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:#EF4444;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;">5</span></button>
+      <button class="bsm-hide-sm" style="position:relative;width:40px;height:40px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:17px;"><i class="bi bi-chat-dots"></i><span style="position:absolute;top:6px;right:6px;min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:#3B82F6;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;">3</span></button>
+      <button onClick="{{ toggleTheme }}" style="width:40px;height:40px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:17px;"><i class="bi {{ themeIcon }}"></i></button>
+      <button class="bsm-hide-sm" onClick="{{ toggleFs }}" style="width:40px;height:40px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:16px;"><i class="bi bi-arrows-fullscreen"></i></button>
+      <div style="width:1px;height:30px;background:var(--border,#EAECEF);"></div>
+      <div style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+        <div style="width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#8B5CF6,#6366F1);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;">AD</div>
+        <div class="bsm-hide-sm" style="line-height:1.2;"><div style="font-weight:700;font-size:13.5px;color:var(--text,#1F2937);">Admin</div><div style="font-size:11.5px;color:var(--text2,#6B7280);">Gerente</div></div>
+        <i class="bi bi-chevron-down bsm-hide-sm" style="color:var(--text2,#6B7280);font-size:12px;"></i>
+      </div>
+    </header>
+
+    <main style="flex:1;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:18px;min-height:0;">
+
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:14px;">
+        <div>
+          <div style="font-size:12px;color:var(--text2,#6B7280);font-weight:600;margin-bottom:5px;"><a href="dashboard.html" style="color:var(--text2,#6B7280);text-decoration:none;">Inicio</a> <span style="opacity:.5;">/</span> <span style="opacity:.7;">Configuración</span> <span style="opacity:.5;">/</span> <span style="color:#0DCAA8;">Roles y Permisos</span></div>
+          <h1 style="margin:0;font-size:25px;font-weight:800;letter-spacing:-.5px;color:var(--text,#1F2937);">Roles y Permisos</h1>
+          <p style="margin:4px 0 0;font-size:14px;color:var(--text2,#6B7280);font-weight:500;">Control de acceso por rol y usuario</p>
+        </div>
+        <div style="display:flex;gap:9px;flex-wrap:wrap;">
+          <button onClick="{{ openRole }}" style="display:inline-flex;align-items:center;gap:7px;background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:13px;padding:10px 14px;border-radius:11px;cursor:pointer;font-family:inherit;"><i class="bi bi-shield-plus" style="color:#8B5CF6;"></i>Nuevo Rol</button>
+          <button onClick="{{ openUser }}" style="display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#0DCAA8,#00B894);border:none;color:#fff;font-weight:700;font-size:13px;padding:10px 16px;border-radius:11px;cursor:pointer;font-family:inherit;box-shadow:0 8px 16px rgba(13,202,168,.32);"><i class="bi bi-person-plus"></i>Nuevo Usuario</button>
+        </div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="bsm-kpis" style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;">
+        <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;padding:18px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));"><div style="width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#8B5CF6,#A78BFA);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;"><i class="bi bi-shield-lock"></i></div><div><div style="font-size:22px;font-weight:800;color:var(--text,#1F2937);">5</div><div style="font-size:12.5px;color:var(--text2,#6B7280);font-weight:600;">Roles Definidos</div></div></div>
+        <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;padding:18px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));"><div style="width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#0DCAA8,#00B894);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;"><i class="bi bi-people"></i></div><div><div style="font-size:22px;font-weight:800;color:var(--text,#1F2937);">14</div><div style="font-size:12.5px;color:var(--text2,#6B7280);font-weight:600;">Usuarios Activos</div></div></div>
+        <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;padding:18px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));"><div style="width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#3B82F6,#60A5FA);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;"><i class="bi bi-clock-history"></i></div><div><div style="font-size:16px;font-weight:800;color:var(--text,#1F2937);">Hoy 10:42</div><div style="font-size:12.5px;color:var(--text2,#6B7280);font-weight:600;">Último Acceso</div></div></div>
+        <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;padding:18px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));"><div style="width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#F59E0B,#FBBF24);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;"><i class="bi bi-broadcast"></i></div><div><div style="font-size:22px;font-weight:800;color:var(--text,#1F2937);">6</div><div style="font-size:12.5px;color:var(--text2,#6B7280);font-weight:600;">Sesiones Activas</div></div></div>
+      </div>
+
+      <!-- TABS -->
+      <div style="display:flex;gap:4px;background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);padding:5px;border-radius:13px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));flex-wrap:wrap;">
+        <button onClick="{{ tRoles }}" style="{{ sRoles }}"><i class="bi bi-shield-check"></i> Roles</button>
+        <button onClick="{{ tMatrix }}" style="{{ sMatrix }}"><i class="bi bi-grid-3x3"></i> Matriz de Permisos</button>
+        <button onClick="{{ tUsers }}" style="{{ sUsers }}"><i class="bi bi-people"></i> Usuarios</button>
+      </div>
+
+      <!-- TAB ROLES -->
+      <sc-if value="{{ isRoles }}" hint-placeholder-val="{{ true }}">
+        <div class="bsm-rolegrid" style="display:grid;gap:18px;">
+          <sc-for list="{{ roleCards }}" as="r" hint-placeholder-count="5">
+            <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));padding:20px;display:flex;flex-direction:column;gap:13px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;"><div style="{{ r.iconStyle }}"><i class="bi {{ r.icon }}"></i></div><span style="font-size:11px;font-weight:800;color:var(--text2,#6B7280);background:var(--bg,#F4F6FA);padding:5px 11px;border-radius:8px;">{{ r.users }} usuarios</span></div>
+              <div><div style="font-size:16px;font-weight:800;color:var(--text,#1F2937);">{{ r.name }}</div><p style="margin:5px 0 0;font-size:12.5px;color:var(--text2,#6B7280);line-height:1.5;">{{ r.desc }}</p></div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;"><sc-for list="{{ r.tags }}" as="tg" hint-placeholder-count="3"><span style="{{ tg.style }}">{{ tg.label }}</span></sc-for></div>
+              <div style="display:flex;gap:8px;margin-top:auto;padding-top:6px;"><button onClick="{{ goMatrix }}" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--bg,#F4F6FA);border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:12.5px;padding:9px;border-radius:10px;cursor:pointer;font-family:inherit;"><i class="bi bi-sliders"></i> Permisos</button><button onClick="{{ openRole }}" title="Editar" style="width:38px;display:inline-flex;align-items:center;justify-content:center;background:rgba(139,92,246,.12);border:none;color:#8B5CF6;padding:9px;border-radius:10px;cursor:pointer;font-size:13px;"><i class="bi bi-pencil"></i></button></div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <!-- TAB MATRIZ -->
+      <sc-if value="{{ isMatrix }}" hint-placeholder-val="{{ false }}">
+        <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));overflow:hidden;">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:16px 20px;border-bottom:1px solid var(--border,#EAECEF);"><div><h3 style="margin:0;font-size:16px;font-weight:800;color:var(--text,#1F2937);">Matriz de Permisos</h3><p style="margin:3px 0 0;font-size:12.5px;color:var(--text2,#6B7280);">Marca o desmarca <strong>V</strong>er · <strong>C</strong>rear · <strong>E</strong>ditar · <strong>D</strong>esactivar por módulo y rol</p></div></div>
+          <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;min-width:920px;">
+              <thead><tr style="background:var(--bg,#F4F6FA);">
+                <th style="padding:12px 16px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);position:sticky;left:0;background:var(--bg,#F4F6FA);">Módulo</th>
+                <sc-for list="{{ matrixRoles }}" as="rl" hint-placeholder-count="5">
+                  <th style="padding:10px 8px;text-align:center;border-left:1px solid var(--border,#EAECEF);"><div style="font-size:12px;font-weight:800;color:var(--text,#1F2937);">{{ rl.name }}</div><div style="display:flex;justify-content:center;gap:8px;margin-top:5px;font-size:9.5px;font-weight:700;color:var(--text2,#6B7280);"><span style="width:16px;">V</span><span style="width:16px;">C</span><span style="width:16px;">E</span><span style="width:16px;">D</span></div></th>
+                </sc-for>
+              </tr></thead>
+              <tbody>
+                <sc-for list="{{ matrixRows }}" as="m" hint-placeholder-count="13">
+                  <tr style="border-top:1px solid var(--border,#EAECEF);" style-hover="background:var(--hover,#F4F6FA);">
+                    <td style="padding:10px 16px;font-size:13px;font-weight:700;color:var(--text,#1F2937);position:sticky;left:0;background:var(--surface,#fff);"><i class="bi {{ m.icon }}" style="color:#0DCAA8;margin-right:8px;"></i>{{ m.label }}</td>
+                    <sc-for list="{{ m.cells }}" as="cell" hint-placeholder-count="5">
+                      <td style="padding:10px 8px;border-left:1px solid var(--border,#EAECEF);"><div style="display:flex;justify-content:center;gap:8px;">
+                        <sc-for list="{{ cell.checks }}" as="ck" hint-placeholder-count="4">
+                          <span onClick="{{ ck.toggle }}" style="{{ ck.style }}"><i class="bi bi-check" style="{{ ck.iconStyle }}"></i></span>
+                        </sc-for>
+                      </div></td>
+                    </sc-for>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:10px;padding:14px 20px;border-top:1px solid var(--border,#EAECEF);"><button onClick="{{ saveToast }}" style="background:linear-gradient(135deg,#0DCAA8,#00B894);border:none;color:#fff;font-weight:800;font-size:13px;padding:10px 18px;border-radius:11px;cursor:pointer;font-family:inherit;box-shadow:0 8px 16px rgba(13,202,168,.32);"><i class="bi bi-check2-all"></i> Guardar permisos</button></div>
+        </div>
+      </sc-if>
+
+      <!-- TAB USUARIOS -->
+      <sc-if value="{{ isUsers }}" hint-placeholder-val="{{ false }}">
+        <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));overflow:hidden;">
+          <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;min-width:920px;">
+              <thead><tr style="background:var(--bg,#F4F6FA);">
+                <th style="padding:12px 16px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Usuario</th>
+                <th style="padding:12px 8px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Empleado vinculado</th>
+                <th style="padding:12px 8px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Rol</th>
+                <th style="padding:12px 8px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Sucursal</th>
+                <th style="padding:12px 8px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Último acceso</th>
+                <th style="padding:12px 8px;text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Estado</th>
+                <th style="padding:12px 16px;text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Acciones</th>
+              </tr></thead>
+              <tbody>
+                <sc-for list="{{ users }}" as="u" hint-placeholder-count="6">
+                  <tr style="border-top:1px solid var(--border,#EAECEF);" style-hover="background:var(--hover,#F4F6FA);">
+                    <td style="padding:11px 16px;"><div style="display:flex;align-items:center;gap:11px;"><div style="{{ u.avatarStyle }}">{{ u.initials }}</div><div><div style="font-size:13px;font-weight:700;color:var(--text,#1F2937);">{{ u.username }}</div><div style="font-size:11.5px;color:var(--text2,#6B7280);">{{ u.email }}</div></div></div></td>
+                    <td style="padding:11px 8px;font-size:12.5px;color:var(--text,#1F2937);font-weight:600;">{{ u.empleado }}</td>
+                    <td style="padding:11px 8px;"><span style="{{ u.roleStyle }}">{{ u.rol }}</span></td>
+                    <td style="padding:11px 8px;font-size:12.5px;color:var(--text2,#6B7280);">{{ u.sucursal }}</td>
+                    <td style="padding:11px 8px;font-size:12.5px;color:var(--text2,#6B7280);">{{ u.last }}</td>
+                    <td style="padding:11px 8px;text-align:center;"><span style="{{ u.estadoStyle }}">{{ u.estado }}</span></td>
+                    <td style="padding:11px 16px;"><div style="display:flex;align-items:center;justify-content:center;gap:6px;"><button onClick="{{ openUser }}" title="Editar" style="width:30px;height:30px;border:none;border-radius:8px;background:rgba(59,130,246,.12);color:#3B82F6;cursor:pointer;font-size:13px;"><i class="bi bi-pencil"></i></button><button title="Resetear contraseña" style="width:30px;height:30px;border:none;border-radius:8px;background:rgba(245,158,11,.14);color:#F59E0B;cursor:pointer;font-size:13px;"><i class="bi bi-key"></i></button><button title="Bloquear" style="width:30px;height:30px;border:none;border-radius:8px;background:rgba(239,68,68,.12);color:#EF4444;cursor:pointer;font-size:13px;"><i class="bi bi-lock"></i></button></div></td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </sc-if>
+
+      <footer style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:6px 4px 4px;border-top:1px solid var(--border,#EAECEF);">
+        <div style="font-size:12.5px;color:var(--text2,#6B7280);">© 2014–2026 <strong style="color:var(--text,#1F2937);">Beauty &amp; Spa Manager</strong>. Todos los derechos reservados.</div>
+        <div style="font-size:12.5px;color:var(--text2,#6B7280);">Versión 1.0 · República Dominicana 🇩🇴</div>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<!-- toast -->
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:95;display:flex;align-items:center;gap:10px;background:#10B981;color:#fff;font-weight:700;font-size:13.5px;padding:12px 20px;border-radius:12px;box-shadow:0 12px 30px rgba(16,185,129,.4);font-family:'Plus Jakarta Sans',sans-serif;"><i class="bi bi-check2-circle" style="font-size:17px;"></i> Permisos guardados correctamente</div>
+</sc-if>
+
+<!-- ===== MODAL NUEVO ROL ===== -->
+<sc-if value="{{ mRole }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeModals }}" style="position:fixed;inset:0;z-index:90;background:rgba(8,12,24,.55);display:flex;align-items:center;justify-content:center;padding:20px;font-family:'Plus Jakarta Sans',sans-serif;">
+    <div onClick="{{ stop }}" style="width:480px;max-width:100%;background:var(--surface,#fff);border-radius:18px;box-shadow:0 24px 60px rgba(8,12,24,.4);">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border,#EAECEF);"><div style="font-size:17px;font-weight:800;color:var(--text,#1F2937);">Nuevo Rol</div><button onClick="{{ closeModals }}" style="width:32px;height:32px;border:none;border-radius:9px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:15px;"><i class="bi bi-x-lg"></i></button></div>
+      <div style="padding:22px;display:flex;flex-direction:column;gap:13px;">
+        <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Nombre del rol</label><input placeholder="Ej: Supervisor de turno" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;" /></div>
+        <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Descripción</label><textarea placeholder="Define el alcance de este rol…" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;min-height:64px;resize:vertical;"></textarea></div>
+        <div style="font-size:11.5px;color:var(--text2,#6B7280);background:var(--bg,#F4F6FA);border-radius:10px;padding:10px 12px;"><i class="bi bi-info-circle" style="color:#3B82F6;"></i> Tras crearlo, configura los permisos por módulo desde la <strong>Matriz de Permisos</strong>.</div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;padding:16px 22px;border-top:1px solid var(--border,#EAECEF);"><button onClick="{{ closeModals }}" style="background:var(--bg,#F4F6FA);border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:13.5px;padding:11px 18px;border-radius:11px;cursor:pointer;font-family:inherit;">Cancelar</button><button onClick="{{ closeModals }}" style="background:linear-gradient(135deg,#8B5CF6,#6366F1);border:none;color:#fff;font-weight:800;font-size:13.5px;padding:11px 20px;border-radius:11px;cursor:pointer;font-family:inherit;">Crear Rol</button></div>
+    </div>
+  </div>
+</sc-if>
+
+<!-- ===== MODAL NUEVO USUARIO ===== -->
+<sc-if value="{{ mUser }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeModals }}" style="position:fixed;inset:0;z-index:90;background:rgba(8,12,24,.55);display:flex;align-items:center;justify-content:center;padding:20px;font-family:'Plus Jakarta Sans',sans-serif;">
+    <div onClick="{{ stop }}" style="width:520px;max-width:100%;background:var(--surface,#fff);border-radius:18px;box-shadow:0 24px 60px rgba(8,12,24,.4);">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border,#EAECEF);"><div style="font-size:17px;font-weight:800;color:var(--text,#1F2937);">Nuevo Usuario</div><button onClick="{{ closeModals }}" style="width:32px;height:32px;border:none;border-radius:9px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:15px;"><i class="bi bi-x-lg"></i></button></div>
+      <div style="padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:13px;">
+        <div style="grid-column:span 2;"><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Empleado vinculado</label><select style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;cursor:pointer;"><option>Carla Rosario · Estilista</option><option>Yochi Martínez · Gerente</option><option>Massiel De la Cruz · Recepción</option><option>Pamela Guzmán · Cajera</option></select></div>
+        <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Usuario</label><input placeholder="crosario" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;" /></div>
+        <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Contraseña</label><input type="password" value="········" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;" /></div>
+        <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Rol</label><select style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;cursor:pointer;"><option>Administrador</option><option>Gerente</option><option>Recepción</option><option>Cajera</option><option>Estilista</option></select></div>
+        <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Sucursal</label><select style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;cursor:pointer;"><option>Estética Central</option><option>Beauty Spa Naco</option><option>Sucursal Santiago</option><option>Todas</option></select></div>
+        <div style="grid-column:span 2;"><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Estado</label><div style="display:flex;gap:10px;margin-top:6px;"><label style="flex:1;display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid #0DCAA8;background:rgba(13,202,168,.06);border-radius:10px;cursor:pointer;"><input type="radio" name="est" checked /><span style="font-size:13px;font-weight:700;color:var(--text,#1F2937);">Activo</span></label><label style="flex:1;display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--border,#EAECEF);border-radius:10px;cursor:pointer;"><input type="radio" name="est" /><span style="font-size:13px;font-weight:700;color:var(--text,#1F2937);">Bloqueado</span></label></div></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;padding:16px 22px;border-top:1px solid var(--border,#EAECEF);"><button onClick="{{ closeModals }}" style="background:var(--bg,#F4F6FA);border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:13.5px;padding:11px 18px;border-radius:11px;cursor:pointer;font-family:inherit;">Cancelar</button><button onClick="{{ closeModals }}" style="background:linear-gradient(135deg,#0DCAA8,#00B894);border:none;color:#fff;font-weight:800;font-size:13.5px;padding:11px 20px;border-radius:11px;cursor:pointer;font-family:inherit;box-shadow:0 8px 16px rgba(13,202,168,.32);">Crear Usuario</button></div>
+    </div>
+  </div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { theme: 'light', sidebarOpen: false, tab: 'roles', mRole: false, mUser: false, toast: false, perms: null };
+
+  ROLES = [
+    { name: 'Administrador', icon: 'bi-shield-fill-check', color: '#EF4444', users: 2, desc: 'Acceso total al sistema, incluyendo configuración crítica y roles.', tags: ['Acceso total'] },
+    { name: 'Gerente', icon: 'bi-briefcase-fill', color: '#3B82F6', users: 3, desc: 'Reportes y finanzas. Sin acceso a configuración crítica del sistema.', tags: ['Reportes', 'Finanzas'] },
+    { name: 'Recepción', icon: 'bi-headset', color: '#0DCAA8', users: 4, desc: 'Gestión de citas, clientes y agenda diaria del salón.', tags: ['Citas', 'Clientes', 'Agenda'] },
+    { name: 'Cajera', icon: 'bi-cash-coin', color: '#F59E0B', users: 3, desc: 'Punto de venta y manejo de caja. Cierre y cuadre de turno.', tags: ['POS', 'Caja'] },
+    { name: 'Estilista', icon: 'bi-scissors', color: '#8B5CF6', users: 2, desc: 'Consulta su propia agenda y registra los servicios realizados.', tags: ['Su agenda', 'Servicios'] }
+  ];
+
+  MODULES = [
+    { k: 'dashboard', label: 'Dashboard', icon: 'bi-grid-1x2-fill' },
+    { k: 'pos', label: 'POS', icon: 'bi-bag-check' },
+    { k: 'inventario', label: 'Inventario', icon: 'bi-box-seam' },
+    { k: 'compras', label: 'Compras', icon: 'bi-cart-plus' },
+    { k: 'clientes', label: 'Clientes', icon: 'bi-person-hearts' },
+    { k: 'agenda', label: 'Agenda', icon: 'bi-calendar2-week' },
+    { k: 'caja', label: 'Caja', icon: 'bi-cash-coin' },
+    { k: 'gastos', label: 'Gastos', icon: 'bi-wallet2' },
+    { k: 'empleados', label: 'Empleados', icon: 'bi-people' },
+    { k: 'nomina', label: 'Nómina', icon: 'bi-cash-stack' },
+    { k: 'reportes', label: 'Reportes', icon: 'bi-bar-chart' },
+    { k: 'facturacion', label: 'Facturación', icon: 'bi-receipt' },
+    { k: 'config', label: 'Configuración', icon: 'bi-gear' }
+  ];
+  PERMLETTERS = ['v', 'c', 'e', 'd'];
+
+  // role -> module -> allowed letters
+  DEFAULTS = {
+    0: { _all: 'vced' },
+    1: { dashboard: 'v', pos: 'v', inventario: 'v', compras: 'vce', clientes: 'v', agenda: 'v', caja: 'v', gastos: 'vce', empleados: 'v', nomina: 'vce', reportes: 'vced', facturacion: 'vce', config: '' },
+    2: { dashboard: 'v', clientes: 'vce', agenda: 'vced', pos: 'v', caja: '', facturacion: 'v' },
+    3: { dashboard: 'v', pos: 'vced', caja: 'vced', clientes: 'v', facturacion: 'vce' },
+    4: { dashboard: 'v', agenda: 'v', clientes: 'v', pos: '' }
+  };
+
+  USERS = [
+    { username: 'admin', email: 'admin@beautyspa.do', empleado: 'Lucía Fernández', rol: 'Administrador', sucursal: 'Todas', last: 'Hoy 10:42', estado: 'Activo' },
+    { username: 'ymartinez', email: 'yochi@beautyspa.do', empleado: 'Yochi Martínez', rol: 'Gerente', sucursal: 'Estética Central', last: 'Hoy 09:18', estado: 'Activo' },
+    { username: 'mdelacruz', email: 'massiel@beautyspa.do', empleado: 'Massiel De la Cruz', rol: 'Recepción', sucursal: 'Beauty Spa Naco', last: 'Hoy 08:55', estado: 'Activo' },
+    { username: 'pguzman', email: 'pamela@beautyspa.do', empleado: 'Pamela Guzmán', rol: 'Cajera', sucursal: 'Estética Central', last: 'Ayer 19:30', estado: 'Activo' },
+    { username: 'crosario', email: 'carla@beautyspa.do', empleado: 'Carla Rosario', rol: 'Estilista', sucursal: 'Sucursal Santiago', last: '18/06 17:02', estado: 'Activo' },
+    { username: 'apena', email: 'andrea@beautyspa.do', empleado: 'Andrea Peña', rol: 'Estilista', sucursal: 'Beauty Spa Naco', last: '12/06 14:20', estado: 'Bloqueado' }
+  ];
+
+  AVCOLORS = ['#EF4444,#F87171', '#3B82F6,#60A5FA', '#0DCAA8,#00B894', '#F59E0B,#FBBF24', '#8B5CF6,#6366F1', '#10B981,#34D399'];
+
+  componentDidMount() {
+    try { const t = localStorage.getItem('bsm-theme'); if (t === 'dark' || t === 'light') this.setState({ theme: t }); } catch (e) {}
+    const set = {};
+    this.ROLES.forEach((r, ri) => { this.MODULES.forEach(m => {
+      let allowed = '';
+      const d = this.DEFAULTS[ri];
+      if (d._all) allowed = d._all; else if (d[m.k] !== undefined) allowed = d[m.k];
+      this.PERMLETTERS.forEach(p => { if (allowed.indexOf(p) >= 0) set[ri + '-' + m.k + '-' + p] = true; });
+    }); });
+    this.setState({ perms: set });
+  }
+  componentDidUpdate(_, prev) { if (prev && prev.theme !== this.state.theme) { try { localStorage.setItem('bsm-theme', this.state.theme); } catch (e) {} } }
+
+  _stop(e) { if (e && e.stopPropagation) e.stopPropagation(); }
+  _initials(name) { return name.split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase(); }
+
+  renderVals() {
+    const dark = this.state.theme === 'dark';
+    const light = "--bg:#F4F6FA;--surface:#FFFFFF;--text:#1F2937;--text2:#6B7280;--border:#EAECEF;--hover:#F4F6FA;--sidebar:#16213E;--sb-text:#AEB8CC;--sb-hover:#22315A;--topbar:#FFFFFF;--shadow:0 1px 3px rgba(16,24,40,.07),0 1px 2px rgba(16,24,40,.04);";
+    const dk = "--bg:#0B1220;--surface:#16213E;--text:#F1F5F9;--text2:#94A3B8;--border:#243049;--hover:#1E2A45;--sidebar:#0E1830;--sb-text:#AEB8CC;--sb-hover:#1E2A45;--topbar:#16213E;--shadow:0 1px 3px rgba(0,0,0,.35);";
+
+    const tabBtn = (on) => ({ display: 'inline-flex', alignItems: 'center', gap: '7px', flex: '1', justifyContent: 'center', minWidth: '150px', border: 'none', borderRadius: '10px', padding: '11px 14px', fontSize: '13px', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', whiteSpace: 'nowrap', background: on ? 'linear-gradient(135deg,#0DCAA8,#00B894)' : 'transparent', color: on ? '#fff' : 'var(--text2,#6B7280)', boxShadow: on ? '0 6px 14px rgba(13,202,168,.3)' : 'none' });
+
+    const roleCards = this.ROLES.map(r => ({
+      name: r.name, icon: r.icon, desc: r.desc, users: r.users,
+      iconStyle: { width: '46px', height: '46px', borderRadius: '13px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '21px', color: '#fff', background: r.color },
+      tags: r.tags.map(t => ({ label: t, style: { fontSize: '11px', fontWeight: 700, padding: '4px 10px', borderRadius: '8px', color: r.color, background: r.color + '22' } }))
+    }));
+
+    const set = this.state.perms || {};
+    const matrixRoles = this.ROLES.map(r => ({ name: r.name }));
+    const matrixRows = this.MODULES.map(m => ({
+      label: m.label, icon: m.icon,
+      cells: this.ROLES.map((r, ri) => ({
+        checks: this.PERMLETTERS.map(p => {
+          const key = ri + '-' + m.k + '-' + p;
+          const on = !!set[key];
+          return {
+            toggle: () => { const ns = Object.assign({}, this.state.perms); if (ns[key]) delete ns[key]; else ns[key] = true; this.setState({ perms: ns }); },
+            style: { width: '17px', height: '17px', borderRadius: '5px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', border: on ? 'none' : '1.5px solid var(--border,#D7DCE3)', background: on ? '#0DCAA8' : 'transparent' },
+            iconStyle: { color: '#fff', fontSize: '13px', display: on ? 'block' : 'none' }
+          };
+        })
+      }))
+    }));
+
+    const roleColor = { 'Administrador': '#EF4444', 'Gerente': '#3B82F6', 'Recepción': '#0DCAA8', 'Cajera': '#F59E0B', 'Estilista': '#8B5CF6' };
+    const users = this.USERS.map((u, i) => ({
+      username: u.username, email: u.email, empleado: u.empleado, rol: u.rol, sucursal: u.sucursal, last: u.last, estado: u.estado, initials: this._initials(u.empleado),
+      avatarStyle: { width: '38px', height: '38px', borderRadius: '50%', flexShrink: 0, background: 'linear-gradient(135deg,' + this.AVCOLORS[i % this.AVCOLORS.length] + ')', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '12px' },
+      roleStyle: { fontSize: '11px', fontWeight: 800, padding: '4px 10px', borderRadius: '8px', color: roleColor[u.rol], background: roleColor[u.rol] + '22', whiteSpace: 'nowrap' },
+      estadoStyle: { fontSize: '11px', fontWeight: 800, padding: '3px 10px', borderRadius: '8px', display: 'inline-block', color: u.estado === 'Activo' ? '#10B981' : '#EF4444', background: u.estado === 'Activo' ? 'rgba(16,185,129,.13)' : 'rgba(239,68,68,.13)' }
+    }));
+
+    return {
+      themeStyle: dark ? dk : light,
+      themeIcon: dark ? 'bi-sun-fill' : 'bi-moon-stars',
+      toggleTheme: () => this.setState(s => ({ theme: s.theme === 'dark' ? 'light' : 'dark' })),
+      toggleFs: () => { try { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); } catch (e) {} },
+      sidebarOpen: this.state.sidebarOpen, backdropCls: this.state.sidebarOpen ? 'open' : '',
+      toggleSidebar: () => this.setState(s => ({ sidebarOpen: !s.sidebarOpen })),
+
+      isRoles: this.state.tab === 'roles', isMatrix: this.state.tab === 'matrix', isUsers: this.state.tab === 'users',
+      tRoles: () => this.setState({ tab: 'roles' }), tMatrix: () => this.setState({ tab: 'matrix' }), tUsers: () => this.setState({ tab: 'users' }),
+      sRoles: tabBtn(this.state.tab === 'roles'), sMatrix: tabBtn(this.state.tab === 'matrix'), sUsers: tabBtn(this.state.tab === 'users'),
+      goMatrix: () => this.setState({ tab: 'matrix' }),
+
+      roleCards, matrixRoles, matrixRows, users,
+      saveToast: () => { this.setState({ toast: true }); clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toast: false }), 2200); },
+      toast: this.state.toast,
+
+      mRole: this.state.mRole, mUser: this.state.mUser,
+      openRole: () => this.setState({ mRole: true }), openUser: () => this.setState({ mUser: true }),
+      closeModals: () => this.setState({ mRole: false, mUser: false }), stop: (e) => this._stop(e)
+    };
+  }
+}
+</script>
+</body>
+</html>

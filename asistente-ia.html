@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<script src="https://cdn.jsdelivr.net/npm/apexcharts@3.49.1/dist/apexcharts.min.js"></script>
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  ::-webkit-scrollbar{width:9px;height:9px;}
+  ::-webkit-scrollbar-thumb{background:rgba(120,130,150,.4);border-radius:8px;}
+  ::-webkit-scrollbar-track{background:transparent;}
+  .bsm-backdrop{display:none;}
+  .bsm-ia{display:flex;gap:18px;align-items:stretch;}
+  .bsm-iaright{width:330px;flex-shrink:0;}
+  @keyframes bsmdot{0%,60%,100%{transform:translateY(0);opacity:.4;}30%{transform:translateY(-5px);opacity:1;}}
+  @media (max-width:1080px){ .bsm-ia{flex-direction:column;} .bsm-iaright{width:100%;} .bsm-insights{grid-template-columns:repeat(2,1fr) !important;} }
+  @media (max-width:860px){ .bsm-backdrop.open{display:block;position:fixed;inset:0;background:rgba(8,12,24,.45);z-index:55;} }
+  @media (max-width:560px){ .bsm-insights{grid-template-columns:1fr !important;} }
+</style>
+</helmet>
+
+<div style="{{ themeStyle }}">
+<div style="height:100vh;display:flex;background:var(--bg,#F4F6FA);font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--text,#1F2937);overflow:hidden;">
+
+  <div class="bsm-backdrop {{ backdropCls }}" onClick="{{ toggleSidebar }}"></div>
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="bsm-sidebar {{ backdropCls }}" style="width:264px;flex-shrink:0;height:100vh;position:sticky;top:0;background:var(--sidebar,#16213E);display:flex;flex-direction:column;overflow:hidden;">
+    <div style="display:flex;align-items:center;gap:12px;padding:20px 20px 16px;">
+      <div style="width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#0DCAA8,#00B894);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(13,202,168,.4);"><i class="bi bi-flower1" style="color:#fff;font-size:22px;"></i></div>
+      <div style="line-height:1.1;"><div style="color:#fff;font-weight:800;font-size:16px;letter-spacing:-.3px;">Beauty &amp; Spa</div><div style="color:#0DCAA8;font-weight:700;font-size:12px;letter-spacing:1.5px;">MANAGER</div></div>
+    </div>
+    <nav style="flex:1;overflow-y:auto;padding:4px 12px 24px;">
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">PRINCIPAL</div>
+      <a href="dashboard.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-grid-1x2-fill" style="width:20px;text-align:center;font-size:16px;"></i>Dashboard</a>
+      <a href="agenda.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-calendar2-week" style="width:20px;text-align:center;font-size:16px;"></i>Agenda y Citas</a>
+      <a href="pos.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-bag-check" style="width:20px;text-align:center;font-size:16px;"></i>POS / Punto de Venta</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">INVENTARIO</div>
+      <a href="inventario.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-box-seam" style="width:20px;text-align:center;font-size:16px;"></i>Productos</a>
+      <a href="categorias.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-tags" style="width:20px;text-align:center;font-size:16px;"></i>Categorías</a>
+      <a href="consumo-interno.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-arrow-left-right" style="width:20px;text-align:center;font-size:16px;"></i>Consumo Interno</a>
+      <a href="compras.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-cart-plus" style="width:20px;text-align:center;font-size:16px;"></i>Compras</a>
+      <a href="proveedores.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-truck" style="width:20px;text-align:center;font-size:16px;"></i>Proveedores</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">VENTAS</div>
+      <a href="facturacion.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-receipt" style="width:20px;text-align:center;font-size:16px;"></i>Facturación</a>
+      <a href="facturacion-electronica.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-file-earmark-text" style="width:20px;text-align:center;font-size:16px;"></i>Facturación Electrónica</a>
+      <a href="membresias.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-card-checklist" style="width:20px;text-align:center;font-size:16px;"></i>Membresías y Paquetes</a>
+      <a href="puntos.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-star" style="width:20px;text-align:center;font-size:16px;"></i>Programa de Puntos</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">FINANZAS</div>
+      <a href="caja.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-cash-coin" style="width:20px;text-align:center;font-size:16px;"></i>Caja y Tesorería</a>
+      <a href="gastos.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-wallet2" style="width:20px;text-align:center;font-size:16px;"></i>Gastos Operativos</a>
+      <a href="cuentas-cobrar.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-arrow-down-circle" style="width:20px;text-align:center;font-size:16px;"></i>Cuentas por Cobrar</a>
+      <a href="cuentas-pagar.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-arrow-up-circle" style="width:20px;text-align:center;font-size:16px;"></i>Cuentas por Pagar</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">PERSONAL</div>
+      <a href="empleados.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-people" style="width:20px;text-align:center;font-size:16px;"></i>Empleados</a>
+      <a href="comisiones.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-percent" style="width:20px;text-align:center;font-size:16px;"></i>Comisiones</a>
+      <a href="nomina.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-cash-stack" style="width:20px;text-align:center;font-size:16px;"></i>Nómina</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">CRM Y MARKETING</div>
+      <a href="clientes.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-person-hearts" style="width:20px;text-align:center;font-size:16px;"></i>Clientes</a>
+      <a href="marketing.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-megaphone" style="width:20px;text-align:center;font-size:16px;"></i>Marketing</a>
+      <a href="galeria.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-images" style="width:20px;text-align:center;font-size:16px;"></i>Galería Antes/Después</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">REPORTES</div>
+      <a href="reportes.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-bar-chart" style="width:20px;text-align:center;font-size:16px;"></i>Reportes</a>
+      <a href="asistente-ia.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px 10px 9px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:700;color:#fff;background:rgba(13,202,168,.16);border-left:3px solid #0DCAA8;"><i class="bi bi-robot" style="width:20px;text-align:center;font-size:16px;color:#0DCAA8;"></i>Asistente IA</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">CONFIGURACIÓN</div>
+      <a href="sucursales.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-shop" style="width:20px;text-align:center;font-size:16px;"></i>Sucursales</a>
+      <a href="roles.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-shield-lock" style="width:20px;text-align:center;font-size:16px;"></i>Roles y Permisos</a>
+      <a href="configuracion.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-gear" style="width:20px;text-align:center;font-size:16px;"></i>Configuración</a>
+    </nav>
+  </aside>
+
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0;">
+    <!-- ============ NAVBAR ============ -->
+    <header style="height:66px;flex-shrink:0;position:sticky;top:0;z-index:30;background:var(--topbar,#FFFFFF);border-bottom:1px solid var(--border,#EAECEF);display:flex;align-items:center;gap:14px;padding:0 20px;">
+      <button class="bsm-burger" onClick="{{ toggleSidebar }}" style="display:none;align-items:center;justify-content:center;width:40px;height:40px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:18px;"><i class="bi bi-list"></i></button>
+      <div class="bsm-search" style="display:flex;align-items:center;gap:10px;background:var(--hover,#F4F6FA);border:1px solid var(--border,#EAECEF);border-radius:11px;padding:9px 14px;width:320px;max-width:34vw;">
+        <i class="bi bi-search" style="color:var(--text2,#6B7280);font-size:15px;"></i>
+        <input placeholder="Buscar servicios, clientes, productos…" style="border:none;background:transparent;outline:none;width:100%;font-family:inherit;font-size:13.5px;color:var(--text,#1F2937);" />
+      </div>
+      <div style="flex:1;"></div>
+      <a href="pos.html" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#0DCAA8,#00B894);color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;padding:10px 16px;border-radius:11px;box-shadow:0 8px 16px rgba(13,202,168,.32);"><i class="bi bi-bag-check-fill"></i>POS</a>
+      <button class="bsm-hide-sm" style="display:inline-flex;align-items:center;gap:7px;background:transparent;border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:13.5px;padding:9px 14px;border-radius:11px;cursor:pointer;font-family:inherit;" style-hover="border-color:#0DCAA8;color:#0DCAA8;"><i class="bi bi-plus-lg"></i>Agregar</button>
+      <select class="bsm-hide-sm" style="border:1px solid var(--border,#EAECEF);background:var(--surface,#fff);color:var(--text,#1F2937);border-radius:11px;padding:9px 12px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;"><option>Sucursal Naco</option><option>Sucursal Piantini</option><option>Sucursal Santiago</option></select>
+      <button style="position:relative;width:40px;height:40px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:17px;"><i class="bi bi-bell"></i><span style="position:absolute;top:6px;right:6px;min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:#EF4444;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;">5</span></button>
+      <button class="bsm-hide-sm" style="position:relative;width:40px;height:40px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:17px;"><i class="bi bi-chat-dots"></i><span style="position:absolute;top:6px;right:6px;min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:#3B82F6;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;">3</span></button>
+      <button onClick="{{ toggleTheme }}" style="width:40px;height:40px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:17px;"><i class="bi {{ themeIcon }}"></i></button>
+      <button class="bsm-hide-sm" onClick="{{ toggleFs }}" style="width:40px;height:40px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:16px;"><i class="bi bi-arrows-fullscreen"></i></button>
+      <div style="width:1px;height:30px;background:var(--border,#EAECEF);"></div>
+      <div style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+        <div style="width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#8B5CF6,#6366F1);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;">AD</div>
+        <div class="bsm-hide-sm" style="line-height:1.2;"><div style="font-weight:700;font-size:13.5px;color:var(--text,#1F2937);">Admin</div><div style="font-size:11.5px;color:var(--text2,#6B7280);">Gerente</div></div>
+        <i class="bi bi-chevron-down bsm-hide-sm" style="color:var(--text2,#6B7280);font-size:12px;"></i>
+      </div>
+    </header>
+
+    <main style="flex:1;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:18px;min-height:0;">
+
+      <!-- header -->
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:14px;">
+        <div>
+          <div style="font-size:12px;color:var(--text2,#6B7280);font-weight:600;margin-bottom:5px;"><a href="dashboard.html" style="color:var(--text2,#6B7280);text-decoration:none;">Inicio</a> <span style="opacity:.5;">/</span> <span style="color:#0DCAA8;">Asistente IA</span></div>
+          <h1 style="margin:0;font-size:25px;font-weight:800;letter-spacing:-.5px;color:var(--text,#1F2937);display:flex;align-items:center;gap:10px;"><span style="width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#8B5CF6,#6366F1);display:inline-flex;align-items:center;justify-content:center;"><i class="bi bi-robot" style="color:#fff;font-size:19px;"></i></span>Asistente IA</h1>
+          <p style="margin:4px 0 0;font-size:14px;color:var(--text2,#6B7280);font-weight:500;">Tu asistente inteligente de negocio (Groq)</p>
+        </div>
+        <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center;">
+          <span style="display:inline-flex;align-items:center;gap:7px;background:rgba(16,185,129,.13);color:#10B981;font-weight:700;font-size:12.5px;padding:9px 13px;border-radius:11px;"><span style="width:8px;height:8px;border-radius:50%;background:#10B981;box-shadow:0 0 0 4px rgba(16,185,129,.2);"></span>Conectado a Groq</span>
+          <select style="border:1px solid var(--border,#EAECEF);background:var(--surface,#fff);color:var(--text,#1F2937);border-radius:11px;padding:9px 12px;font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;"><option>Llama 3.3 70B</option><option>Mixtral 8x7B</option><option>Llama 3.1 8B</option></select>
+          <button onClick="{{ openConfig }}" style="display:inline-flex;align-items:center;gap:7px;background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:13px;padding:9px 14px;border-radius:11px;cursor:pointer;font-family:inherit;"><i class="bi bi-sliders" style="color:#8B5CF6;"></i>Configurar IA</button>
+        </div>
+      </div>
+
+      <!-- INSIGHTS AUTOMÁTICOS -->
+      <div class="bsm-insights" style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;">
+        <sc-for list="{{ insights }}" as="i" hint-placeholder-count="5">
+          <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:14px;padding:15px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));border-top:3px solid {{ i.color }};">
+            <div style="{{ i.iconStyle }}"><i class="bi {{ i.icon }}"></i></div>
+            <div style="font-size:12.5px;font-weight:600;color:var(--text,#1F2937);line-height:1.4;margin-top:10px;">{{ i.text }}</div>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- DOS PANELES -->
+      <div class="bsm-ia">
+        <!-- CHAT -->
+        <div style="flex:1;min-width:0;background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));display:flex;flex-direction:column;overflow:hidden;">
+          <!-- messages -->
+          <div ref="{{ msgRef }}" style="flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:18px;min-height:420px;max-height:560px;">
+            <sc-for list="{{ messages }}" as="m" hint-placeholder-count="2">
+              <div style="{{ m.rowStyle }}">
+                <sc-if value="{{ m.isAI }}" hint-placeholder-val="{{ true }}">
+                  <div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#8B5CF6,#6366F1);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-robot" style="color:#fff;font-size:16px;"></i></div>
+                </sc-if>
+                <div style="{{ m.bubbleStyle }}">
+                  <sc-if value="{{ m.hasText }}" hint-placeholder-val="{{ true }}"><div style="{{ m.textStyle }}">{{ m.text }}</div></sc-if>
+                  <sc-if value="{{ m.hasKpis }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:13px;">
+                      <sc-for list="{{ m.kpis }}" as="k" hint-placeholder-count="3">
+                        <div style="background:var(--bg,#F4F6FA);border-radius:11px;padding:11px;"><div style="font-size:16px;font-weight:800;color:{{ k.color }};">{{ k.value }}</div><div style="font-size:11px;color:var(--text2,#6B7280);font-weight:600;margin-top:2px;">{{ k.label }}</div></div>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ m.hasChart }}" hint-placeholder-val="{{ false }}"><div id="{{ m.chartId }}" style="margin-top:13px;min-height:200px;"></div></sc-if>
+                  <sc-if value="{{ m.hasTable }}" hint-placeholder-val="{{ false }}">
+                    <div style="margin-top:13px;border:1px solid var(--border,#EAECEF);border-radius:11px;overflow:hidden;">
+                      <table style="width:100%;border-collapse:collapse;">
+                        <thead><tr style="background:var(--bg,#F4F6FA);"><sc-for list="{{ m.tableHeads }}" as="h" hint-placeholder-count="4"><th style="{{ h.style }}">{{ h.label }}</th></sc-for></tr></thead>
+                        <tbody>
+                          <sc-for list="{{ m.tableRows }}" as="r" hint-placeholder-count="3">
+                            <tr style="border-top:1px solid var(--border,#EAECEF);"><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="4"><td style="{{ c.style }}">{{ c.v }}</td></sc-for></tr>
+                          </sc-for>
+                        </tbody>
+                      </table>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ m.hasList }}" hint-placeholder-val="{{ false }}">
+                    <div style="margin-top:13px;display:flex;flex-direction:column;gap:8px;">
+                      <sc-for list="{{ m.listItems }}" as="li" hint-placeholder-count="3">
+                        <div style="display:flex;align-items:center;gap:11px;background:var(--bg,#F4F6FA);border-radius:11px;padding:9px 12px;"><div style="{{ li.avatarStyle }}">{{ li.initials }}</div><div style="flex:1;min-width:0;"><div style="font-size:13px;font-weight:700;color:var(--text,#1F2937);">{{ li.name }}</div><div style="font-size:11.5px;color:var(--text2,#6B7280);">{{ li.sub }}</div></div><div style="font-size:12.5px;font-weight:800;color:{{ li.metaColor }};">{{ li.meta }}</div></div>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ m.hasActions }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:13px;">
+                      <sc-for list="{{ m.actions }}" as="a" hint-placeholder-count="1"><a href="{{ a.href }}" style="{{ a.style }}"><i class="bi {{ a.icon }}"></i>{{ a.label }}</a></sc-for>
+                    </div>
+                  </sc-if>
+                </div>
+              </div>
+            </sc-for>
+            <sc-if value="{{ typing }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;align-items:flex-end;gap:11px;">
+                <div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#8B5CF6,#6366F1);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-robot" style="color:#fff;font-size:16px;"></i></div>
+                <div style="background:var(--bg,#F4F6FA);border-radius:14px;border-bottom-left-radius:4px;padding:14px 16px;display:flex;gap:5px;">
+                  <span style="width:7px;height:7px;border-radius:50%;background:#8B5CF6;animation:bsmdot 1.2s infinite;"></span>
+                  <span style="width:7px;height:7px;border-radius:50%;background:#8B5CF6;animation:bsmdot 1.2s infinite .2s;"></span>
+                  <span style="width:7px;height:7px;border-radius:50%;background:#8B5CF6;animation:bsmdot 1.2s infinite .4s;"></span>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+          <!-- input -->
+          <div style="border-top:1px solid var(--border,#EAECEF);padding:14px 16px;">
+            <div style="display:flex;align-items:center;gap:10px;background:var(--bg,#F4F6FA);border:1px solid var(--border,#EAECEF);border-radius:14px;padding:8px 8px 8px 14px;">
+              <input value="{{ input }}" onInput="{{ onInput }}" onKeyDown="{{ onKey }}" placeholder="Pregúntame sobre tu negocio…" style="flex:1;border:none;background:transparent;outline:none;font-family:inherit;font-size:13.5px;color:var(--text,#1F2937);" />
+              <button title="Adjuntar" style="width:38px;height:38px;border:none;border-radius:10px;background:transparent;color:var(--text2,#6B7280);cursor:pointer;font-size:17px;"><i class="bi bi-paperclip"></i></button>
+              <button title="Voz" style="width:38px;height:38px;border:none;border-radius:10px;background:transparent;color:var(--text2,#6B7280);cursor:pointer;font-size:17px;"><i class="bi bi-mic"></i></button>
+              <button onClick="{{ sendInput }}" style="width:40px;height:40px;border:none;border-radius:11px;background:linear-gradient(135deg,#8B5CF6,#6366F1);color:#fff;cursor:pointer;font-size:16px;box-shadow:0 6px 14px rgba(139,92,246,.35);"><i class="bi bi-send-fill"></i></button>
+            </div>
+            <div style="font-size:11px;color:var(--text2,#6B7280);text-align:center;margin-top:8px;">El asistente puede cometer errores. Verifica la información importante.</div>
+          </div>
+        </div>
+
+        <!-- PANEL DERECHO -->
+        <div class="bsm-iaright" style="display:flex;flex-direction:column;gap:16px;">
+          <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));padding:16px;">
+            <div style="font-size:13px;font-weight:800;color:var(--text,#1F2937);margin-bottom:12px;"><i class="bi bi-lightbulb" style="color:#F59E0B;"></i> Preguntas sugeridas</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <sc-for list="{{ suggestions }}" as="s" hint-placeholder-count="6">
+                <button onClick="{{ s.go }}" style="text-align:left;display:flex;align-items:center;gap:10px;background:var(--bg,#F4F6FA);border:1px solid var(--border,#EAECEF);border-radius:11px;padding:11px 13px;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--text,#1F2937);" style-hover="border-color:#8B5CF6;"><i class="bi {{ s.icon }}" style="color:#8B5CF6;font-size:15px;flex-shrink:0;"></i><span style="flex:1;">{{ s.text }}</span><i class="bi bi-arrow-right" style="color:var(--text2,#6B7280);font-size:13px;"></i></button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));overflow:hidden;">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border,#EAECEF);"><div style="font-size:13px;font-weight:800;color:var(--text,#1F2937);"><i class="bi bi-clock-history" style="color:#0DCAA8;"></i> Conversaciones</div><button onClick="{{ newChat }}" style="border:none;background:rgba(13,202,168,.12);color:#0DCAA8;font-weight:700;font-size:11.5px;padding:5px 10px;border-radius:8px;cursor:pointer;font-family:inherit;"><i class="bi bi-plus-lg"></i> Nueva</button></div>
+            <div style="padding:8px;">
+              <sc-for list="{{ history }}" as="h" hint-placeholder-count="4">
+                <div style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;cursor:pointer;" style-hover="background:var(--hover,#F4F6FA);"><i class="bi bi-chat-left-text" style="color:var(--text2,#6B7280);font-size:14px;"></i><div style="flex:1;min-width:0;"><div style="font-size:12.5px;font-weight:600;color:var(--text,#1F2937);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ h.title }}</div><div style="font-size:11px;color:var(--text2,#6B7280);">{{ h.date }}</div></div><button title="Eliminar" style="width:26px;height:26px;border:none;border-radius:7px;background:transparent;color:var(--text2,#6B7280);cursor:pointer;font-size:12px;"><i class="bi bi-trash3"></i></button></div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:6px 4px 4px;border-top:1px solid var(--border,#EAECEF);">
+        <div style="font-size:12.5px;color:var(--text2,#6B7280);">© 2014–2026 <strong style="color:var(--text,#1F2937);">Beauty &amp; Spa Manager</strong>. Todos los derechos reservados.</div>
+        <div style="font-size:12.5px;color:var(--text2,#6B7280);">Versión 1.0 · República Dominicana 🇩🇴</div>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<!-- ===== MODAL CONFIGURAR IA ===== -->
+<sc-if value="{{ mConfig }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeModals }}" style="position:fixed;inset:0;z-index:90;background:rgba(8,12,24,.55);display:flex;align-items:center;justify-content:center;padding:20px;font-family:'Plus Jakarta Sans',sans-serif;">
+    <div onClick="{{ stop }}" style="width:540px;max-width:100%;max-height:92vh;overflow-y:auto;background:var(--surface,#fff);border-radius:18px;box-shadow:0 24px 60px rgba(8,12,24,.4);">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border,#EAECEF);position:sticky;top:0;background:var(--surface,#fff);z-index:2;"><div style="display:flex;align-items:center;gap:10px;"><div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#8B5CF6,#6366F1);display:flex;align-items:center;justify-content:center;"><i class="bi bi-robot" style="color:#fff;font-size:16px;"></i></div><div style="font-size:17px;font-weight:800;color:var(--text,#1F2937);">Configurar IA (Groq)</div></div><button onClick="{{ closeModals }}" style="width:32px;height:32px;border:none;border-radius:9px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:15px;"><i class="bi bi-x-lg"></i></button></div>
+      <div style="padding:22px;display:flex;flex-direction:column;gap:14px;">
+        <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">API Key de Groq</label><input type="password" value="gsk_••••••••••••••••••••••••" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:monospace;font-size:13px;outline:none;" /></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Modelo</label><select style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;cursor:pointer;"><option>llama-3.3-70b-versatile</option><option>mixtral-8x7b-32768</option><option>llama-3.1-8b-instant</option></select></div>
+          <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Idioma de respuestas</label><select style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;cursor:pointer;"><option>Español</option><option>English</option></select></div>
+        </div>
+        <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Creatividad (temperatura) · <span style="color:#8B5CF6;">0.4</span></label><input type="range" min="0" max="1" step="0.1" value="0.4" style="margin-top:8px;width:100%;accent-color:#8B5CF6;" /></div>
+        <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Límite de tokens · <span style="color:#8B5CF6;">2,048</span></label><input type="range" min="512" max="8192" step="256" value="2048" style="margin-top:8px;width:100%;accent-color:#8B5CF6;" /></div>
+        <div>
+          <label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Alcance de datos (módulos consultables)</label>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:9px;">
+            <span style="font-size:11.5px;font-weight:700;color:#8B5CF6;background:rgba(139,92,246,.12);padding:6px 11px;border-radius:8px;"><i class="bi bi-check2"></i> Ventas</span>
+            <span style="font-size:11.5px;font-weight:700;color:#8B5CF6;background:rgba(139,92,246,.12);padding:6px 11px;border-radius:8px;"><i class="bi bi-check2"></i> Inventario</span>
+            <span style="font-size:11.5px;font-weight:700;color:#8B5CF6;background:rgba(139,92,246,.12);padding:6px 11px;border-radius:8px;"><i class="bi bi-check2"></i> Clientes</span>
+            <span style="font-size:11.5px;font-weight:700;color:#8B5CF6;background:rgba(139,92,246,.12);padding:6px 11px;border-radius:8px;"><i class="bi bi-check2"></i> Citas</span>
+            <span style="font-size:11.5px;font-weight:700;color:var(--text2,#6B7280);background:var(--bg,#F4F6FA);padding:6px 11px;border-radius:8px;border:1px dashed var(--border,#D7DCE3);">+ Finanzas</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--bg,#F4F6FA);border-radius:11px;padding:12px 14px;"><div><div style="font-size:13px;font-weight:700;color:var(--text,#1F2937);">Memoria / contexto</div><div style="font-size:11.5px;color:var(--text2,#6B7280);">Recordar conversaciones anteriores</div></div><span onClick="{{ toggleMem }}" style="{{ memTrack }}"><span style="{{ memKnob }}"></span></span></div>
+        <div style="display:flex;align-items:flex-start;gap:10px;background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.22);border-radius:11px;padding:12px 14px;"><i class="bi bi-shield-lock" style="color:#3B82F6;font-size:16px;margin-top:1px;"></i><div style="font-size:11.5px;color:var(--text2,#6B7280);line-height:1.5;"><strong style="color:var(--text,#1F2937);">Privacidad:</strong> solo se envían a Groq los datos agregados necesarios para responder (métricas y resúmenes). No se transmiten datos personales sensibles de clientes sin anonimizar.</div></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;padding:16px 22px;border-top:1px solid var(--border,#EAECEF);position:sticky;bottom:0;background:var(--surface,#fff);"><button style="background:var(--bg,#F4F6FA);border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:13px;padding:10px 16px;border-radius:11px;cursor:pointer;font-family:inherit;"><i class="bi bi-plug"></i> Probar conexión</button><button onClick="{{ closeModals }}" style="background:linear-gradient(135deg,#8B5CF6,#6366F1);border:none;color:#fff;font-weight:800;font-size:13px;padding:10px 20px;border-radius:11px;cursor:pointer;font-family:inherit;box-shadow:0 8px 16px rgba(139,92,246,.32);">Guardar</button></div>
+    </div>
+  </div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:920}}">
+class Component extends DCLogic {
+  // ====================================================================
+  // INTEGRACIÓN REAL GROQ – reemplazar simulación
+  // En producción, sustituir _simulateReply() por una llamada real:
+  //
+  //   async function askGroq(messages) {
+  //     const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+  //       method: 'POST',
+  //       headers: {
+  //         'Authorization': 'Bearer ' + GROQ_API_KEY,   // nunca exponer en cliente en prod
+  //         'Content-Type': 'application/json'
+  //       },
+  //       body: JSON.stringify({
+  //         model: 'llama-3.3-70b-versatile',
+  //         messages: [
+  //           { role: 'system', content: 'Eres el asistente de Beauty & Spa Manager...' },
+  //           ...messages
+  //         ],
+  //         temperature: 0.4,
+  //         max_tokens: 2048
+  //       })
+  //     });
+  //     const data = await res.json();
+  //     return data.choices[0].message.content;
+  //   }
+  // ====================================================================
+
+  state = { theme: 'light', sidebarOpen: false, input: '', typing: false, mConfig: false, memory: true,
+    messages: [{ role: 'ai', text: '¡Hola Admin! 👋 Soy tu asistente de Beauty & Spa Manager. Puedo ayudarte a analizar ventas, predecir reabastecimiento, encontrar clientes y mucho más. ¿Qué necesitas?' }] };
+
+  SUGGESTIONS = [
+    { icon: 'bi-graph-up-arrow', text: '¿Cuáles fueron mis ventas de esta semana?', key: 'ventas' },
+    { icon: 'bi-box-seam', text: '¿Qué productos debo reabastecer pronto?', key: 'reabastecer' },
+    { icon: 'bi-person-hearts', text: 'Muéstrame mis 5 clientes más rentables.', key: 'clientesTop' },
+    { icon: 'bi-scissors', text: '¿Cuál es mi servicio más rentable?', key: 'rentable' },
+    { icon: 'bi-people', text: '¿Cómo va la productividad de mis estilistas?', key: 'productividad' },
+    { icon: 'bi-megaphone', text: 'Recomiéndame una promoción para clientes inactivos.', key: 'promo' }
+  ];
+
+  HISTORY = [
+    { title: 'Análisis de ventas de mayo', date: 'Hoy · 09:14' },
+    { title: 'Reabastecimiento de tintes', date: 'Ayer · 16:40' },
+    { title: 'Campaña día de las madres', date: '18/06 · 11:22' },
+    { title: 'Rentabilidad por servicio', date: '15/06 · 14:05' }
+  ];
+
+  INSIGHTS = [
+    { icon: 'bi-graph-up-arrow', color: '#10B981', text: 'Tus ventas de Keratina subieron 24% este mes.' },
+    { icon: 'bi-exclamation-triangle', color: '#EF4444', text: 'El Botox Capilar se agotará en ~5 días al ritmo actual.' },
+    { icon: 'bi-gift', color: '#8B5CF6', text: '18 clientes cumplen años este mes: oportunidad de campaña.' },
+    { icon: 'bi-trophy', color: '#0DCAA8', text: 'Carla Rosario es tu estilista más productiva (86 servicios).' },
+    { icon: 'bi-cash-coin', color: '#F59E0B', text: 'Tu margen en Faciales bajó 8%, revisa el costo de insumos.' }
+  ];
+
+  AVCOLORS = ['#0DCAA8,#00B894', '#8B5CF6,#6366F1', '#3B82F6,#60A5FA', '#F59E0B,#FBBF24', '#10B981,#34D399'];
+
+  // Respuestas mock enlatadas (coherentes con el resto del sistema)
+  CANNED = {
+    ventas: { text: 'Esta semana facturaste RD$306,300, un 18% más que la semana anterior. Tu mejor día fue el sábado con RD$225,500. Aquí el detalle diario:',
+      kpis: [{ value: 'RD$306,300', label: 'Ventas semana', color: '#0DCAA8' }, { value: '+18%', label: 'vs. anterior', color: '#10B981' }, { value: 'Sábado', label: 'Mejor día', color: '#3B82F6' }],
+      chart: 'ventasBar' },
+    reabastecer: { text: 'Detecté 3 productos que se agotarán pronto según tu ritmo de consumo. Te sugiero generar una orden de compra:',
+      table: { heads: ['Producto', 'Stock', 'Días est.', 'Comprar'], rows: [['Botox Capilar 1L', '4 uds', '~5 días', '12 uds'], ['Tinte Castaño', '6 uds', '~3 días', '24 uds'], ['Mascarilla Keratina', '0 uds', 'Agotado', '16 uds']] },
+      actions: [{ label: 'Crear orden de compra', icon: 'bi-cart-plus', href: 'compras.html', color: '#0DCAA8' }] },
+    clientesTop: { text: 'Estos son tus 5 clientes más rentables por gasto acumulado este año:',
+      list: [{ name: 'María Pérez', sub: '8 visitas · Keratina', meta: 'RD$35,000', c: 0 }, { name: 'Julissa Tavárez', sub: '6 visitas · Botox', meta: 'RD$28,400', c: 1 }, { name: 'Carmen Gómez', sub: '5 visitas · Faciales', meta: 'RD$19,750', c: 2 }, { name: 'Rosa Santana', sub: '4 visitas · Pedicure', meta: 'RD$14,200', c: 3 }, { name: 'Laura Reyes', sub: '3 visitas · Tinte', meta: 'RD$9,800', c: 4 }],
+      actions: [{ label: 'Ver CRM completo', icon: 'bi-person-hearts', href: 'clientes.dc.html', color: '#8B5CF6' }] },
+    rentable: { text: 'Considerando el margen real (precio menos costo de insumos del Consumo Interno), tu servicio más rentable es el Manicure Gel con 74% de margen:',
+      table: { heads: ['Servicio', 'Precio', 'Insumos', 'Margen'], rows: [['Manicure Gel', 'RD$1,200', 'RD$312', '74%'], ['Pedicure Spa', 'RD$1,500', 'RD$435', '71%'], ['Facial Hidratante', 'RD$1,800', 'RD$558', '69%'], ['Masaje Relajante', 'RD$2,500', 'RD$850', '66%']] },
+      actions: [{ label: 'Ver reporte de servicios', icon: 'bi-bar-chart', href: 'reportes.dc.html', color: '#0DCAA8' }] },
+    productividad: { text: 'La productividad de tus estilistas esta semana se ve muy bien. Carla lidera con 42 servicios. Aquí la comparativa:',
+      chart: 'prodBar',
+      actions: [{ label: 'Ver comisiones', icon: 'bi-percent', href: 'comisiones.html', color: '#F59E0B' }] },
+    promo: { text: 'Tienes 38 clientes que no visitan hace más de 2 meses. Te recomiendo una promo de reactivación: "20% de descuento en tu próximo servicio + Manicure gratis". Empieza por estos clientes inactivos:',
+      list: [{ name: 'Ana Familia', sub: 'Última visita: 02/05 · Facial', meta: '49 días', c: 0 }, { name: 'Patricia Núñez', sub: 'Última visita: 18/04 · Tinte', meta: '63 días', c: 1 }, { name: 'Sofía Díaz', sub: 'Última visita: 09/04 · Manicure', meta: '72 días', c: 2 }],
+      actions: [{ label: 'Enviar promo por WhatsApp', icon: 'bi-whatsapp', href: 'marketing.html', color: '#25D366' }] },
+    maria: { text: 'Analicé el historial de María Pérez: se hace Keratina cada ~3 meses y la última fue hace 3 meses — ¡ya le toca! También suele combinar con Manicure Gel. Le recomendaría: Keratina + Tratamiento de hidratación.',
+      actions: [{ label: 'Agendar cita', icon: 'bi-calendar-plus', href: 'agenda.html', color: '#0DCAA8' }] },
+    resumen: { text: 'Aquí tu resumen ejecutivo de hoy, lunes 20 de junio:',
+      kpis: [{ value: '24 citas', label: '18 confirmadas', color: '#0DCAA8' }, { value: 'RD$48,988', label: 'Ventas de hoy', color: '#3B82F6' }, { value: 'RD$12,400', label: 'En caja', color: '#10B981' }],
+      list: [{ name: '2 alertas de stock bajo', sub: 'Botox Capilar · Tinte Castaño', meta: 'Revisar', c: 3 }, { name: '1 cumpleaños hoy', sub: 'Carmen Gómez 🎂', meta: 'Saludar', c: 1 }],
+      actions: [{ label: 'Ir al Dashboard', icon: 'bi-grid-1x2', href: 'dashboard.dc.html', color: '#3B82F6' }] },
+    reservas: { text: 'El mismo motor de IA puede atender reservas de tus clientes por WhatsApp 24/7: confirma disponibilidad, agenda la cita y la registra automáticamente en tu agenda. Está disponible desde el Portal de Clientes.',
+      actions: [{ label: 'Ver Portal de Clientes', icon: 'bi-phone', href: 'portal-cliente.dc.html', color: '#8B5CF6' }] },
+    fallback: { text: 'Buena pregunta. Puedo analizar ventas, inventario, clientes, citas y finanzas de tu negocio. Prueba con una de las preguntas sugeridas del panel derecho, o pregúntame algo como "¿cómo van mis ventas?" o "¿qué debo reabastecer?".' }
+  };
+
+  componentDidMount() { try { const t = localStorage.getItem('bsm-theme'); if (t === 'dark' || t === 'light') this.setState({ theme: t }); } catch (e) {} this._rendered = new Set(); this._instances = {}; this._waitApex(); }
+  componentWillUnmount() { if (this._t) clearTimeout(this._t); if (this._typer) clearTimeout(this._typer); this._destroyAll(); }
+  componentDidUpdate(_, prev) {
+    if (prev && prev.theme !== this.state.theme) { try { localStorage.setItem('bsm-theme', this.state.theme); } catch (e) {} this._destroyAll(); this._rendered = new Set(); }
+    this._renderCharts();
+    this._scroll();
+  }
+
+  _waitApex() { if (window.ApexCharts) { this._renderCharts(); return; } this._t = setTimeout(() => this._waitApex(), 120); }
+  _destroyAll() { Object.values(this._instances || {}).forEach(c => { try { c.destroy(); } catch (e) {} }); this._instances = {}; }
+  _scroll() { if (this._msgEl) { try { this._msgEl.scrollTop = this._msgEl.scrollHeight; } catch (e) {} } }
+
+  _chartOpts(kind) {
+    const dark = this.state.theme === 'dark';
+    const txt = dark ? '#94A3B8' : '#6B7280'; const grid = dark ? '#243049' : '#EEF1F5'; const tip = dark ? 'dark' : 'light'; const font = "'Plus Jakarta Sans', sans-serif";
+    if (kind === 'ventasBar') return { chart: { height: 200, type: 'bar', fontFamily: font, foreColor: txt, toolbar: { show: false }, sparkline: { enabled: false } }, series: [{ name: 'Ventas', data: [143, 115, 161, 147, 194, 226, 162] }], colors: ['#0DCAA8'], plotOptions: { bar: { columnWidth: '52%', borderRadius: 5 } }, dataLabels: { enabled: false }, xaxis: { categories: ['L', 'M', 'M', 'J', 'V', 'S', 'D'], axisBorder: { show: false }, axisTicks: { show: false } }, yaxis: { labels: { formatter: v => 'RD$' + v + 'k' } }, grid: { borderColor: grid, strokeDashArray: 4 }, tooltip: { theme: tip, y: { formatter: v => 'RD$' + v + ',000' } } };
+    if (kind === 'prodBar') return { chart: { height: 200, type: 'bar', fontFamily: font, foreColor: txt, toolbar: { show: false } }, series: [{ name: 'Servicios', data: [42, 38, 31, 27, 19] }], plotOptions: { bar: { horizontal: true, borderRadius: 5, barHeight: '60%', distributed: true } }, colors: ['#0DCAA8', '#3B82F6', '#8B5CF6', '#F59E0B', '#EF4444'], dataLabels: { enabled: true, style: { fontWeight: 700, colors: ['#fff'] } }, xaxis: { categories: ['Carla R.', 'Yochi M.', 'Andrea P.', 'Massiel D.', 'Pamela G.'], axisBorder: { show: false }, axisTicks: { show: false } }, grid: { borderColor: grid, strokeDashArray: 4 }, legend: { show: false }, tooltip: { theme: tip } };
+    return null;
+  }
+  _renderCharts() {
+    if (!window.ApexCharts) return;
+    (this._chartList || []).forEach(c => {
+      if (this._rendered.has(c.id)) return;
+      const el = document.getElementById(c.id); if (!el) return;
+      const opts = this._chartOpts(c.kind); if (!opts) return;
+      const inst = new ApexCharts(el, opts); inst.render();
+      this._instances[c.id] = inst; this._rendered.add(c.id);
+    });
+  }
+
+  _route(text) {
+    const q = text.toLowerCase();
+    if (q.indexOf('inactiv') >= 0 || q.indexOf('promo') >= 0) return 'promo';
+    if (q.indexOf('reabastec') >= 0 || q.indexOf('agot') >= 0 || q.indexOf('stock') >= 0 || q.indexOf('comprar') >= 0) return 'reabastecer';
+    if (q.indexOf('rentable') >= 0 && q.indexOf('client') < 0) return 'rentable';
+    if (q.indexOf('client') >= 0) return 'clientesTop';
+    if (q.indexOf('productiv') >= 0 || q.indexOf('estilist') >= 0) return 'productividad';
+    if (q.indexOf('venta') >= 0) return 'ventas';
+    if (q.indexOf('maría') >= 0 || q.indexOf('maria') >= 0 || q.indexOf('recomend') >= 0) return 'maria';
+    if (q.indexOf('resumen') >= 0 || q.indexOf('día') >= 0 || q.indexOf('hoy') >= 0 || q.indexOf('cumple') >= 0) return 'resumen';
+    if (q.indexOf('reserv') >= 0 || q.indexOf('whatsapp') >= 0 || q.indexOf('portal') >= 0) return 'reservas';
+    if (q.indexOf('venta') >= 0) return 'ventas';
+    return 'fallback';
+  }
+
+  _ask(key, userText) {
+    const canned = this.CANNED[key] || this.CANNED.fallback;
+    const userMsg = { role: 'user', text: userText };
+    this.setState(s => ({ messages: s.messages.concat([userMsg]), typing: true, input: '' }));
+    if (this._typer) clearTimeout(this._typer);
+    this._typer = setTimeout(() => {
+      const ai = Object.assign({ role: 'ai' }, canned);
+      this.setState(s => ({ messages: s.messages.concat([ai]), typing: false }));
+    }, 1000);
+  }
+
+  _stop(e) { if (e && e.stopPropagation) e.stopPropagation(); }
+
+  renderVals() {
+    const dark = this.state.theme === 'dark';
+    const light = "--bg:#F4F6FA;--surface:#FFFFFF;--text:#1F2937;--text2:#6B7280;--border:#EAECEF;--hover:#F4F6FA;--sidebar:#16213E;--sb-text:#AEB8CC;--sb-hover:#22315A;--topbar:#FFFFFF;--shadow:0 1px 3px rgba(16,24,40,.07),0 1px 2px rgba(16,24,40,.04);";
+    const dk = "--bg:#0B1220;--surface:#16213E;--text:#F1F5F9;--text2:#94A3B8;--border:#243049;--hover:#1E2A45;--sidebar:#0E1830;--sb-text:#AEB8CC;--sb-hover:#1E2A45;--topbar:#16213E;--shadow:0 1px 3px rgba(0,0,0,.35);";
+
+    this._chartList = [];
+    const messages = this.state.messages.map((m, idx) => {
+      const isAI = m.role === 'ai';
+      const rowStyle = { display: 'flex', gap: '11px', alignItems: 'flex-start', justifyContent: isAI ? 'flex-start' : 'flex-end' };
+      const bubbleStyle = isAI
+        ? { maxWidth: '82%', background: 'var(--bg,#F4F6FA)', borderRadius: '14px', borderTopLeftRadius: '4px', padding: '14px 16px' }
+        : { maxWidth: '78%', background: 'linear-gradient(135deg,#8B5CF6,#6366F1)', borderRadius: '14px', borderBottomRightRadius: '4px', padding: '12px 15px', boxShadow: '0 6px 14px rgba(139,92,246,.28)' };
+      const textStyle = { fontSize: '13.5px', lineHeight: '1.6', fontWeight: isAI ? 500 : 600, color: isAI ? 'var(--text,#1F2937)' : '#fff' };
+
+      let chartId = null, hasChart = false;
+      if (m.chart) { hasChart = true; chartId = 'aichart-' + idx; this._chartList.push({ id: chartId, kind: m.chart }); }
+
+      const kpis = (m.kpis || []).map(k => ({ value: k.value, label: k.label, color: k.color }));
+      const tableHeads = m.table ? m.table.heads.map((h, i) => ({ label: h, style: 'padding:9px 12px;font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);text-align:' + (i === 0 ? 'left' : 'right') + ';' })) : [];
+      const tableRows = m.table ? m.table.rows.map(cells => ({ cells: cells.map((v, i) => ({ v, style: 'padding:9px 12px;font-size:12.5px;font-weight:' + (i === 0 ? 700 : (i === cells.length - 1 ? 800 : 600)) + ';color:' + (i === 0 ? 'var(--text,#1F2937)' : (i === cells.length - 1 ? '#0DCAA8' : 'var(--text2,#6B7280)')) + ';text-align:' + (i === 0 ? 'left' : 'right') + ';' })) })) : [];
+      const listItems = (m.list || []).map(li => ({ name: li.name, sub: li.sub, meta: li.meta, initials: li.name.split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase(), metaColor: li.metaColor || '#0DCAA8',
+        avatarStyle: { width: '34px', height: '34px', borderRadius: '50%', flexShrink: 0, background: 'linear-gradient(135deg,' + this.AVCOLORS[(li.c || 0) % this.AVCOLORS.length] + ')', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '11.5px' } }));
+      const actions = (m.actions || []).map(a => ({ label: a.label, icon: a.icon, href: a.href, style: { display: 'inline-flex', alignItems: 'center', gap: '7px', textDecoration: 'none', fontWeight: 700, fontSize: '12.5px', padding: '9px 14px', borderRadius: '10px', color: '#fff', background: a.color, boxShadow: '0 6px 13px ' + a.color + '4D' } }));
+
+      return { isAI, rowStyle, bubbleStyle, textStyle, hasText: !!m.text, text: m.text || '',
+        hasKpis: kpis.length > 0, kpis, hasChart, chartId,
+        hasTable: !!m.table, tableHeads, tableRows,
+        hasList: listItems.length > 0, listItems,
+        hasActions: actions.length > 0, actions };
+    });
+
+    const suggestions = this.SUGGESTIONS.map(s => ({ icon: s.icon, text: s.text, go: () => this._ask(s.key, s.text) }));
+    const insights = this.INSIGHTS.map(i => ({ icon: i.icon, color: i.color, text: i.text, iconStyle: { width: '36px', height: '36px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '17px', color: i.color, background: i.color + '22' } }));
+
+    const memOn = this.state.memory;
+
+    return {
+      themeStyle: dark ? dk : light,
+      themeIcon: dark ? 'bi-sun-fill' : 'bi-moon-stars',
+      toggleTheme: () => this.setState(s => ({ theme: s.theme === 'dark' ? 'light' : 'dark' })),
+      toggleFs: () => { try { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); } catch (e) {} },
+      sidebarOpen: this.state.sidebarOpen, backdropCls: this.state.sidebarOpen ? 'open' : '',
+      toggleSidebar: () => this.setState(s => ({ sidebarOpen: !s.sidebarOpen })),
+
+      messages, suggestions, insights, history: this.HISTORY,
+      typing: this.state.typing,
+      msgRef: (el) => { this._msgEl = el; },
+      input: this.state.input,
+      onInput: (e) => this.setState({ input: e.target.value }),
+      onKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); const v = this.state.input.trim(); if (v) this._ask(this._route(v), v); } },
+      sendInput: () => { const v = this.state.input.trim(); if (v) this._ask(this._route(v), v); },
+      newChat: () => this.setState({ messages: [{ role: 'ai', text: '¡Hola de nuevo! ¿En qué puedo ayudarte ahora?' }], input: '' }),
+
+      mConfig: this.state.mConfig,
+      openConfig: () => this.setState({ mConfig: true }), closeModals: () => this.setState({ mConfig: false }), stop: (e) => this._stop(e),
+      toggleMem: () => this.setState(s => ({ memory: !s.memory })),
+      memTrack: { width: '42px', height: '24px', borderRadius: '13px', cursor: 'pointer', flexShrink: 0, position: 'relative', background: memOn ? '#8B5CF6' : 'var(--border,#CBD2DB)', display: 'inline-block' },
+      memKnob: { position: 'absolute', top: '3px', left: memOn ? '21px' : '3px', width: '18px', height: '18px', borderRadius: '50%', background: '#fff', boxShadow: '0 1px 3px rgba(0,0,0,.25)' }
+    };
+  }
+}
+</script>
+</body>
+</html>

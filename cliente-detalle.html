@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<script src="https://cdn.jsdelivr.net/npm/apexcharts@3.49.1/dist/apexcharts.min.js"></script>
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  ::-webkit-scrollbar{width:9px;height:9px;}
+  ::-webkit-scrollbar-thumb{background:rgba(120,130,150,.4);border-radius:8px;}
+  ::-webkit-scrollbar-track{background:transparent;}
+  .bsm-backdrop{display:none;}
+  @media (max-width:980px){ .bsm-detail-cols{flex-direction:column !important;} .bsm-col{width:100% !important;} }
+  @media (max-width:860px){ .bsm-backdrop.open{display:block;position:fixed;inset:0;background:rgba(8,12,24,.45);z-index:55;} }
+  @media (max-width:720px){ .bsm-profile{flex-direction:column !important;align-items:flex-start !important;} .bsm-gallery{grid-template-columns:1fr !important;} .bsm-tablewrap{overflow-x:auto !important;} }
+</style>
+</helmet>
+
+<div style="{{ themeStyle }}">
+<div style="height:100vh;display:flex;background:var(--bg,#F4F6FA);font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--text,#1F2937);overflow:hidden;">
+
+  <div class="bsm-backdrop {{ backdropCls }}" onClick="{{ toggleSidebar }}"></div>
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="bsm-sidebar {{ backdropCls }}" style="width:264px;flex-shrink:0;height:100vh;position:sticky;top:0;background:var(--sidebar,#16213E);display:flex;flex-direction:column;overflow:hidden;">
+    <div style="display:flex;align-items:center;gap:12px;padding:20px 20px 16px;">
+      <div style="width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#0DCAA8,#00B894);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(13,202,168,.4);"><i class="bi bi-flower1" style="color:#fff;font-size:22px;"></i></div>
+      <div style="line-height:1.1;"><div style="color:#fff;font-weight:800;font-size:16px;letter-spacing:-.3px;">Beauty &amp; Spa</div><div style="color:#0DCAA8;font-weight:700;font-size:12px;letter-spacing:1.5px;">MANAGER</div></div>
+    </div>
+    <nav style="flex:1;overflow-y:auto;padding:4px 12px 24px;">
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">PRINCIPAL</div>
+      <a href="dashboard.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-grid-1x2-fill" style="width:20px;text-align:center;font-size:16px;"></i>Dashboard</a>
+      <a href="agenda.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-calendar2-week" style="width:20px;text-align:center;font-size:16px;"></i>Agenda y Citas</a>
+      <a href="pos.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-bag-check" style="width:20px;text-align:center;font-size:16px;"></i>POS / Punto de Venta</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">INVENTARIO</div>
+      <a href="inventario.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-box-seam" style="width:20px;text-align:center;font-size:16px;"></i>Productos</a>
+      <a href="categorias.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-tags" style="width:20px;text-align:center;font-size:16px;"></i>Categorías</a>
+      <a href="consumo-interno.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-arrow-left-right" style="width:20px;text-align:center;font-size:16px;"></i>Consumo Interno</a>
+      <a href="compras.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-cart-plus" style="width:20px;text-align:center;font-size:16px;"></i>Compras</a>
+      <a href="proveedores.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-truck" style="width:20px;text-align:center;font-size:16px;"></i>Proveedores</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">VENTAS</div>
+      <a href="facturacion.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-receipt" style="width:20px;text-align:center;font-size:16px;"></i>Facturación</a>
+      <a href="facturacion-electronica.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-file-earmark-text" style="width:20px;text-align:center;font-size:16px;"></i>Facturación Electrónica</a>
+      <a href="membresias.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-card-checklist" style="width:20px;text-align:center;font-size:16px;"></i>Membresías y Paquetes</a>
+      <a href="puntos.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-star" style="width:20px;text-align:center;font-size:16px;"></i>Programa de Puntos</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">FINANZAS</div>
+      <a href="caja.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-cash-coin" style="width:20px;text-align:center;font-size:16px;"></i>Caja y Tesorería</a>
+      <a href="gastos.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-wallet2" style="width:20px;text-align:center;font-size:16px;"></i>Gastos Operativos</a>
+      <a href="cuentas-cobrar.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-arrow-down-circle" style="width:20px;text-align:center;font-size:16px;"></i>Cuentas por Cobrar</a>
+      <a href="cuentas-pagar.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-arrow-up-circle" style="width:20px;text-align:center;font-size:16px;"></i>Cuentas por Pagar</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">PERSONAL</div>
+      <a href="empleados.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-people" style="width:20px;text-align:center;font-size:16px;"></i>Empleados</a>
+      <a href="comisiones.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-percent" style="width:20px;text-align:center;font-size:16px;"></i>Comisiones</a>
+      <a href="nomina.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-cash-stack" style="width:20px;text-align:center;font-size:16px;"></i>Nómina</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">CRM Y MARKETING</div>
+      <a href="clientes.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px 10px 9px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:700;color:#fff;background:rgba(13,202,168,.16);border-left:3px solid #0DCAA8;"><i class="bi bi-person-hearts" style="width:20px;text-align:center;font-size:16px;color:#0DCAA8;"></i>Clientes</a>
+      <a href="marketing.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-megaphone" style="width:20px;text-align:center;font-size:16px;"></i>Marketing</a>
+      <a href="galeria.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-images" style="width:20px;text-align:center;font-size:16px;"></i>Galería Antes/Después</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">REPORTES</div>
+      <a href="reportes.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-bar-chart" style="width:20px;text-align:center;font-size:16px;"></i>Reportes</a>
+      <a href="asistente-ia.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-robot" style="width:20px;text-align:center;font-size:16px;"></i>Asistente IA</a>
+      <div style="padding:16px 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:#5B6B8C;">CONFIGURACIÓN</div>
+      <a href="sucursales.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-shop" style="width:20px;text-align:center;font-size:16px;"></i>Sucursales</a>
+      <a href="roles.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-shield-lock" style="width:20px;text-align:center;font-size:16px;"></i>Roles y Permisos</a>
+      <a href="configuracion.html" style="display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--sb-text,#AEB8CC);" style-hover="background:var(--sb-hover,#22315A);color:#fff;"><i class="bi bi-gear" style="width:20px;text-align:center;font-size:16px;"></i>Configuración</a>
+    </nav>
+  </aside>
+
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0;">
+    <!-- ============ NAVBAR ============ -->
+    <header style="height:66px;flex-shrink:0;position:sticky;top:0;z-index:30;background:var(--topbar,#FFFFFF);border-bottom:1px solid var(--border,#EAECEF);display:flex;align-items:center;gap:14px;padding:0 20px;">
+      <button class="bsm-burger" onClick="{{ toggleSidebar }}" style="display:none;align-items:center;justify-content:center;width:40px;height:40px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:18px;"><i class="bi bi-list"></i></button>
+      <div class="bsm-search" style="display:flex;align-items:center;gap:10px;background:var(--hover,#F4F6FA);border:1px solid var(--border,#EAECEF);border-radius:11px;padding:9px 14px;width:320px;max-width:34vw;">
+        <i class="bi bi-search" style="color:var(--text2,#6B7280);font-size:15px;"></i>
+        <input placeholder="Buscar servicios, clientes, productos…" style="border:none;background:transparent;outline:none;width:100%;font-family:inherit;font-size:13.5px;color:var(--text,#1F2937);" />
+      </div>
+      <div style="flex:1;"></div>
+      <a href="pos.html" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#0DCAA8,#00B894);color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;padding:10px 16px;border-radius:11px;box-shadow:0 8px 16px rgba(13,202,168,.32);"><i class="bi bi-bag-check-fill"></i>POS</a>
+      <button class="bsm-hide-sm" style="display:inline-flex;align-items:center;gap:7px;background:transparent;border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:13.5px;padding:9px 14px;border-radius:11px;cursor:pointer;font-family:inherit;" style-hover="border-color:#0DCAA8;color:#0DCAA8;"><i class="bi bi-plus-lg"></i>Agregar</button>
+      <select class="bsm-hide-sm" style="border:1px solid var(--border,#EAECEF);background:var(--surface,#fff);color:var(--text,#1F2937);border-radius:11px;padding:9px 12px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;"><option>Sucursal Naco</option><option>Sucursal Piantini</option><option>Sucursal Santiago</option></select>
+      <button style="position:relative;width:40px;height:40px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:17px;"><i class="bi bi-bell"></i><span style="position:absolute;top:6px;right:6px;min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:#EF4444;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;">5</span></button>
+      <button class="bsm-hide-sm" style="position:relative;width:40px;height:40px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:17px;"><i class="bi bi-chat-dots"></i><span style="position:absolute;top:6px;right:6px;min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:#3B82F6;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;">3</span></button>
+      <button onClick="{{ toggleTheme }}" style="width:40px;height:40px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:17px;"><i class="bi {{ themeIcon }}"></i></button>
+      <button class="bsm-hide-sm" onClick="{{ toggleFs }}" style="width:40px;height:40px;border:none;border-radius:10px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:16px;"><i class="bi bi-arrows-fullscreen"></i></button>
+      <div style="width:1px;height:30px;background:var(--border,#EAECEF);"></div>
+      <div style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+        <div style="width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#8B5CF6,#6366F1);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;">AD</div>
+        <div class="bsm-hide-sm" style="line-height:1.2;"><div style="font-weight:700;font-size:13.5px;color:var(--text,#1F2937);">Admin</div><div style="font-size:11.5px;color:var(--text2,#6B7280);">Gerente</div></div>
+        <i class="bi bi-chevron-down bsm-hide-sm" style="color:var(--text2,#6B7280);font-size:12px;"></i>
+      </div>
+    </header>
+
+    <main style="flex:1;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:18px;min-height:0;">
+
+      <!-- breadcrumb -->
+      <div style="font-size:12px;color:var(--text2,#6B7280);font-weight:600;"><a href="dashboard.html" style="color:var(--text2,#6B7280);text-decoration:none;">Inicio</a> <span style="opacity:.5;">/</span> <a href="clientes.html" style="color:var(--text2,#6B7280);text-decoration:none;">Clientes</a> <span style="opacity:.5;">/</span> <span style="color:#0DCAA8;">María Pérez</span></div>
+
+      <!-- ===== TARJETA DE PERFIL ===== -->
+      <div class="bsm-profile" style="display:flex;align-items:center;gap:22px;background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:18px;padding:22px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));flex-wrap:wrap;">
+        <div style="width:88px;height:88px;border-radius:24px;background:linear-gradient(135deg,#0DCAA8,#00B894);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:30px;box-shadow:0 12px 24px rgba(13,202,168,.35);flex-shrink:0;">MP</div>
+        <div style="flex:1;min-width:220px;">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h1 style="margin:0;font-size:23px;font-weight:800;color:var(--text,#1F2937);">María Pérez</h1>
+            <span style="font-size:11px;font-weight:800;color:#CA8A04;background:rgba(202,138,4,.14);padding:4px 11px;border-radius:8px;">★ VIP</span>
+            <span style="font-size:11px;font-weight:700;color:#8B5CF6;background:rgba(139,92,246,.13);padding:4px 11px;border-radius:8px;">Premium</span>
+          </div>
+          <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:11px;font-size:12.5px;color:var(--text2,#6B7280);font-weight:600;">
+            <span><i class="bi bi-telephone" style="color:#0DCAA8;"></i> 809-555-1234</span>
+            <span><i class="bi bi-envelope" style="color:#0DCAA8;"></i> maria.perez@correo.com</span>
+            <span><i class="bi bi-gift" style="color:#0DCAA8;"></i> 14 de marzo</span>
+            <span><i class="bi bi-calendar-check" style="color:#0DCAA8;"></i> Cliente desde Ene 2024</span>
+            <span><i class="bi bi-shop" style="color:#0DCAA8;"></i> Sucursal Naco</span>
+            <span><i class="bi bi-person-badge" style="color:#0DCAA8;"></i> Estilista: Carla Reyes</span>
+          </div>
+          <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:15px;">
+            <a href="agenda.html" style="display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#0DCAA8,#00B894);color:#fff;text-decoration:none;font-weight:700;font-size:12.5px;padding:9px 14px;border-radius:10px;box-shadow:0 6px 14px rgba(13,202,168,.3);"><i class="bi bi-calendar-plus"></i>Agendar Cita</a>
+            <a href="pos.html" style="display:inline-flex;align-items:center;gap:7px;background:var(--bg,#F4F6FA);border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);text-decoration:none;font-weight:700;font-size:12.5px;padding:9px 14px;border-radius:10px;"><i class="bi bi-bag-plus"></i>Nueva Venta</a>
+            <a href="https://wa.me/18095551234" target="_blank" style="display:inline-flex;align-items:center;gap:7px;background:rgba(16,185,129,.12);color:#10B981;text-decoration:none;font-weight:700;font-size:12.5px;padding:9px 14px;border-radius:10px;"><i class="bi bi-whatsapp"></i>WhatsApp</a>
+            <button style="display:inline-flex;align-items:center;gap:7px;background:var(--bg,#F4F6FA);border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:12.5px;padding:9px 14px;border-radius:10px;cursor:pointer;font-family:inherit;"><i class="bi bi-pencil"></i>Editar</button>
+          </div>
+        </div>
+        <!-- mini KPIs -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;min-width:260px;">
+          <div style="background:var(--bg,#F4F6FA);border-radius:13px;padding:13px 15px;"><div style="font-size:11.5px;color:var(--text2,#6B7280);font-weight:600;">Total Gastado</div><div style="font-size:19px;font-weight:800;color:#0DCAA8;margin-top:2px;">RD$35,000</div></div>
+          <div style="background:var(--bg,#F4F6FA);border-radius:13px;padding:13px 15px;"><div style="font-size:11.5px;color:var(--text2,#6B7280);font-weight:600;">Visitas</div><div style="font-size:19px;font-weight:800;color:var(--text,#1F2937);margin-top:2px;">8</div></div>
+          <div style="background:var(--bg,#F4F6FA);border-radius:13px;padding:13px 15px;"><div style="font-size:11.5px;color:var(--text2,#6B7280);font-weight:600;">Puntos</div><div style="font-size:19px;font-weight:800;color:#8B5CF6;margin-top:2px;">148</div></div>
+          <div style="background:var(--bg,#F4F6FA);border-radius:13px;padding:13px 15px;"><div style="font-size:11.5px;color:var(--text2,#6B7280);font-weight:600;">Ticket Prom.</div><div style="font-size:19px;font-weight:800;color:var(--text,#1F2937);margin-top:2px;">RD$4,375</div></div>
+        </div>
+      </div>
+
+      <!-- ===== TABS + CONTENIDO + SEGUIMIENTO ===== -->
+      <div class="bsm-detail-cols" style="display:flex;gap:18px;">
+
+        <!-- columna principal -->
+        <div class="bsm-col" style="flex:1;min-width:0;display:flex;flex-direction:column;gap:16px;">
+
+          <!-- tab bar -->
+          <div style="display:flex;gap:5px;background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:13px;padding:6px;overflow-x:auto;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));">
+            <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6">
+              <button onClick="{{ t.onClick }}" style="{{ t.style }}"><i class="bi {{ t.icon }}"></i><span>{{ t.label }}</span></button>
+            </sc-for>
+          </div>
+
+          <!-- TAB: RESUMEN (display-toggled so the chart div never unmounts) -->
+          <div style="{{ resumenStyle }}">
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div style="display:flex;gap:16px;flex-wrap:wrap;">
+                <div style="flex:1;min-width:240px;background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;padding:18px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));">
+                  <div style="font-size:15px;font-weight:800;color:var(--text,#1F2937);margin-bottom:12px;">Servicios más frecuentes</div>
+                  <div style="display:flex;flex-direction:column;gap:10px;">
+                    <sc-for list="{{ freqServices }}" as="f" hint-placeholder-count="3">
+                      <div style="display:flex;align-items:center;gap:11px;">
+                        <div style="width:34px;height:34px;border-radius:10px;background:{{ f.tint }};color:{{ f.color }};display:flex;align-items:center;justify-content:center;font-size:15px;"><i class="bi {{ f.icon }}"></i></div>
+                        <div style="flex:1;font-size:13.5px;font-weight:700;color:var(--text,#1F2937);">{{ f.name }}</div>
+                        <span style="font-size:12px;font-weight:800;color:{{ f.color }};background:{{ f.tint }};padding:3px 10px;border-radius:8px;">×{{ f.count }}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+                <div style="flex:1;min-width:240px;background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;padding:18px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));">
+                  <div style="font-size:15px;font-weight:800;color:var(--text,#1F2937);margin-bottom:6px;">Gasto por mes</div>
+                  <div id="bsm-spend-chart" style="min-height:210px;"></div>
+                </div>
+              </div>
+              <div style="display:flex;gap:16px;flex-wrap:wrap;">
+                <div style="flex:1;min-width:240px;background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;padding:18px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));">
+                  <div style="font-size:15px;font-weight:800;color:var(--text,#1F2937);margin-bottom:12px;">Preferencias y notas</div>
+                  <div style="font-size:12.5px;color:var(--text2,#6B7280);line-height:1.7;">
+                    <div><strong style="color:var(--text,#1F2937);">Tratamientos favoritos:</strong> Manicure Gel, Keratina, Facial Hidratante</div>
+                    <div style="margin-top:6px;"><strong style="color:#EF4444;">Alergias:</strong> Sensible a tintes con amoníaco</div>
+                    <div style="margin-top:6px;"><strong style="color:var(--text,#1F2937);">Notas del estilista:</strong> Prefiere tonos cálidos, agendar siempre con Carla.</div>
+                  </div>
+                </div>
+                <div style="flex:1;min-width:240px;background:linear-gradient(135deg,rgba(13,202,168,.1),rgba(13,202,168,.02));border:1px solid rgba(13,202,168,.3);border-radius:16px;padding:18px;">
+                  <div style="font-size:12px;font-weight:700;color:#0DCAA8;text-transform:uppercase;letter-spacing:.5px;">Próxima cita</div>
+                  <div style="font-size:18px;font-weight:800;color:var(--text,#1F2937);margin-top:8px;">Sáb 28 Jun · 10:00 AM</div>
+                  <div style="font-size:13px;color:var(--text2,#6B7280);font-weight:600;margin-top:4px;">Manicure Gel + Pedicure Spa</div>
+                  <div style="font-size:12.5px;color:var(--text2,#6B7280);margin-top:8px;"><i class="bi bi-person-badge" style="color:#0DCAA8;"></i> Carla Reyes · Sucursal Naco</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: HISTORIAL SERVICIOS -->
+          <sc-if value="{{ isServicios }}" hint-placeholder-val="{{ false }}">
+            <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));overflow:hidden;">
+              <div class="bsm-tablewrap" style="overflow-x:auto;">
+                <table style="width:100%;border-collapse:collapse;min-width:640px;">
+                  <thead><tr style="background:var(--bg,#F4F6FA);">
+                    <th style="padding:12px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text2,#6B7280);">Fecha</th>
+                    <th style="padding:12px 12px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text2,#6B7280);">Servicio</th>
+                    <th style="padding:12px 12px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text2,#6B7280);">Estilista</th>
+                    <th style="padding:12px 12px;text-align:center;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text2,#6B7280);">Duración</th>
+                    <th style="padding:12px 12px;text-align:right;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text2,#6B7280);">Monto</th>
+                    <th style="padding:12px 16px;text-align:center;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text2,#6B7280);">Estado</th>
+                  </tr></thead>
+                  <tbody>
+                    <sc-for list="{{ serviceHistory }}" as="s" hint-placeholder-count="5">
+                      <tr style="border-top:1px solid var(--border,#EAECEF);" style-hover="background:var(--hover,#F4F6FA);">
+                        <td style="padding:12px 16px;font-size:13px;color:var(--text2,#6B7280);font-weight:600;">{{ s.date }}</td>
+                        <td style="padding:12px 12px;font-size:13.5px;font-weight:700;color:var(--text,#1F2937);">{{ s.service }}</td>
+                        <td style="padding:12px 12px;font-size:13px;color:var(--text2,#6B7280);">{{ s.stylist }}</td>
+                        <td style="padding:12px 12px;text-align:center;font-size:13px;color:var(--text2,#6B7280);">{{ s.duration }}</td>
+                        <td style="padding:12px 12px;text-align:right;font-weight:800;font-size:13.5px;color:var(--text,#1F2937);">{{ s.amount }}</td>
+                        <td style="padding:12px 16px;text-align:center;"><span style="font-size:11px;font-weight:700;color:#10B981;background:rgba(16,185,129,.13);padding:3px 10px;border-radius:8px;">Completado</span></td>
+                      </tr>
+                    </sc-for>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- TAB: HISTORIAL COMPRAS -->
+          <sc-if value="{{ isCompras }}" hint-placeholder-val="{{ false }}">
+            <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));overflow:hidden;">
+              <div class="bsm-tablewrap" style="overflow-x:auto;">
+                <table style="width:100%;border-collapse:collapse;min-width:640px;">
+                  <thead><tr style="background:var(--bg,#F4F6FA);">
+                    <th style="padding:12px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text2,#6B7280);">Fecha</th>
+                    <th style="padding:12px 12px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text2,#6B7280);">Factura (NCF)</th>
+                    <th style="padding:12px 12px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text2,#6B7280);">Productos</th>
+                    <th style="padding:12px 12px;text-align:right;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text2,#6B7280);">Monto</th>
+                    <th style="padding:12px 12px;text-align:center;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text2,#6B7280);">Método</th>
+                    <th style="padding:12px 16px;text-align:center;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text2,#6B7280);">Factura</th>
+                  </tr></thead>
+                  <tbody>
+                    <sc-for list="{{ purchaseHistory }}" as="p" hint-placeholder-count="3">
+                      <tr style="border-top:1px solid var(--border,#EAECEF);" style-hover="background:var(--hover,#F4F6FA);">
+                        <td style="padding:12px 16px;font-size:13px;color:var(--text2,#6B7280);font-weight:600;">{{ p.date }}</td>
+                        <td style="padding:12px 12px;font-size:12.5px;font-weight:700;color:#0DCAA8;">{{ p.ncf }}</td>
+                        <td style="padding:12px 12px;font-size:13px;color:var(--text,#1F2937);">{{ p.products }}</td>
+                        <td style="padding:12px 12px;text-align:right;font-weight:800;font-size:13.5px;color:var(--text,#1F2937);">{{ p.amount }}</td>
+                        <td style="padding:12px 12px;text-align:center;font-size:12.5px;color:var(--text2,#6B7280);font-weight:600;">{{ p.method }}</td>
+                        <td style="padding:12px 16px;text-align:center;"><button style="border:none;background:rgba(13,202,168,.12);color:#0DCAA8;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;"><i class="bi bi-receipt"></i> Ver</button></td>
+                      </tr>
+                    </sc-for>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- TAB: GALERÍA ANTES Y DESPUÉS -->
+          <sc-if value="{{ isGaleria }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <div style="font-size:15px;font-weight:800;color:var(--text,#1F2937);">Galería Antes y Después</div>
+                <button onClick="{{ openComp }}" style="display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#0DCAA8,#00B894);border:none;color:#fff;font-weight:700;font-size:12.5px;padding:9px 14px;border-radius:10px;cursor:pointer;font-family:inherit;box-shadow:0 6px 14px rgba(13,202,168,.3);"><i class="bi bi-plus-lg"></i>Agregar Comparativa</button>
+              </div>
+              <div class="bsm-gallery" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;">
+                <div onClick="{{ openView0 }}" style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;overflow:hidden;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));cursor:pointer;">
+                  <div style="display:flex;">
+                    <div style="position:relative;flex:1;"><img src="https://placehold.co/300x300/9CA3AF/ffffff?text=ANTES" alt="Antes" style="width:100%;height:150px;object-fit:cover;display:block;" /><span style="position:absolute;top:8px;left:8px;background:rgba(31,41,55,.78);color:#fff;font-size:10px;font-weight:800;padding:3px 9px;border-radius:7px;letter-spacing:.5px;">ANTES</span></div>
+                    <div style="position:relative;flex:1;border-left:2px solid var(--surface,#fff);"><img src="https://placehold.co/300x300/0DCAA8/ffffff?text=DESPUES" alt="Después" style="width:100%;height:150px;object-fit:cover;display:block;" /><span style="position:absolute;top:8px;right:8px;background:#0DCAA8;color:#fff;font-size:10px;font-weight:800;padding:3px 9px;border-radius:7px;letter-spacing:.5px;">DESPUÉS</span></div>
+                  </div>
+                  <div style="padding:12px 14px;"><div style="font-size:13.5px;font-weight:800;color:var(--text,#1F2937);">Keratina</div><div style="font-size:12px;color:var(--text2,#6B7280);margin-top:2px;"><i class="bi bi-calendar3"></i> 12 Mar 2026</div></div>
+                </div>
+                <div onClick="{{ openView1 }}" style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;overflow:hidden;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));cursor:pointer;">
+                  <div style="display:flex;">
+                    <div style="position:relative;flex:1;"><img src="https://placehold.co/300x300/9CA3AF/ffffff?text=ANTES" alt="Antes" style="width:100%;height:150px;object-fit:cover;display:block;" /><span style="position:absolute;top:8px;left:8px;background:rgba(31,41,55,.78);color:#fff;font-size:10px;font-weight:800;padding:3px 9px;border-radius:7px;letter-spacing:.5px;">ANTES</span></div>
+                    <div style="position:relative;flex:1;border-left:2px solid var(--surface,#fff);"><img src="https://placehold.co/300x300/8B5CF6/ffffff?text=DESPUES" alt="Después" style="width:100%;height:150px;object-fit:cover;display:block;" /><span style="position:absolute;top:8px;right:8px;background:#0DCAA8;color:#fff;font-size:10px;font-weight:800;padding:3px 9px;border-radius:7px;letter-spacing:.5px;">DESPUÉS</span></div>
+                  </div>
+                  <div style="padding:12px 14px;"><div style="font-size:13.5px;font-weight:800;color:var(--text,#1F2937);">Botox Capilar</div><div style="font-size:12px;color:var(--text2,#6B7280);margin-top:2px;"><i class="bi bi-calendar3"></i> 05 Feb 2026</div></div>
+                </div>
+                <div onClick="{{ openView2 }}" style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;overflow:hidden;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));cursor:pointer;">
+                  <div style="display:flex;">
+                    <div style="position:relative;flex:1;"><img src="https://placehold.co/300x300/9CA3AF/ffffff?text=ANTES" alt="Antes" style="width:100%;height:150px;object-fit:cover;display:block;" /><span style="position:absolute;top:8px;left:8px;background:rgba(31,41,55,.78);color:#fff;font-size:10px;font-weight:800;padding:3px 9px;border-radius:7px;letter-spacing:.5px;">ANTES</span></div>
+                    <div style="position:relative;flex:1;border-left:2px solid var(--surface,#fff);"><img src="https://placehold.co/300x300/3B82F6/ffffff?text=DESPUES" alt="Después" style="width:100%;height:150px;object-fit:cover;display:block;" /><span style="position:absolute;top:8px;right:8px;background:#0DCAA8;color:#fff;font-size:10px;font-weight:800;padding:3px 9px;border-radius:7px;letter-spacing:.5px;">DESPUÉS</span></div>
+                  </div>
+                  <div style="padding:12px 14px;"><div style="font-size:13.5px;font-weight:800;color:var(--text,#1F2937);">Facial Hidratante</div><div style="font-size:12px;color:var(--text2,#6B7280);margin-top:2px;"><i class="bi bi-calendar3"></i> 20 Ene 2026</div></div>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- TAB: FIDELIZACIÓN Y PUNTOS -->
+          <sc-if value="{{ isFidelizacion }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div style="display:flex;gap:16px;flex-wrap:wrap;">
+                <div style="flex:1;min-width:240px;background:linear-gradient(135deg,#8B5CF6,#6366F1);border-radius:16px;padding:20px;color:#fff;box-shadow:0 12px 26px rgba(139,92,246,.35);">
+                  <div style="font-size:12px;font-weight:700;opacity:.85;letter-spacing:.5px;text-transform:uppercase;">Saldo de puntos</div>
+                  <div style="font-size:38px;font-weight:800;margin-top:6px;letter-spacing:-1px;">148 <span style="font-size:16px;opacity:.85;">pts</span></div>
+                  <div style="font-size:13px;opacity:.9;margin-top:2px;">Equivale a RD$148.00 en servicios</div>
+                  <div style="margin-top:16px;">
+                    <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:600;opacity:.9;"><span>Hacia próxima recompensa (200 pts)</span><span>74%</span></div>
+                    <div style="height:8px;border-radius:6px;background:rgba(255,255,255,.25);margin-top:6px;overflow:hidden;"><div style="height:100%;width:74%;background:#fff;border-radius:6px;"></div></div>
+                  </div>
+                </div>
+                <div style="flex:1;min-width:240px;background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;padding:18px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));">
+                  <div style="font-size:12px;font-weight:700;color:#0DCAA8;text-transform:uppercase;letter-spacing:.5px;">Membresía activa</div>
+                  <div style="font-size:17px;font-weight:800;color:var(--text,#1F2937);margin-top:7px;">Plan Premium · RD$5,000/mes</div>
+                  <div style="font-size:12.5px;color:var(--text2,#6B7280);margin-top:3px;">2 Manicure + 2 Pedicure + 1 Facial</div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+                    <span style="font-size:11.5px;font-weight:700;color:#0DCAA8;background:rgba(13,202,168,.13);padding:4px 10px;border-radius:8px;">Manicure 1/2</span>
+                    <span style="font-size:11.5px;font-weight:700;color:#0DCAA8;background:rgba(13,202,168,.13);padding:4px 10px;border-radius:8px;">Pedicure 2/2</span>
+                    <span style="font-size:11.5px;font-weight:700;color:#F59E0B;background:rgba(245,158,11,.15);padding:4px 10px;border-radius:8px;">Facial 0/1</span>
+                  </div>
+                  <div style="font-size:12px;color:var(--text2,#6B7280);margin-top:12px;"><i class="bi bi-arrow-repeat" style="color:#0DCAA8;"></i> Renueva el 01 Jul 2026</div>
+                </div>
+              </div>
+              <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));overflow:hidden;">
+                <div style="padding:14px 18px;font-size:14px;font-weight:800;color:var(--text,#1F2937);border-bottom:1px solid var(--border,#EAECEF);">Historial de puntos</div>
+                <div class="bsm-tablewrap" style="overflow-x:auto;">
+                  <table style="width:100%;border-collapse:collapse;min-width:520px;">
+                    <thead><tr style="background:var(--bg,#F4F6FA);">
+                      <th style="padding:11px 18px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Fecha</th>
+                      <th style="padding:11px 12px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Concepto</th>
+                      <th style="padding:11px 12px;text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Puntos</th>
+                      <th style="padding:11px 18px;text-align:right;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Saldo</th>
+                    </tr></thead>
+                    <tbody>
+                      <sc-for list="{{ pointsHistory }}" as="pt" hint-placeholder-count="4">
+                        <tr style="border-top:1px solid var(--border,#EAECEF);">
+                          <td style="padding:11px 18px;font-size:13px;color:var(--text2,#6B7280);font-weight:600;">{{ pt.date }}</td>
+                          <td style="padding:11px 12px;font-size:13px;color:var(--text,#1F2937);">{{ pt.concept }}</td>
+                          <td style="padding:11px 12px;text-align:center;font-weight:800;font-size:13px;color:{{ pt.color }};">{{ pt.delta }}</td>
+                          <td style="padding:11px 18px;text-align:right;font-weight:700;font-size:13px;color:var(--text,#1F2937);">{{ pt.balance }}</td>
+                        </tr>
+                      </sc-for>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- TAB: ESTADO DE CUENTA -->
+          <sc-if value="{{ isCuenta }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+                <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:14px;padding:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));"><div style="font-size:12px;color:var(--text2,#6B7280);font-weight:600;">Saldo pendiente</div><div style="font-size:21px;font-weight:800;color:#EF4444;margin-top:3px;">RD$3,200.00</div></div>
+                <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:14px;padding:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));"><div style="font-size:12px;color:var(--text2,#6B7280);font-weight:600;">Abonos realizados</div><div style="font-size:21px;font-weight:800;color:#10B981;margin-top:3px;">RD$1,800.00</div></div>
+                <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:14px;padding:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));"><div style="font-size:12px;color:var(--text2,#6B7280);font-weight:600;">Próximo vencimiento</div><div style="font-size:21px;font-weight:800;color:#F59E0B;margin-top:3px;">30 Jun</div></div>
+              </div>
+              <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));overflow:hidden;">
+                <div style="padding:14px 18px;font-size:14px;font-weight:800;color:var(--text,#1F2937);border-bottom:1px solid var(--border,#EAECEF);">Movimientos</div>
+                <div class="bsm-tablewrap" style="overflow-x:auto;">
+                  <table style="width:100%;border-collapse:collapse;min-width:520px;">
+                    <thead><tr style="background:var(--bg,#F4F6FA);">
+                      <th style="padding:11px 18px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Fecha</th>
+                      <th style="padding:11px 12px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Concepto</th>
+                      <th style="padding:11px 12px;text-align:right;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Monto</th>
+                      <th style="padding:11px 18px;text-align:right;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2,#6B7280);">Saldo</th>
+                    </tr></thead>
+                    <tbody>
+                      <sc-for list="{{ accountMoves }}" as="m" hint-placeholder-count="3">
+                        <tr style="border-top:1px solid var(--border,#EAECEF);">
+                          <td style="padding:11px 18px;font-size:13px;color:var(--text2,#6B7280);font-weight:600;">{{ m.date }}</td>
+                          <td style="padding:11px 12px;font-size:13px;color:var(--text,#1F2937);">{{ m.concept }}</td>
+                          <td style="padding:11px 12px;text-align:right;font-weight:800;font-size:13px;color:{{ m.color }};">{{ m.amount }}</td>
+                          <td style="padding:11px 18px;text-align:right;font-weight:700;font-size:13px;color:var(--text,#1F2937);">{{ m.balance }}</td>
+                        </tr>
+                      </sc-for>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+
+        <!-- columna seguimiento -->
+        <div class="bsm-col" style="width:312px;flex-shrink:0;">
+          <div style="background:var(--surface,#fff);border:1px solid var(--border,#EAECEF);border-radius:16px;padding:18px;box-shadow:var(--shadow,0 1px 3px rgba(16,24,40,.07));">
+            <div style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:var(--text,#1F2937);margin-bottom:14px;"><i class="bi bi-bell" style="color:#0DCAA8;"></i> Seguimiento post-servicio</div>
+            <div style="display:flex;flex-direction:column;gap:11px;">
+              <sc-for list="{{ reminders }}" as="r" hint-placeholder-count="3">
+                <div style="display:flex;align-items:flex-start;gap:11px;background:var(--bg,#F4F6FA);border-radius:12px;padding:12px;">
+                  <div style="width:30px;height:30px;border-radius:9px;background:{{ r.tint }};color:{{ r.color }};display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;"><i class="bi {{ r.icon }}"></i></div>
+                  <div style="flex:1;min-width:0;"><div style="font-size:12.5px;font-weight:700;color:var(--text,#1F2937);line-height:1.35;">{{ r.text }}</div><span style="display:inline-block;margin-top:5px;font-size:10.5px;font-weight:700;color:{{ r.color }};background:{{ r.tint }};padding:2px 8px;border-radius:7px;">{{ r.statusLabel }}</span></div>
+                </div>
+              </sc-for>
+            </div>
+            <button style="margin-top:14px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--bg,#F4F6FA);border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:12.5px;padding:10px;border-radius:11px;cursor:pointer;font-family:inherit;"><i class="bi bi-plus-lg"></i>Nuevo recordatorio</button>
+          </div>
+        </div>
+      </div>
+
+      <footer style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:6px 4px 4px;border-top:1px solid var(--border,#EAECEF);">
+        <div style="font-size:12.5px;color:var(--text2,#6B7280);">© 2014–2026 <strong style="color:var(--text,#1F2937);">Beauty &amp; Spa Manager</strong>. Todos los derechos reservados.</div>
+        <div style="font-size:12.5px;color:var(--text2,#6B7280);">Versión 1.0 · República Dominicana 🇩🇴</div>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<!-- ===== MODAL AGREGAR COMPARATIVA ===== -->
+<sc-if value="{{ mComp }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeModals }}" style="position:fixed;inset:0;z-index:90;background:rgba(8,12,24,.55);display:flex;align-items:center;justify-content:center;padding:20px;font-family:'Plus Jakarta Sans',sans-serif;">
+    <div onClick="{{ stop }}" style="width:520px;max-width:100%;max-height:90vh;overflow-y:auto;background:var(--surface,#fff);border-radius:18px;box-shadow:0 24px 60px rgba(8,12,24,.4);">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border,#EAECEF);"><div style="font-size:17px;font-weight:800;color:var(--text,#1F2937);">Agregar Comparativa</div><button onClick="{{ closeModals }}" style="width:32px;height:32px;border:none;border-radius:9px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:15px;"><i class="bi bi-x-lg"></i></button></div>
+      <div style="padding:22px;display:flex;flex-direction:column;gap:16px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div>
+            <label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Foto ANTES</label>
+            <label style="margin-top:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:150px;border:2px dashed var(--border,#EAECEF);border-radius:12px;cursor:pointer;overflow:hidden;background:var(--bg,#F4F6FA);position:relative;">
+              {{ beforePreview }}
+              <i class="bi bi-image" style="font-size:24px;color:var(--text2,#6B7280);"></i><span style="font-size:11.5px;color:var(--text2,#6B7280);font-weight:600;">Subir imagen</span>
+              <input type="file" accept="image/*" onChange="{{ onBefore }}" style="display:none;" />
+            </label>
+          </div>
+          <div>
+            <label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Foto DESPUÉS</label>
+            <label style="margin-top:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:150px;border:2px dashed var(--border,#EAECEF);border-radius:12px;cursor:pointer;overflow:hidden;background:var(--bg,#F4F6FA);position:relative;">
+              {{ afterPreview }}
+              <i class="bi bi-image" style="font-size:24px;color:var(--text2,#6B7280);"></i><span style="font-size:11.5px;color:var(--text2,#6B7280);font-weight:600;">Subir imagen</span>
+              <input type="file" accept="image/*" onChange="{{ onAfter }}" style="display:none;" />
+            </label>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Tratamiento</label><input placeholder="Ej: Keratina" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;" /></div>
+          <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Fecha</label><input type="date" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;" /></div>
+        </div>
+        <div><label style="font-size:12px;font-weight:700;color:var(--text2,#6B7280);">Notas</label><textarea rows="2" placeholder="Observaciones del tratamiento…" style="margin-top:5px;width:100%;border:1px solid var(--border,#EAECEF);background:var(--bg,#F4F6FA);color:var(--text,#1F2937);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;resize:vertical;"></textarea></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;padding:16px 22px;border-top:1px solid var(--border,#EAECEF);">
+        <button onClick="{{ closeModals }}" style="background:var(--bg,#F4F6FA);border:1px solid var(--border,#EAECEF);color:var(--text,#1F2937);font-weight:700;font-size:13.5px;padding:11px 18px;border-radius:11px;cursor:pointer;font-family:inherit;">Cancelar</button>
+        <button onClick="{{ closeModals }}" style="background:linear-gradient(135deg,#0DCAA8,#00B894);border:none;color:#fff;font-weight:800;font-size:13.5px;padding:11px 20px;border-radius:11px;cursor:pointer;font-family:inherit;box-shadow:0 8px 16px rgba(13,202,168,.32);">Guardar</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<!-- ===== MODAL VER COMPARATIVA ===== -->
+<sc-if value="{{ mView }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeModals }}" style="position:fixed;inset:0;z-index:90;background:rgba(8,12,24,.7);display:flex;align-items:center;justify-content:center;padding:20px;font-family:'Plus Jakarta Sans',sans-serif;">
+    <div onClick="{{ stop }}" style="width:680px;max-width:100%;background:var(--surface,#fff);border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(8,12,24,.5);">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border,#EAECEF);"><div><div style="font-size:16px;font-weight:800;color:var(--text,#1F2937);">{{ viewTreatment }}</div><div style="font-size:12px;color:var(--text2,#6B7280);">{{ viewDate }}</div></div><button onClick="{{ closeModals }}" style="width:32px;height:32px;border:none;border-radius:9px;background:var(--hover,#F4F6FA);color:var(--text,#1F2937);cursor:pointer;font-size:15px;"><i class="bi bi-x-lg"></i></button></div>
+      <div style="display:flex;">
+        <div style="position:relative;flex:1;">{{ viewBeforeImg }}<span style="position:absolute;top:12px;left:12px;background:rgba(31,41,55,.8);color:#fff;font-size:12px;font-weight:800;padding:5px 13px;border-radius:8px;">ANTES</span></div>
+        <div style="position:relative;flex:1;border-left:3px solid var(--surface,#fff);">{{ viewAfterImg }}<span style="position:absolute;top:12px;right:12px;background:#0DCAA8;color:#fff;font-size:12px;font-weight:800;padding:5px 13px;border-radius:8px;">DESPUÉS</span></div>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { theme: 'light', sidebarOpen: false, tab: 'resumen', mComp: false, mView: false, viewIdx: 0, beforeSrc: '', afterSrc: '' };
+
+  TABS = [
+    { k: 'resumen', l: 'Resumen', i: 'bi-grid-1x2' },
+    { k: 'servicios', l: 'Historial de Servicios', i: 'bi-scissors' },
+    { k: 'compras', l: 'Historial de Compras', i: 'bi-bag' },
+    { k: 'galeria', l: 'Antes y Después', i: 'bi-images' },
+    { k: 'fidelizacion', l: 'Fidelización y Puntos', i: 'bi-star' },
+    { k: 'cuenta', l: 'Estado de Cuenta', i: 'bi-wallet2' }
+  ];
+  FREQ = [
+    { name: 'Manicure Gel', count: 5, icon: 'bi-brush', color: '#0DCAA8' },
+    { name: 'Botox Capilar', count: 3, icon: 'bi-droplet', color: '#3B82F6' },
+    { name: 'Facial Hidratante', count: 2, icon: 'bi-flower2', color: '#8B5CF6' }
+  ];
+  SERVICES = [
+    { date: '12 Mar 2026', service: 'Keratina', stylist: 'Carla Reyes', duration: '90 min', amount: 'RD$4,500.00' },
+    { date: '05 Feb 2026', service: 'Botox Capilar', stylist: 'Carla Reyes', duration: '75 min', amount: 'RD$3,500.00' },
+    { date: '20 Ene 2026', service: 'Facial Hidratante', stylist: 'Andrea Peña', duration: '60 min', amount: 'RD$2,200.00' },
+    { date: '08 Ene 2026', service: 'Manicure Gel', stylist: 'Carla Reyes', duration: '45 min', amount: 'RD$1,200.00' },
+    { date: '15 Dic 2025', service: 'Pedicure Spa', stylist: 'Massiel Díaz', duration: '50 min', amount: 'RD$1,500.00' }
+  ];
+  PURCHASES = [
+    { date: '12 Mar 2026', ncf: 'B0200001042', products: 'Shampoo Keratina, Aceite Capilar', amount: 'RD$1,750.00', method: 'Tarjeta' },
+    { date: '05 Feb 2026', ncf: 'B0200000987', products: 'Mascarilla Capilar', amount: 'RD$650.00', method: 'Efectivo' },
+    { date: '20 Ene 2026', ncf: 'B0200000901', products: 'Crema Hidratante ×2', amount: 'RD$1,500.00', method: 'Transferencia' }
+  ];
+  GALLERY = [
+    { treatment: 'Keratina', date: '12 Mar 2026', before: 'https://placehold.co/300x300/9CA3AF/ffffff?text=ANTES', after: 'https://placehold.co/300x300/0DCAA8/ffffff?text=DESPUES' },
+    { treatment: 'Botox Capilar', date: '05 Feb 2026', before: 'https://placehold.co/300x300/9CA3AF/ffffff?text=ANTES', after: 'https://placehold.co/300x300/8B5CF6/ffffff?text=DESPUES' },
+    { treatment: 'Facial Hidratante', date: '20 Ene 2026', before: 'https://placehold.co/300x300/9CA3AF/ffffff?text=ANTES', after: 'https://placehold.co/300x300/3B82F6/ffffff?text=DESPUES' }
+  ];
+  POINTS = [
+    { date: '12 Mar 2026', concept: 'Acumulación (Keratina)', delta: '+45', balance: '148', up: true },
+    { date: '05 Feb 2026', concept: 'Acumulación (Botox)', delta: '+35', balance: '103', up: true },
+    { date: '20 Ene 2026', concept: 'Canje (descuento)', delta: '−20', balance: '68', up: false },
+    { date: '08 Ene 2026', concept: 'Acumulación (Manicure)', delta: '+12', balance: '88', up: true }
+  ];
+  MOVES = [
+    { date: '12 Mar 2026', concept: 'Cargo · Keratina', amount: '+RD$4,500.00', balance: 'RD$4,500.00', up: false },
+    { date: '13 Mar 2026', concept: 'Abono efectivo', amount: '−RD$1,300.00', balance: 'RD$3,200.00', up: true },
+    { date: '20 Mar 2026', concept: 'Abono transferencia', amount: '−RD$500.00', balance: 'RD$3,200.00', up: true }
+  ];
+  REMINDERS = [
+    { text: 'Reabastecer shampoo (compra estimada en 30 días)', icon: 'bi-droplet', done: false },
+    { text: 'Llamar para feedback de la keratina', icon: 'bi-telephone', done: false },
+    { text: 'Felicitar por cumpleaños (14 mar)', icon: 'bi-gift', done: true }
+  ];
+
+  componentDidMount() {
+    try { const t = localStorage.getItem('bsm-theme'); if (t === 'dark' || t === 'light') this.setState({ theme: t }); } catch (e) {}
+    this._waitApex();
+  }
+  componentWillUnmount() { if (this._t) clearTimeout(this._t); this._destroyChart(); }
+  componentDidUpdate(_, prev) {
+    if (prev && prev.theme !== this.state.theme) {
+      try { localStorage.setItem('bsm-theme', this.state.theme); } catch (e) {}
+      this._destroyChart();
+      requestAnimationFrame(() => this._renderChart()); // recolor for new theme
+    }
+  }
+  _waitApex() { if (window.ApexCharts) { if (this.state.tab === 'resumen') this._renderChart(); return; } this._t = setTimeout(() => this._waitApex(), 120); }
+  _destroyChart() { if (this._chart) { try { this._chart.destroy(); } catch (e) {} this._chart = null; } }
+  _renderChart() {
+    if (!window.ApexCharts) return;
+    const el = document.getElementById('bsm-spend-chart');
+    if (!el) return;
+    // already painted in this exact node? leave it
+    if (this._chart && this._chartEl === el && el.querySelector('svg')) return;
+    this._destroyChart();
+    this._chartEl = el;
+    const dark = this.state.theme === 'dark';
+    this._chart = new ApexCharts(el, {
+      chart: { height: 210, type: 'area', fontFamily: "'Plus Jakarta Sans',sans-serif", foreColor: dark ? '#94A3B8' : '#6B7280', toolbar: { show: false }, sparkline: { enabled: false } },
+      series: [{ name: 'Gasto', data: [3700, 4150, 8900, 2400, 5600, 5250] }],
+      colors: ['#0DCAA8'],
+      stroke: { curve: 'smooth', width: 3 },
+      fill: { type: 'gradient', gradient: { shadeIntensity: 1, opacityFrom: 0.4, opacityTo: 0.05 } },
+      dataLabels: { enabled: false },
+      xaxis: { categories: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun'], axisBorder: { show: false }, axisTicks: { show: false } },
+      yaxis: { labels: { formatter: v => 'RD$' + (v / 1000).toFixed(0) + 'k' } },
+      grid: { borderColor: dark ? '#243049' : '#EEF1F5', strokeDashArray: 4 },
+      tooltip: { theme: dark ? 'dark' : 'light', y: { formatter: v => 'RD$' + v.toLocaleString('en-US') } }
+    });
+    this._chart.render();
+  }
+
+  _stop(e) { if (e && e.stopPropagation) e.stopPropagation(); }
+  _readFile(e, key) {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => this.setState({ [key]: r.result });
+    r.readAsDataURL(f);
+  }
+
+  renderVals() {
+    const dark = this.state.theme === 'dark';
+    const light = "--bg:#F4F6FA;--surface:#FFFFFF;--text:#1F2937;--text2:#6B7280;--border:#EAECEF;--hover:#F4F6FA;--sidebar:#16213E;--sb-text:#AEB8CC;--sb-hover:#22315A;--topbar:#FFFFFF;--shadow:0 1px 3px rgba(16,24,40,.07),0 1px 2px rgba(16,24,40,.04);";
+    const dk = "--bg:#0B1220;--surface:#16213E;--text:#F1F5F9;--text2:#94A3B8;--border:#243049;--hover:#1E2A45;--sidebar:#0E1830;--sb-text:#AEB8CC;--sb-hover:#1E2A45;--topbar:#16213E;--shadow:0 1px 3px rgba(0,0,0,.35);";
+
+    const tab = this.state.tab;
+    const tabActive = { display: 'inline-flex', alignItems: 'center', gap: '7px', whiteSpace: 'nowrap', padding: '9px 15px', borderRadius: '9px', border: 'none', cursor: 'pointer', fontFamily: 'inherit', fontSize: '13px', fontWeight: 700, background: 'linear-gradient(135deg,#0DCAA8,#00B894)', color: '#fff', boxShadow: '0 6px 14px rgba(13,202,168,.3)' };
+    const tabIdle = { display: 'inline-flex', alignItems: 'center', gap: '7px', whiteSpace: 'nowrap', padding: '9px 15px', borderRadius: '9px', border: 'none', cursor: 'pointer', fontFamily: 'inherit', fontSize: '13px', fontWeight: 600, background: 'transparent', color: 'var(--text2,#6B7280)' };
+    const tabs = this.TABS.map(t => ({ label: t.l, icon: t.i, onClick: () => this.setState({ tab: t.k }), style: tab === t.k ? tabActive : tabIdle }));
+
+    const freqServices = this.FREQ.map(f => ({ name: f.name, count: f.count, icon: f.icon, color: f.color, tint: f.color + '22' }));
+    const pointsHistory = this.POINTS.map(p => ({ date: p.date, concept: p.concept, delta: p.delta, balance: p.balance, color: p.up ? '#10B981' : '#EF4444' }));
+    const accountMoves = this.MOVES.map(m => ({ date: m.date, concept: m.concept, amount: m.amount, balance: m.balance, color: m.up ? '#10B981' : '#EF4444' }));
+    const reminders = this.REMINDERS.map(r => ({
+      text: r.text, icon: r.icon,
+      color: r.done ? '#10B981' : '#F59E0B', tint: r.done ? 'rgba(16,185,129,.13)' : 'rgba(245,158,11,.15)',
+      statusLabel: r.done ? 'Hecho' : 'Pendiente'
+    }));
+    const vg = this.GALLERY[this.state.viewIdx] || this.GALLERY[0];
+
+    return {
+      themeStyle: dark ? dk : light,
+      themeIcon: dark ? 'bi-sun-fill' : 'bi-moon-stars',
+      toggleTheme: () => this.setState(s => ({ theme: s.theme === 'dark' ? 'light' : 'dark' })),
+      toggleFs: () => { try { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); } catch (e) {} },
+      sidebarOpen: this.state.sidebarOpen,
+      backdropCls: this.state.sidebarOpen ? 'open' : '',
+      toggleSidebar: () => this.setState(s => ({ sidebarOpen: !s.sidebarOpen })),
+
+      tabs,
+      resumenStyle: { display: tab === 'resumen' ? 'flex' : 'none', flexDirection: 'column', gap: '16px' },
+      isResumen: tab === 'resumen', isServicios: tab === 'servicios', isCompras: tab === 'compras',
+      isGaleria: tab === 'galeria', isFidelizacion: tab === 'fidelizacion', isCuenta: tab === 'cuenta',
+
+      freqServices, serviceHistory: this.SERVICES, purchaseHistory: this.PURCHASES,
+      pointsHistory, accountMoves, reminders,
+      openView0: () => this.setState({ mView: true, viewIdx: 0 }),
+      openView1: () => this.setState({ mView: true, viewIdx: 1 }),
+      openView2: () => this.setState({ mView: true, viewIdx: 2 }),
+
+      mComp: this.state.mComp, mView: this.state.mView,
+      openComp: () => this.setState({ mComp: true }),
+      closeModals: () => this.setState({ mComp: false, mView: false }),
+      stop: (e) => this._stop(e),
+      onBefore: (e) => this._readFile(e, 'beforeSrc'),
+      onAfter: (e) => this._readFile(e, 'afterSrc'),
+      beforePreview: this.state.beforeSrc ? React.createElement('img', { src: this.state.beforeSrc, style: { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' } }) : null,
+      afterPreview: this.state.afterSrc ? React.createElement('img', { src: this.state.afterSrc, style: { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' } }) : null,
+
+      viewTreatment: vg.treatment, viewDate: vg.date,
+      viewBeforeImg: React.createElement('img', { src: vg.before, style: { width: '100%', height: '340px', objectFit: 'cover', display: 'block' } }),
+      viewAfterImg: React.createElement('img', { src: vg.after, style: { width: '100%', height: '340px', objectFit: 'cover', display: 'block' } })
+    };
+  }
+}
+</script>
+</body>
+</html>
